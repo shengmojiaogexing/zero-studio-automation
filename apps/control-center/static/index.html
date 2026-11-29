@@ -998,6 +998,16 @@
                         <p class="text-xs text-gray-400 mt-1">修改官网首页的导航、首屏文案、区块标题与页脚；保存后刷新官网立即生效</p>
                     </div>
                     <div class="flex items-center gap-2">
+                        <select id="scPageSelect" onchange="reloadSitePreview()" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs">
+                            <option value="index">首页</option>
+                            <option value="projects">开发案例</option>
+                            <option value="portfolio">作品图库</option>
+                            <option value="gallery">作品总览</option>
+                            <option value="ticket">票务门户</option>
+                            <option value="tutorial">流程须知</option>
+                            <option value="review">客户评价</option>
+                            <option value="portal">客户自助预约</option>
+                        </select>
                         <a href="https://zezero.online/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition">预览官网 ↗</a>
                         <button onclick="loadSiteContent()" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition">重新载入</button>
                         <button onclick="saveSiteContent()" class="px-5 py-2 rounded-xl bg-[#6fa8a5] hover:bg-[#7fbab7] text-[#0b0d12] text-xs font-bold transition">保存并生效</button>
@@ -1766,13 +1776,23 @@
             { title: '页脚', fields: [['footer_text', '页脚文案']] }
         ];
         let scContent = {};
+        let scAllContent = {};
+        let scPageContent = {};
+        const SC_PAGE_PATHS = { index: '/', projects: '/projects.html', portfolio: '/portfolio.html', gallery: '/gallery.html', ticket: '/ticket.html', tutorial: '/tutorial.html', review: '/review.html', portal: '/portal.html' };
         function reloadSitePreview() {
             const f = document.getElementById('scPreview');
-            if (f) f.src = 'https://zezero.online/index.html?edit=1&v=' + Date.now();
+            const sel = document.getElementById('scPageSelect');
+            const page = sel ? sel.value : 'index';
+            if (f) f.src = 'https://zezero.online' + (SC_PAGE_PATHS[page] || '/') + '?edit=1&v=' + Date.now();
         }
         window.addEventListener('message', function (e) {
             const d = e.data;
-            if (!d || d.type !== 'zs-site-edit' || !d.key) return;
+            if (!d) return;
+            if (d.type === 'zs-page-edit' && d.page && d.key) {
+                scPageContent['p:' + d.page + ':' + d.key] = d.value;
+                return;
+            }
+            if (d.type !== 'zs-site-edit' || !d.key) return;
             scContent[d.key] = d.value;
             const input = document.querySelector('#scForm [data-sc-key="' + d.key + '"]');
             if (input) input.value = d.value;
@@ -1783,6 +1803,7 @@
             try {
                 const r = await api('/api/site/content');
                 scContent = r.content || {};
+                scAllContent = Object.assign({}, scContent);
                 box.innerHTML = SC_GROUPS.map(g => `
                     <div class="space-y-3">
                         <div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#6fa8a5]"></span><h3 class="text-xs font-bold text-white">${esc(g.title)}</h3></div>
@@ -1805,7 +1826,9 @@
                 if (v) content[el.dataset.scKey] = v;
             });
             try {
-                await api('/api/site/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content }) });
+                const merged = Object.assign({}, scAllContent, content, scPageContent);
+                await api('/api/site/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: merged }) });
+                scAllContent = merged;
                 document.getElementById('scHint').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
             } catch (e) {
                 document.getElementById('scHint').textContent = '保存失败：' + e.message;

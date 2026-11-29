@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <link rel="icon" href="brand/favicon.ico?v=20261129" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B 站科技抢票 | 零柒Zero</title>
+    <script src="/tailwind.js"></script>
+    <style>
+        @import url('https://fonts.loli.net/css2?family=Montserrat:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
+        :root { --bg-color: #161a21; --card-bg: rgba(30, 34, 43, 0.4); --card-border: rgba(255, 255, 255, 0.04); --color-teal: #6fa8a5; --color-pink: #e2bac8; --color-khaki: #c4c698; --color-text-main: #eef0f4; --color-text-muted: #8b92a5; --color-clay: #cf9a86; }
+        body { background: radial-gradient(circle at 50% 50%, rgba(45, 52, 64, 0.5) 0%, rgba(22, 26, 33, 1) 100%), var(--bg-color); color: var(--color-text-main); font-family: 'Montserrat', 'Noto Sans SC', sans-serif; min-height: 100vh; scroll-behavior: smooth; position: relative; overflow-x: hidden; }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeContrast amount='1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1; mix-blend-mode: overlay; }
+        .relative-content { position: relative; z-index: 10; }
+        .font-display { font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-weight: 900; letter-spacing: -0.02em; }
+        .constraint-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 2.5rem; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .constraint-card:hover { background: rgba(50, 54, 65, 0.6); transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.1); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-on-load { animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .delay-100 { animation-delay: 100ms; } .delay-200 { animation-delay: 200ms; } .delay-300 { animation-delay: 300ms; } .delay-400 { animation-delay: 400ms; }
+        .pill-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 2rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.1em; transition: all 0.3s ease; text-transform: uppercase; }
+        .pill-btn-primary { background-color: var(--color-clay); color: #1e222b; }
+        .pill-btn-primary:hover { background-color: #e0b3a1; transform: scale(0.98); }
+        .pill-btn-outline { border: 1px solid var(--color-text-muted); color: var(--color-text-main); }
+        .pill-btn-outline:hover { background-color: rgba(255, 255, 255, 0.05); border-color: var(--color-text-main); }
+        .step-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2.5rem; line-height: 1; color: rgba(255,255,255,0.08); }
+        .bg-shape { animation: slowPulse 10s infinite ease-in-out; }
+        @keyframes slowPulse { 0%, 100% { transform: scale(1); opacity: 0.1; } 50% { transform: scale(1.1); opacity: 0.2; } }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#cf9a86] selection:text-white break-words">
+    <div class="relative-content">
+        <nav class="fixed w-full z-50 py-6 bg-[#161a21]/70 backdrop-blur-md">
+            <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-3"><img src="brand/zs-mark.svg" alt="ZERO STUDIO" class="w-9 h-9 rounded-xl" /><span class="text-lg font-display tracking-[0.28em] text-white">ZERO STUDIO</span></a>
+                <div class="flex items-center gap-6">
+                    <a href="index.html#services" class="text-[10px] font-bold tracking-[0.2em] text-[#8b92a5] uppercase hover:text-white transition">服务列表</a>
+                    <a href="portal.html" class="text-[10px] font-bold tracking-[0.2em] text-[#e2bac8] uppercase hover:text-white transition">自助预约</a>
+                </div>
+            </div>
+        </nav>
+
+        <header class="max-w-6xl mx-auto px-6 pt-40 pb-16 relative">
+            <div class="absolute right-[5%] top-[20%] w-[360px] h-[360px] rounded-[6rem] bg-[#cf9a86] opacity-10 blur-3xl -z-10 bg-shape"></div>
+            <div class="animate-on-load inline-block px-4 py-1.5 rounded-full border border-white/10 text-[10px] text-[#cf9a86] mb-8 tracking-[0.2em] font-bold uppercase bg-white/5 backdrop-blur-sm">Ticketing · 100r 起</div>
+            <h1 class="animate-on-load delay-100 font-display text-5xl md:text-7xl mb-6 leading-[1.05] text-white">
+                B 站科技抢票<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#8b92a5] font-light tracking-[0.15em] text-2xl md:text-3xl block mt-4 uppercase">Ticket Assist.</span>
+            </h1>
+            <p class="animate-on-load delay-200 text-sm md:text-base text-[#8b92a5] max-w-2xl leading-relaxed tracking-wide">
+                会员购热门场次，开票前完成环境与网络方案准备，开票瞬间自动提交，全程盯守，结果第一时间同步。<br/>
+                100r 起，按场次与票档报价。
+            </p>
+            <div class="animate-on-load delay-300 flex flex-wrap gap-4 mt-10">
+                <a href="ticket-booking.html" class="pill-btn pill-btn-primary">立即约抢票</a>
+                <a href="/ticket/" target="_blank" rel="noopener" class="pill-btn pill-btn-outline">已有账号 · 直接登录</a>
+            </div>
+        </header>
+
+
+        <section class="max-w-6xl mx-auto px-6 pt-2 pb-10">
+            <div class="constraint-card p-8 md:p-10">
+                <div class="flex flex-col md:flex-row md:items-center gap-8">
+                    <div class="shrink-0">
+                        <div class="text-[10px] font-bold tracking-[.25em] text-[#8b92a5] uppercase mb-2">累计成功率</div>
+                        <div id="st-rate" class="text-5xl font-display text-white leading-none">—</div>
+                        <div id="st-done" class="text-[11px] text-[#8b92a5] mt-2">已完成 — 单</div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div id="st-chart" class="h-16"></div>
+                        <div class="text-[10px] text-[#6b7285] tracking-[.15em] mt-2">近 30 天成功率走势</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script>
+        (function () {
+          function spark(trend) {
+            var pts = (trend || []).filter(function (t) { return t.rate !== null; });
+            if (pts.length < 2) return '<div class="text-[11px] text-[#8b92a5]">暂无足够数据</div>';
+            var w = 600, h = 56, pad = 4;
+            var xs = pts.map(function (_, i) { return pad + i * (w - pad * 2) / (pts.length - 1); });
+            var ys = pts.map(function (t) { return h - pad - (t.rate / 100) * (h - pad * 2); });
+            var d = xs.map(function (x, i) { return (i ? 'L' : 'M') + x.toFixed(1) + ',' + ys[i].toFixed(1); }).join(' ');
+            return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="56" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#6fa8a5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+          }
+          fetch('/api/ticket_stats', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+            document.getElementById('st-rate').textContent = (d.rate === null || d.rate === undefined) ? '—' : d.rate + '%';
+            document.getElementById('st-done').textContent = '已完成 ' + (d.completed || 0) + ' 单' + (d.rate_source === 'manual' ? ' · 人工核定' : '');
+            document.getElementById('st-chart').innerHTML = spark(d.trend);
+          }).catch(function () {});
+        })();
+        </script>
+        <section id="flow" class="max-w-6xl mx-auto px-6 py-16">
+            <div class="mb-12 animate-on-load">
+                <h2 class="font-display text-3xl text-white mb-2">怎么走</h2>
+                <p class="text-[#8b92a5] text-[10px] font-bold tracking-[0.3em] uppercase">Flow / 5 steps</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="constraint-card p-6 animate-on-load delay-100">
+                    <div class="step-num mb-3">01</div>
+                    <h3 class="text-white font-bold text-sm mb-2">发链接</h3>
+                    <p class="text-[#8b92a5] text-xs leading-relaxed">把 B 站会员购活动链接发给我，确认场次与开票时间。</p>
+                </div>
+                <div class="constraint-card p-6 animate-on-load delay-200">
+                    <div class="step-num mb-3">02</div>
+                    <h3 class="text-white font-bold text-sm mb-2">选票</h3>
+                    <p class="text-[#8b92a5] text-xs leading-relaxed">日期、票档、实名购票人、收货地址与联系人。</p>
+                </div>
+                <div class="constraint-card p-6 animate-on-load delay-300">
+                    <div class="step-num mb-3">03</div>
+                    <h3 class="text-white font-bold text-sm mb-2">准备</h3>
+                    <p class="text-[#8b92a5] text-xs leading-relaxed">开票前完成账号登录、网络方案与提交参数。</p>
+                </div>
+                <div class="constraint-card p-6 animate-on-load delay-400">
+                    <div class="step-num mb-3">04</div>
+                    <h3 class="text-white font-bold text-sm mb-2">开抢</h3>
+                    <p class="text-[#8b92a5] text-xs leading-relaxed">开票瞬间自动提交，全程盯守异常与回流。</p>
+                </div>
+                <div class="constraint-card p-6 animate-on-load delay-400">
+                    <div class="step-num mb-3">05</div>
+                    <h3 class="text-white font-bold text-sm mb-2">交付</h3>
+                    <p class="text-[#8b92a5] text-xs leading-relaxed">结果、订单号与支付链接第一时间同步。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="constraint-card p-8">
+                    <div class="text-[10px] font-bold tracking-[0.25em] text-[#cf9a86] uppercase mb-3">Pricing</div>
+                    <h3 class="text-white font-display text-2xl mb-3">100r <span class="text-xs font-normal text-[#8b92a5]">/次起</span></h3>
+                    <p class="text-[#8b92a5] text-xs leading-relaxed">按场次热门程度、票档与实名要求报价，下单前先确认。</p>
+                </div>
+                <div class="constraint-card p-8">
+                    <div class="text-[10px] font-bold tracking-[0.25em] text-[#6fa8a5] uppercase mb-3">Delivery</div>
+                    <h3 class="text-white font-display text-2xl mb-3">结果直出</h3>
+                    <p class="text-[#8b92a5] text-xs leading-relaxed">抢到即回传订单号与支付链接，未抢到按约定处理。</p>
+                </div>
+                <div class="constraint-card p-8">
+                    <div class="text-[10px] font-bold tracking-[0.25em] text-[#c4c698] uppercase mb-3">Notice</div>
+                    <h3 class="text-white font-display text-2xl mb-3">先说清楚</h3>
+                    <p class="text-[#8b92a5] text-xs leading-relaxed">不承诺 100% 成功，以平台规则与库存为准；账号信息仅用于本次代抢。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-6 py-16">
+            <div class="constraint-card p-10 md:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div>
+                    <h2 class="font-display text-3xl text-white mb-3">有票就抢，<span class="text-[#cf9a86]">先到先得</span></h2>
+                    <p class="text-[#8b92a5] text-xs tracking-wide leading-relaxed">进入工作台提交任务，或先私信问我档期与报价。</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="/ticket/" target="_blank" rel="noopener" class="pill-btn pill-btn-primary">进入抢票工作台</a>
+                    <a href="https://zezero.online/portal.html" class="pill-btn pill-btn-outline">摄影预约</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="max-w-6xl mx-auto px-6 py-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-[10px] tracking-[0.25em] text-[#8b92a5] uppercase">CN.ZHUANGZE / LINGQI</div>
+            <div class="text-[10px] tracking-[0.2em] text-[#8b92a5] uppercase">Photography · Cosplay · Compositing · Ticketing</div>
+        </footer>
+    </div>
+  <script src="/visual-edit.js"></script>
+</body>
+</html>

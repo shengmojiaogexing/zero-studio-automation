@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <link rel="icon" href="brand/favicon.ico?v=20261129" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发案例 | 零柒Zero</title><script src="/tailwind.js"></script>
+<style>
+@import url('https://fonts.loli.net/css2?family=Montserrat:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
+body{background:radial-gradient(circle at 50% 40%, rgba(45,52,64,.5) 0%, rgba(22,26,33,1) 100%), #161a21;color:#eef0f4;font-family:'Montserrat','Noto Sans SC',sans-serif;min-height:100vh}
+.constraint-card{background:rgba(30,34,43,.5);border:1px solid rgba(255,255,255,.06);border-radius:2rem;backdrop-filter:blur(20px)}
+</style></head>
+<body class="antialiased">
+<nav class="fixed w-full z-50 py-6 bg-[#161a21]/70 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-3"><img src="brand/zs-mark.svg" alt="ZERO STUDIO" class="w-9 h-9 rounded-xl" /><span class="text-lg font-black tracking-[.26em] text-white">ZERO STUDIO</span></a>
+    <div class="flex gap-6">
+      <a href="index.html#services" class="text-[10px] font-bold tracking-[.2em] text-[#8b92a5] uppercase hover:text-white">服务列表</a>
+      <a href="portfolio.html" class="text-[10px] font-bold tracking-[.2em] text-[#8b92a5] uppercase hover:text-white">作品图库</a>
+      <a href="portal.html" class="text-[10px] font-bold tracking-[.2em] text-[#e2bac8] uppercase hover:text-white">自助预约</a>
+    </div>
+  </div>
+</nav>
+<main class="max-w-6xl mx-auto px-6 pt-36 pb-24">
+  <div class="inline-block px-4 py-1.5 rounded-full border border-white/10 text-[10px] text-[#7f93a8] mb-6 tracking-[.2em] font-bold uppercase bg-white/5">Dev &amp; Ops · Open Source</div>
+  <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-3">开发案例</h1>
+  <p class="text-[#8b92a5] text-sm leading-relaxed mb-12 max-w-2xl">从便携 NAS 到固件逆向、从 PS 修图面板到工作室自动化，下面这些都在 GitHub 开源。需要定制或长期维护，直接小窗。</p>
+  <div id="projectGrid" class="grid md:grid-cols-2 gap-5">
+    <div class="constraint-card p-7 text-[#8b92a5] text-xs">加载案例中...</div>
+  </div>
+  <div class="mt-14 constraint-card p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+    <div>
+      <h2 class="text-xl font-black text-white mb-2">想做一个类似的？</h2>
+      <p class="text-[#8b92a5] text-xs">需求梳理 → 开发 → 上线 → 长期运维，800 起，按项目报价。</p>
+    </div>
+    <div class="flex gap-3">
+      <a href="portal.html" class="px-6 py-3 rounded-full bg-[#7f93a8] text-[#161a21] text-[10px] font-black tracking-[.18em] uppercase">提交需求</a>
+      <a href="https://github.com/shengmojiaogexing" target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-white/15 text-[10px] font-black tracking-[.18em] uppercase text-white">GitHub 主页</a>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function spark(trend, w, h) {
+    var pts = (trend || []).filter(function (t) { return t.rate !== null && t.rate !== undefined; });
+    if (pts.length < 2) return '<span class="text-[10px] text-[#6b7285]">暂无趋势数据</span>';
+    var pad = 2;
+    var xs = pts.map(function (_, i) { return pad + i * (w - pad * 2) / (pts.length - 1); });
+    var ys = pts.map(function (t) { return h - pad - (Number(t.rate) / 100) * (h - pad * 2); });
+    var d = xs.map(function (x, i) { return (i ? 'L' : 'M') + x.toFixed(1) + ',' + ys[i].toFixed(1); }).join(' ');
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#6fa8a5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+  function metric(stats) {
+    if (!stats) return { text: '未绑定票务账号', cls: 'text-[#8b92a5]' };
+    if (!stats.found) return { text: '账号不存在', cls: 'text-rose-300' };
+    if (stats.rate === null || stats.rate === undefined) return { text: '暂无成交数据', cls: 'text-[#8b92a5]' };
+    return { text: stats.rate + '% · ' + (stats.completed || 0) + ' 单', cls: 'text-[#6fa8a5]' };
+  }
+  function card(p) {
+    var m = metric(p.stats);
+    var href = p.link || '#';
+    var external = href.indexOf('http') === 0;
+    return '<a href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + ' class="constraint-card p-7 flex flex-col hover:border-white/20 transition group">'
+      + '<div class="flex items-start justify-between gap-4 mb-3">'
+      + '<h3 class="text-lg font-display text-white leading-tight group-hover:text-[#8ee0dc] transition">' + esc(p.name) + '</h3>'
+      + '<span class="text-[10px] px-2 py-0.5 rounded-full border border-white/10 bg-white/5 ' + m.cls + ' shrink-0">' + m.text + '</span>'
+      + '</div>'
+      + '<p class="text-[11.5px] text-[#8b92a5] leading-relaxed flex-grow">' + esc(p.description || '') + '</p>'
+      + '<div class="mt-4 flex items-end justify-between gap-3">'
+      + '<div>' + spark(p.stats && p.stats.trend, 120, 28)
+      + '<div class="text-[9px] text-[#6b7285] mt-1 tracking-widest uppercase">近 30 天成功率</div></div>'
+      + '<span class="text-[10px] px-2.5 py-1 rounded-full border border-white/10 text-[#c4c698] tracking-widest uppercase">' + esc(p.tags || '') + '</span>'
+      + '</div></a>';
+  }
+  fetch('/api/projects', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (list) {
+      var grid = document.getElementById('projectGrid');
+      if (!Array.isArray(list) || !list.length) { grid.innerHTML = '<div class="text-[#8b92a5] text-xs">暂无案例</div>'; return; }
+      grid.innerHTML = list.map(card).join('');
+    })
+    .catch(function () {
+      document.getElementById('projectGrid').innerHTML = '<div class="text-[#8b92a5] text-xs">案例加载失败，请刷新重试</div>';
+    });
+})();
+</script>
+  <script src="/visual-edit.js"></script>
+</body></html>

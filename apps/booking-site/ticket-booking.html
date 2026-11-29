@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <link rel="icon" href="brand/favicon.ico?v=20261129" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>约抢票 | 零柒Zero</title>
+<script src="/tailwind.js"></script>
+<style>
+@import url('https://fonts.loli.net/css2?family=Montserrat:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
+:root{--color-clay:#cf9a86;--color-text-muted:#8b92a5}
+body{background:radial-gradient(circle at 50% 50%, rgba(45,52,64,.5) 0%, rgba(22,26,33,1) 100%), #161a21;color:#eef0f4;font-family:'Montserrat','Noto Sans SC',sans-serif;min-height:100vh}
+.constraint-card{background:rgba(30,34,43,.55);border:1px solid rgba(255,255,255,.06);border-radius:2rem;backdrop-filter:blur(20px)}
+.field input,.field textarea{width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:.9rem;padding:.95rem 1rem;color:#fff;font-size:.85rem;outline:none;transition:.2s}
+.field input:focus,.field textarea:focus{border-color:var(--color-clay)}
+.field label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8b92a5;margin-bottom:8px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:.9rem 2rem;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.btn-primary{background:var(--color-clay);color:#1e222b}
+.btn-primary:hover{opacity:.9}
+.btn-ghost{border:1px solid rgba(255,255,255,.15);color:#eef0f4}
+</style>
+</head>
+<body class="antialiased">
+<nav class="fixed w-full z-50 py-6 bg-[#161a21]/70 backdrop-blur-md">
+  <div class="max-w-3xl mx-auto px-6 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-3"><img src="brand/zs-mark.svg" alt="ZERO STUDIO" class="w-9 h-9 rounded-xl" /><span class="text-lg font-black tracking-[.26em] text-white">ZERO STUDIO</span></a>
+    <div class="flex gap-6">
+      <a href="ticket.html" class="text-[10px] font-bold tracking-[.2em] text-[#8b92a5] uppercase hover:text-white">抢票说明</a>
+      <a href="portal.html" class="text-[10px] font-bold tracking-[.2em] text-[#e2bac8] uppercase hover:text-white">自助预约</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-6 pt-36 pb-20">
+  <div class="inline-block px-4 py-1.5 rounded-full border border-white/10 text-[10px] text-[#cf9a86] mb-6 tracking-[.2em] font-bold uppercase bg-white/5">Ticket Assist · 100r 起</div>
+  <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-3">约一场抢票</h1>
+  <p class="text-[#8b92a5] text-sm leading-relaxed mb-10 max-w-xl">填完提交，系统会立刻给你开一个票务系统账号（账号 + 密码），拿它去抢票门户登录、扫码 B 站、选票提交任务。开票前我会盯守。</p>
+
+  <form id="f" class="constraint-card p-8 md:p-10 space-y-6">
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="field"><label>微信号 / 联系方式</label><input id="wechat" placeholder="方便我联系你" autocomplete="off"></div>
+      <div class="field"><label>CN / 角色（可选）</label><input id="cn" placeholder="例如：雷电将军" autocomplete="off"></div>
+    </div>
+    <div class="field"><label>B 站活动链接</label><input id="link" placeholder="show.bilibili.com 活动链接" autocomplete="off"></div>
+    <div class="field"><label>想要的票（日期 / 票档 / 数量）</label><textarea id="note" rows="3" placeholder="例如：12月26日 内场 2 张，实名 3 人"></textarea></div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="submit" id="submit" class="btn btn-primary">提交并开户</button>
+      <a href="ticket.html" class="btn btn-ghost">先看流程</a>
+      <span id="msg" class="text-xs text-[#8b92a5]"></span>
+    </div>
+  </form>
+
+  <div id="done" class="constraint-card p-8 md:p-10 mt-8 hidden">
+    <div class="text-[10px] font-bold tracking-[.25em] text-[#cf9a86] uppercase mb-3">Account Ready</div>
+    <h2 class="text-2xl font-black text-white mb-4">账号已开好，去登录抢票门户</h2>
+    <div class="grid md:grid-cols-2 gap-3 mb-6">
+      <div class="rounded-xl bg-black/30 border border-white/10 p-4"><div class="text-[10px] text-[#8b92a5] tracking-widest mb-1">账号</div><div id="acc" class="text-lg font-bold text-white"></div></div>
+      <div class="rounded-xl bg-black/30 border border-white/10 p-4"><div class="text-[10px] text-[#8b92a5] tracking-widest mb-1">密码</div><div id="pwd" class="text-lg font-bold text-white"></div></div>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a id="go_sso" href="#" class="btn btn-primary hidden">从官网直接进入（免二次登录）</a>
+      <a id="go" href="/ticket/" target="_blank" rel="noopener" class="btn btn-ghost">打开抢票门户</a>
+      <button type="button" onclick="copyAll()" class="btn btn-ghost">复制账号密码</button>
+    </div>
+    <p id="sso_hint" class="text-[11px] text-[#8b92a5] mt-3 leading-relaxed hidden">「从官网直接进入」为一次性免登录链接，5 分钟内有效；过期后用上面的账号密码登录即可。</p>
+    <p class="text-[11px] text-[#8b92a5] mt-5 leading-relaxed">门户里：B 站账号登录 → 生成二维码 → 手机 B 站 App 扫码确认 → 粘贴活动链接 → 选日期票档 → 提交任务。密码只在这次显示，记得先复制。</p>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const msg = $('msg');
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const wechat = $('wechat').value.trim();
+  if (!wechat) { msg.textContent = '先填微信号'; return; }
+  $('submit').disabled = true; msg.textContent = '开户中…';
+  try {
+    const r = await fetch('/api/ticket_booking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        wechat,
+        cn: $('cn').value.trim(),
+        link: $('link').value.trim(),
+        note: $('note').value.trim()
+      })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.message || '开户失败');
+    $('acc').textContent = d.username;
+    $('pwd').textContent = d.password;
+    if (d.sso_url) {
+      $('go_sso').href = d.sso_url;
+      $('go_sso').classList.remove('hidden');
+      $('sso_hint').classList.remove('hidden');
+    }
+    $('done').classList.remove('hidden');
+    $('f').classList.add('hidden');
+    window.__acct = d;
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  } catch (err) {
+    msg.textContent = err.message;
+    $('submit').disabled = false;
+  }
+});
+function copyAll() {
+  const a = window.__acct || {};
+  navigator.clipboard.writeText(`账号：${a.username}\n密码：${a.password}\n门户：${a.portal_url}`)
+    .then(() => { msg.textContent = '已复制'; })
+    .catch(() => { msg.textContent = '复制失败，请手动选'; });
+}
+</script>
+  <script src="/visual-edit.js"></script>
+</body>
+</html>

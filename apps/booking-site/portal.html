@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <link rel="icon" href="brand/favicon.ico?v=20261129" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZERO STUDIO | 自助锁档系统</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/tailwind.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
+        @import url('https://fonts.loli.net/css2?family=Montserrat:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
         :root { --bg-color: #161a21; --card-bg: rgba(30, 34, 43, 0.4); --color-teal: #6fa8a5; --color-pink: #e2bac8; }
         body { background: radial-gradient(circle at 50% 50%, rgba(45, 52, 64, 0.5) 0%, rgba(22, 26, 33, 1) 100%), var(--bg-color); color: #eef0f4; font-family: 'Montserrat', 'Noto Sans SC', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
         .constraint-card { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 2rem; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
@@ -14,13 +17,44 @@
         .time-slot.disabled { opacity: 0.4; cursor: not-allowed; border-color: rgba(239, 68, 68, 0.3); color: #ef4444; }
         select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%238b92a5%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 1rem top 50%; background-size: 0.65rem auto; }
         select option { background-color: #161a21; color: white; }
-    </style>
-</head>
-<body class="antialiased p-6 py-12">
+        /* 防止输入框的固有最小宽度把 Grid 子项撑出卡片（移动端字段溢出） */
+        #booking-view .grid > * { min-width: 0; }
+        #booking-view input, #booking-view select, #booking-view textarea { min-width: 0; max-width: 100%; }
+            @media (max-width: 640px) {
+            body { align-items: flex-start; }
+            .constraint-card { border-radius: 1.25rem; }
+            #booking-view { padding: 16px 14px 22px; }
+            #booking-view label { font-size: 12px; letter-spacing: .08em; }
+            #booking-view .text-xs { font-size: 13px; line-height: 1.5; }
+            #booking-view input, #booking-view select, #booking-view textarea { font-size: 16px; }
+            #booking-view .grid { gap: 14px; }
+            #booking-view button { font-size: 13px; }
+        }
+        @media (max-width: 640px) {
+            html, body { max-width: 100%; overflow-x: hidden; }
+            body { align-items: flex-start; }
+            .constraint-card { border-radius: 1.25rem; min-width: 0; max-width: 100%; }
+            #login-view, #booking-view, #success-view { width: 100%; }
+            .constraint-card { width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; box-sizing: border-box !important; }
+            input, select, textarea, button { box-sizing: border-box !important; }
+            #login-view input, #login-view button { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
 
-    <div id="login-view" class="constraint-card w-full max-w-md p-10 animate-[fadeIn_0.5s_ease-out]">
+            #login-view h1 { font-size: 22px; letter-spacing: .12em; white-space: normal; }
+            #login-view .flex { flex-wrap: wrap; }
+            #booking-view { padding: 16px 14px 22px; }
+            #booking-view label { font-size: 12px; letter-spacing: .08em; }
+            #booking-view .text-xs { font-size: 13px; line-height: 1.5; }
+            #booking-view input, #booking-view select, #booking-view textarea { font-size: 16px; }
+            #booking-view .grid { gap: 14px; }
+            #booking-view button { font-size: 13px; }
+        }
+</style>
+</head>
+<body class="antialiased p-3 sm:p-6 py-6 sm:py-12">
+
+    <div id="login-view" class="constraint-card w-full max-w-lg p-6 sm:p-10 animate-[fadeIn_0.5s_ease-out]">
         <div class="text-center mb-10">
-            <h1 class="text-3xl font-black tracking-[0.3em] uppercase mb-2">ZERO</h1>
+            <div class="flex items-center justify-center gap-3 mb-2"><img src="brand/zs-mark.svg" class="w-10 h-10 rounded-xl" alt="ZERO STUDIO" /><h1 class="text-3xl font-black tracking-[0.24em] uppercase">ZERO STUDIO</h1></div>
             <p class="text-[#8b92a5] text-[10px] font-bold tracking-widest uppercase">Client Portal / 查看档期</p>
         </div>
         <div class="space-y-5">
@@ -33,12 +67,8 @@
         </div>
     </div>
 
-    <div id="booking-view" class="constraint-card w-full max-w-2xl p-8 md:p-10 hidden animate-[fadeIn_0.5s_ease-out]">
+    <div id="booking-view" class="constraint-card w-full max-w-5xl p-4 sm:p-6 md:p-10 hidden animate-[fadeIn_0.5s_ease-out]">
         
-        <div id="portalNoticeBox" class="mb-8 p-4 bg-[#6fa8a5]/10 border border-[#6fa8a5]/30 rounded-xl hidden">
-            <p class="text-[#6fa8a5] text-xs font-bold tracking-widest mb-1">✦ 预约须知 Notice</p>
-            <p id="portalNoticeText" class="text-sm text-gray-300 leading-relaxed whitespace-pre-wrap"></p>
-        </div>
 
         <div class="flex justify-between items-center mb-8 border-b border-white/10 pb-6">
             <div>
@@ -48,27 +78,53 @@
             <button onclick="logout()" class="text-[#8b92a5] text-xs hover:text-white transition underline underline-offset-4">放弃退出</button>
         </div>
 
+        <!-- ① 具体品类：从「选择服务」分类直接进来后，在这里选子项目 -->
+        <div class="rounded-3xl border border-[#6fa8a5]/25 bg-[#6fa8a5]/[0.04] p-5 md:p-6 mb-6">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                    <div class="text-sm font-black text-white tracking-widest">① 选择具体品类</div>
+                    <div class="text-[11px] text-[#8b92a5] mt-1">先选要预约的具体项目，再在下面选档期、填写信息</div>
+                </div>
+                <button type="button" onclick="backToServiceChooser()" class="text-[10px] text-[#6fa8a5] hover:text-white underline underline-offset-4 tracking-widest">← 换个分类</button>
+            </div>
+            <select id="servicePickSelect" onchange="onServicePickChange()" class="mt-3 w-full bg-black/30 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-[#6fa8a5] outline-none transition cursor-pointer">
+                <option value="">-- 请选择具体品类 --</option>
+            </select>
+            <div id="servicePickHint" class="text-[11px] text-[#8b92a5] mt-2"></div>
+        </div>
+
         <div class="grid md:grid-cols-2 gap-6">
-            <div class="md:col-span-2">
-                <label class="block text-xs text-[#8b92a5] font-bold tracking-widest mb-3 uppercase">选择活动企划</label>
-                <select id="eventSelect" onchange="handleEventChange()" class="w-full bg-black/30 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-[#6fa8a5] outline-none transition cursor-pointer">
-                    <option value="" disabled selected>-- 载入中 --</option>
-                </select>
+        <div class="md:col-span-2 rounded-3xl border border-white/10 bg-black/20 p-5 md:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <div class="text-sm font-black text-white tracking-widest">② 选择档期</div>
+                    <div class="text-[11px] text-[#8b92a5] mt-1">线上企划直接选；没有合适的就点「自选日期」，填写的项目名称会写入活动企划。</div>
+                </div>
+                <span id="scheduleSummary" class="text-[10px] px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#8b92a5] tracking-widest max-w-full truncate">未选择</span>
             </div>
-            <div>
-                <label class="block text-xs text-[#8b92a5] font-bold tracking-widest mb-3 uppercase">拍摄日期（自选）</label>
-                <select id="dateSelect" onchange="handleDateChange()" class="w-full bg-black/30 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-[#6fa8a5] outline-none transition cursor-pointer" disabled>
-                    <option value="" disabled selected>-- 先选择活动 --</option>
-                </select>
-                <input type="date" id="datePickerInput" class="hidden w-full bg-black/30 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-[#6fa8a5] outline-none transition mt-2" onchange="applyCustomDate()">
-                <button type="button" onclick="toggleCustomDate()" id="customDateToggle" class="mt-2 text-[10px] text-[#6fa8a5] hover:text-white transition underline underline-offset-4 tracking-widest uppercase disabled:opacity-40 disabled:cursor-not-allowed" disabled>线上仍未开放？自己选一个日期 →</button>
-            </div>
-            <div>
-                <label class="block text-xs text-[#e2bac8] font-bold tracking-widest mb-3 uppercase">拍摄时段 (可多选)</label>
-                <div class="grid grid-cols-2 gap-3" id="timeSlots">
-                    <p class="text-gray-500 text-xs col-span-2 mt-2">-- 请先选择日期 --</p>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">活动企划</label>
+                    <select id="eventSelect" onchange="handleEventChange()" class="w-full bg-black/30 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-[#6fa8a5] outline-none transition cursor-pointer">
+                        <option value="" disabled selected>-- 载入中 --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">拍摄日期</label>
+                    <select id="dateSelect" onchange="handleDateChange()" class="w-full bg-black/30 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-[#6fa8a5] outline-none transition cursor-pointer" disabled>
+                        <option value="" disabled selected>-- 先选择活动 --</option>
+                    </select>
+                    <input type="date" id="datePickerInput" class="hidden w-full bg-black/30 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-[#6fa8a5] outline-none transition mt-2" onchange="applyCustomDate()">
+                    <button type="button" onclick="toggleCustomDate()" id="customDateToggle" class="mt-2 text-[10px] text-[#6fa8a5] hover:text-white transition underline underline-offset-4 tracking-widest uppercase disabled:opacity-40 disabled:cursor-not-allowed">没找到企划？自选日期与项目名称 →</button>
                 </div>
             </div>
+            <div id="archiveTimeBlock">
+                <label class="block text-[10px] text-[#e2bac8] font-bold tracking-widest mb-2 uppercase">拍摄时段（可多选）</label>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="timeSlots">
+                    <p class="text-gray-500 text-xs col-span-full mt-1">-- 请先选择日期 --</p>
+                </div>
+            </div>
+        </div>
 
             <div>
                 <label class="block text-xs text-[#8b92a5] font-bold tracking-widest mb-3 uppercase">您的 CN (称呼)</label>
@@ -100,6 +156,10 @@
             </div>
         </div>
 
+        <div class="mt-6 flex justify-center">
+            <altcha-widget id="altchaWidget" challenge="/api/altcha/challenge" name="altcha" auto="onload"></altcha-widget>
+        </div>
+
         <div class="mt-8 pt-4">
             <button onclick="submitSchedule()" id="submitBtn" class="w-full bg-[#6fa8a5] text-[#161a21] font-black py-4 rounded-xl hover:bg-[#85c4c1] transition tracking-[0.2em] text-sm uppercase disabled:opacity-50 disabled:cursor-not-allowed" disabled>
                 请完善所有信息
@@ -107,7 +167,7 @@
         </div>
     </div>
 
-    <div id="success-view" class="constraint-card w-full max-w-md p-10 text-center hidden animate-[fadeIn_0.5s_ease-out]">
+    <div id="success-view" class="constraint-card w-full max-w-lg p-6 sm:p-10 text-center hidden animate-[fadeIn_0.5s_ease-out]">
         <div class="w-16 h-16 bg-[#6fa8a5]/20 rounded-full flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8 text-[#6fa8a5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></div>
         <h2 class="text-2xl font-black tracking-widest uppercase mb-2">档期已锁定</h2>
         <p class="text-[#8b92a5] text-xs mb-6 leading-relaxed">您的拍摄信息已成功记录并实时推送给摄影师。</p>
@@ -187,55 +247,95 @@
             }).catch(() => { availability = []; });
 
             fetch('/api/portal_settings').then(res => res.json()).then(data => {
-                if(data.notice) {
-                    document.getElementById('portalNoticeBox').classList.remove('hidden');
-                    document.getElementById('portalNoticeText').innerText = data.notice;
+                // 旧版页面没有公告节点，做空值保护，避免异常中断后面的活动/价格渲染
+                const noticeBox = document.getElementById('portalNoticeBox');
+                const noticeText = document.getElementById('portalNoticeText');
+                if (data.notice && noticeBox && noticeText) {
+                    noticeBox.classList.remove('hidden');
+                    noticeText.innerText = data.notice;
                 }
                 // 已归档的活动不再出现在客户自助列表，但仍可在中控台修改
                 eventsData = (data.events || []).filter(ev => !ev.archived);
                 const eventSelect = document.getElementById('eventSelect');
-                if(eventsData.length === 0) {
-                    eventSelect.innerHTML = '<option value="" disabled selected>暂无开放活动</option>';
-                    return;
-                }
-                eventSelect.innerHTML = '<option value="" disabled selected>-- 请选择企划活动 --</option>';
+                eventSelect.innerHTML = eventsData.length
+                    ? '<option value="" disabled selected>-- 请选择企划活动 --</option>'
+                    : '<option value="" disabled selected>暂无线上企划 · 请用自选日期</option>';
                 eventsData.forEach((ev, idx) => eventSelect.innerHTML += `<option value="${idx}">${ev.name}${ev.locked ? '（锁档·需咨询）' : ''}</option>`);
+                eventSelect.innerHTML += '<option value="__custom__">＋ 自选企划（自己填项目名称）</option>';
+                if (eventsData.length === 0) {
+                    // 线上没有可用企划时，直接把自选面板打开，客户可以直接填项目名称
+                    document.getElementById('dateSelect').disabled = false;
+                    document.getElementById('timeSlots').innerHTML = '<p class="text-[#cf9a86] text-xs col-span-full mt-1">-- 暂无线上企划，请在下方自选日期并填写项目名称 --</p>';
+                    const panel = document.getElementById('customPanel');
+                    if (panel && panel.classList.contains('hidden')) toggleCustomDate();
+                }
+                updateScheduleSummary();
                 
                 // 动态渲染价格项目
                 const depositSelect = document.getElementById('depositSelect');
                 depositSelect.innerHTML = ''; // 清空
                 
+                const depPct = Math.max(1, Math.min(100, Number(data.deposit_percent) || 30));
                 if (data.price_options) {
                     const lines = data.price_options.split('\n');
                     lines.forEach(line => {
                         const parts = line.split('|');
                         if (parts.length === 2) {
                             const name = parts[0].trim();
-                            const price = parts[1].trim();
-                            const opt = document.createElement('option');
-                            opt.value = price; // 提交给后台的金额
-                            opt.textContent = `${name} - ￥${price}`; // 显示给用户的文字
-                            depositSelect.appendChild(opt);
+                            const price = Math.round(Number(parts[1]) || 0);
+                            const dep = Math.round(price * depPct / 100);
+                            const full = document.createElement('option');
+                            full.value = `全款|${price}`;
+                            full.textContent = `全款 · ${name} - ￥${price}`;
+                            depositSelect.appendChild(full);
+                            const depOpt = document.createElement('option');
+                            depOpt.value = `定金|${dep}`;
+                            depOpt.textContent = `定金 ${depPct}% · ${name} - ￥${dep}`;
+                            depositSelect.appendChild(depOpt);
                         }
                     });
                 }
-            });
+                const other = document.createElement('option');
+                other.value = '__other__';
+                other.textContent = '其他金额（自定义）';
+                depositSelect.appendChild(other);
+                checkFormReady();
+            }).catch(err => { console.warn('portal_settings 加载失败', err); });
         });
 
         function handleEventChange() {
-            const idx = document.getElementById('eventSelect').value;
-            const ev = eventsData[idx];
+            const select = document.getElementById('eventSelect');
+            const idx = select.value;
             const dateSelect = document.getElementById('dateSelect');
             const toggle = document.getElementById('customDateToggle');
             selectedTimes = [];
             customDate = '';
 
+            // 活动企划选「自选企划」：直接进入自选模式
+            if (idx === '__custom__') {
+                customMode = true;
+                dateSelect.disabled = false;
+                dateSelect.innerHTML = '<option value="" disabled selected>-- 请在下方日历选择日期 --</option>';
+                setCustomUi(true);
+                renderCalendar();
+                updateScheduleSummary();
+                checkFormReady();
+                return;
+            }
+            customMode = false;
+            setCustomUi(false);
+            const ev = eventsData[idx];
+
             if (!ev) return;
 
             // 锁档活动：仍可查看，但提示需要联系摄影师解锁
             if (ev.locked && ev.note) {
-                document.getElementById('portalNoticeBox').classList.remove('hidden');
-                document.getElementById('portalNoticeText').innerText = ev.note;
+                const noticeBox = document.getElementById('portalNoticeBox');
+                const noticeText = document.getElementById('portalNoticeText');
+                if (noticeBox && noticeText) {
+                    noticeBox.classList.remove('hidden');
+                    noticeText.innerText = ev.note;
+                }
             }
 
             const dates = ev.dates.split(/[,，\n]/).map(d => d.trim()).filter(Boolean);
@@ -257,34 +357,45 @@
         }
 
         function toggleCustomDate() {
-            const picker = document.getElementById('datePickerInput');
-            if (picker.classList.contains('hidden')) {
-                picker.classList.remove('hidden');
-                const idx = document.getElementById('eventSelect').value;
-                const ev = eventsData[idx];
-                const first = ev ? parseDateLabel((ev.dates || '').split(/[,，\n]/)[0]) : '';
-                if (first && !picker.value) picker.value = first;
-                picker.focus();
-            } else {
-                picker.classList.add('hidden');
+            if (window.customMode) { exitCustomMode(); return; }
+            window.customMode = true;
+            customDate = '';
+            selectedTimes = [];
+            const sel = document.getElementById('dateSelect');
+            if (sel) {
+                sel.disabled = false;
+                sel.innerHTML = '<option value="" disabled selected>-- 请在下方日历选择日期 --</option>';
             }
+            setCustomUi(true);
+            renderCalendar();
+            updateScheduleSummary();
+            checkFormReady();
+        }
+
+        function exitCustomMode() {
+            window.customMode = false;
+            customDate = '';
+            selectedTimes = [];
+            setCustomUi(false);
+            const sel = document.getElementById('dateSelect');
+            if (sel) {
+                sel.innerHTML = '<option value="" disabled selected>-- 先选择活动 --</option>';
+            }
+            const evSel = document.getElementById('eventSelect');
+            if (evSel) {
+                const first = Array.from(evSel.options).find(o => o.value !== '__custom__' && o.value !== '');
+                if (first) {
+                    evSel.value = first.value;
+                    handleEventChange();
+                    return;
+                }
+            }
+            updateScheduleSummary();
+            checkFormReady();
         }
 
         function applyCustomDate() {
-            const picked = document.getElementById('datePickerInput').value;
-            if (!picked) return;
-            customDate = picked;
-            selectedTimes = [];
-            const idx = document.getElementById('eventSelect').value;
-            const ev = eventsData[idx];
-            if (!ev) return;
-            const label = `${parseInt(picked.slice(5, 7), 10)}月${parseInt(picked.slice(8, 10), 10)}日`;
-            const dateSelect = document.getElementById('dateSelect');
-            let hasOption = false;
-            for (const opt of dateSelect.options) { if (opt.value === label) hasOption = true; }
-            if (!hasOption) dateSelect.innerHTML += `<option value="${label}">${label}（自选）</option>`;
-            dateSelect.value = label;
-            handleDateChange();
+            /* 由日历点选代替（pickCustomDate） */
         }
 
         function handleDateChange() {
@@ -292,13 +403,34 @@
             const dateStr = document.getElementById('dateSelect').value;
             const ev = eventsData[idx];
             selectedTimes = [];
-            if (!ev) return;
+            if (!ev) {
+                if (customMode) {
+                    document.getElementById('timeSlots').innerHTML = '<p class="text-[#cf9a86] text-xs col-span-2 mt-2">-- 自选日期已选，时段用上方「自选时段」添加 --</p>';
+                    renderCustomChips();
+                    checkFormReady();
+                }
+                return;
+            }
 
             const timeContainer = document.getElementById('timeSlots');
             timeContainer.innerHTML = '';
             const slots = slotsFor(ev.name, dateStr);
             if (slots.length === 0) {
-                timeContainer.innerHTML = '<p class="text-gray-500 text-xs col-span-2 mt-2">-- 该日期暂未开放时段，请联系摄影师 --</p>';
+                // 自选日期：后台没配时段，给一组默认时段，客户可先约，具体时间写备注
+                const isCustom = customDate && dateStr.indexOf('（自选）') >= 0;
+                if (!isCustom) {
+                    timeContainer.innerHTML = '<p class="text-gray-500 text-xs col-span-2 mt-2">-- 该日期暂未开放时段，可点上方「自己选一个日期」预约 --</p>';
+                    checkFormReady();
+                    return;
+                }
+                const defaults = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+                timeContainer.innerHTML = '<p class="text-[#6fa8a5] text-[10px] col-span-2 tracking-widest uppercase">自选日期 · 先选时段，具体时间可写备注</p>';
+                defaults.forEach(t => {
+                    const taken = bookedSlots.some(b => b.date === dateStr && b.time === t);
+                    timeContainer.innerHTML += taken
+                        ? `<button disabled class="time-slot disabled border border-red-500/30 rounded-xl p-3 text-xs line-through">${t} (已满)</button>`
+                        : `<button class="time-slot border border-white/10 rounded-xl p-3 text-xs text-[#8b92a5] hover:border-white/30 transition" onclick="toggleTime(this, '${t}')">${t}</button>`;
+                });
                 checkFormReady();
                 return;
             }
@@ -324,7 +456,7 @@
                 currentWechat = vx;
                 document.getElementById('clientNameDisplay').innerText = vx;
                 document.getElementById('login-view').classList.add('hidden');
-                document.getElementById('booking-view').classList.remove('hidden');
+                showServiceChooser();
             }, 300);
         }
 
@@ -345,7 +477,19 @@
         document.getElementById('cnInput').addEventListener('input', checkFormReady);
         document.getElementById('characterInput').addEventListener('input', checkFormReady);
         document.getElementById('qtyInput').addEventListener('input', checkFormReady);
-        document.getElementById('depositSelect').addEventListener('change', checkFormReady);
+        document.getElementById('depositSelect').addEventListener('change', (e) => {
+            if (e.target.value === '__other__') {
+                const v = prompt('请输入本次付款金额（元）');
+                const n = Math.max(0, Number(v) || 0);
+                if (n > 0) {
+                    e.target.options[e.target.selectedIndex].value = `其他|${Math.round(n)}`;
+                    e.target.options[e.target.selectedIndex].textContent = `其他金额 - ￥${Math.round(n)}`;
+                } else {
+                    e.target.value = '';
+                }
+            }
+            checkFormReady();
+        });
         document.getElementById('wechatNameInput').addEventListener('input', checkFormReady);
 
         function checkFormReady() {
@@ -359,12 +503,32 @@
             const btn = document.getElementById('submitBtn');
             
             // 绑定微信号与微信昵称即可直接锁档，无需再让客户输口令
-            if(eventIdx && dateStr && selectedTimes.length > 0 && cn && char && qty >= 1 && deposit && wxName) {
+            const evInput = document.getElementById('customEventInput');
+            const eventOk = customMode
+                ? !!(evInput && evInput.value.trim())
+                : (!!eventIdx && eventIdx !== '__custom__');
+            const svcOk = !!window.__service;
+            if(svcOk && eventOk && dateStr && selectedTimes.length > 0 && cn && char && qty >= 1 && deposit && wxName) {
                 btn.disabled = false;
                 btn.innerText = `绑定微信并锁定 ${selectedTimes.length} 个时段`;
             } else {
                 btn.disabled = true;
-                btn.innerText = "请完善信息并绑定微信昵称";
+                btn.innerText = svcOk ? "请完善信息并绑定微信昵称" : "请先选择具体品类";
+            }
+            if (typeof updateScheduleSummary === 'function') updateScheduleSummary();
+        }
+
+        function altchaValue() {
+            const hidden = document.querySelector('input[name="altcha"]');
+            if (hidden && hidden.value) return hidden.value;
+            const widget = document.getElementById('altchaWidget');
+            return (widget && widget.value) ? widget.value : '';
+        }
+
+        function resetAltcha() {
+            const widget = document.getElementById('altchaWidget');
+            if (widget && typeof widget.reset === 'function') {
+                try { widget.reset(); } catch (_) {}
             }
         }
 
@@ -372,18 +536,33 @@
             const btn = document.getElementById('submitBtn');
             btn.innerText = "提交验证中..."; btn.disabled = true;
 
+            const altcha = altchaValue();
+            if (!altcha) {
+                btn.innerText = "请先完成人机验证";
+                btn.disabled = false;
+                return;
+            }
+
             const idx = document.getElementById('eventSelect').value;
+            const customName = ((document.getElementById('customEventInput') || {}).value || '').trim();
+            const svc = window.__service || null;
+            const userRemarks = document.getElementById('remarksInput').value.trim();
             const payload = {
                 wechat: currentWechat,
                 wechat_name: document.getElementById('wechatNameInput').value.trim(),
                 cn: document.getElementById('cnInput').value.trim(),
                 character: document.getElementById('characterInput').value.trim(),
-                event_name: eventsData[idx].name,
+                event_name: customMode
+                    ? (customName || '自选企划')
+                    : (eventsData[idx] ? eventsData[idx].name : ''),
                 date: document.getElementById('dateSelect').value,
                 times: selectedTimes, 
                 deposit: document.getElementById('depositSelect').value,
                 quantity: document.getElementById('qtyInput').value,
-                remarks: document.getElementById('remarksInput').value.trim()
+                service_id: svc ? svc.id : '',
+                service_title: svc ? svc.title : '',
+                altcha: altcha,
+                remarks: [svc ? `品类：${svc.title}` : '', userRemarks].filter(Boolean).join('\n')
             };
 
             fetch('/api/save-schedule', {
@@ -411,13 +590,586 @@
                 } else {
                     alert(data.message || "提交失败");
                     btn.innerText = "重新锁定"; btn.disabled = false;
+                    resetAltcha();
                     // 刷新一下最新的被占用的时间
                     fetch('/api/booked-times').then(res => res.json()).then(d => { bookedSlots = d; handleDateChange(); });
                 }
-            }).catch(err => { alert("网络错误"); btn.innerText = "确认锁定"; btn.disabled = false; });
+            }).catch(err => { alert("网络错误"); btn.innerText = "确认锁定"; btn.disabled = false; resetAltcha(); });
         }
 
         function logout() { window.location.href = 'index.html'; }
     </script>
+
+    <script>
+    /* ==== 自选日期（日历）+ 自选时段 + 自定义项目 ==== */
+    window.customMode = false;
+    let calCursor = new Date();
+    window.customSlots = ['10:00-12:00', '13:00-15:00', '15:00-17:00', '17:00-19:00'];
+
+    function buildCustomPanel() {
+        const anchor = document.getElementById('archiveTimeBlock');
+        if (!anchor || document.getElementById('customPanel')) return;
+        const panel = document.createElement('div');
+        panel.id = 'customPanel';
+        panel.className = 'hidden mt-5 rounded-2xl border border-[#cf9a86]/30 bg-[#cf9a86]/[0.05] p-4 md:p-5';
+        panel.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <div class="text-sm font-black text-white tracking-widest">自选日期与项目</div>
+              <div class="text-[10px] text-[#8b92a5] mt-1">线上没有合适的企划时用这里；项目名称会写入「活动企划」，提交后在订单与中控台可见。</div>
+            </div>
+            <button type="button" onclick="toggleCustomDate()" class="text-[10px] text-[#8b92a5] hover:text-white shrink-0 whitespace-nowrap">退出自选</button>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,350px)_minmax(0,1fr)] gap-5">
+            <div class="rounded-2xl bg-black/30 border border-white/10 p-4 mx-auto w-full max-w-md lg:max-w-none">
+              <div class="flex items-center justify-between mb-3">
+                <button type="button" onclick="calShift(-1)" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10">‹</button>
+                <span id="calTitle" class="text-xs font-bold tracking-widest text-white whitespace-nowrap"></span>
+                <button type="button" onclick="calShift(1)" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10">›</button>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-[10px] text-center text-[#8b92a5] tracking-widest mb-1">
+                <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+              </div>
+              <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
+            </div>
+            <div class="space-y-5 min-w-0">
+              <div>
+                <label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">项目名称（写入活动企划）</label>
+                <input id="customEventInput" oninput="syncCustomName()" placeholder="例如：XX 漫展 / 生日棚拍" class="w-full bg-black/30 border border-white/10 rounded-xl p-3.5 text-white text-sm focus:border-[#cf9a86] outline-none transition">
+                <p class="text-[10px] text-[#6b7285] mt-1.5">提交后订单与中控台的「活动企划」会显示这个名称</p>
+              </div>
+              <div>
+                <label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">自选时段（点选，可多个）</label>
+                <div id="customSlotChips" class="flex flex-wrap gap-2 mb-2.5"></div>
+                <div class="flex gap-2">
+                  <input id="customSlotInput" placeholder="如 14:00-16:00" class="flex-1 min-w-0 bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#cf9a86] outline-none transition">
+                  <button type="button" onclick="addCustomSlot()" class="shrink-0 px-4 rounded-xl bg-[#cf9a86] text-[#161a21] text-xs font-black tracking-widest">添加</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        anchor.insertAdjacentElement('afterend', panel);
+    }
+
+    // 自选模式：显示自选面板、隐藏普通「拍摄时段」区块（避免两套时段控件打架）
+    function setCustomUi(on) {
+        const timeBlock = document.getElementById('archiveTimeBlock');
+        if (timeBlock) timeBlock.classList.toggle('hidden', !!on);
+        const panel = document.getElementById('customPanel');
+        if (panel) panel.classList.toggle('hidden', !on);
+        const toggle = document.getElementById('customDateToggle');
+        if (toggle) toggle.textContent = on ? '退出自选，改选线上企划' : '没找到企划？自选日期与项目名称 →';
+    }
+
+    function calShift(n) { calCursor.setMonth(calCursor.getMonth() + n); renderCalendar(); }
+
+    function renderCalendar() {
+        const grid = document.getElementById('calGrid');
+        const title = document.getElementById('calTitle');
+        if (!grid) return;
+        const y = calCursor.getFullYear(), m = calCursor.getMonth();
+        title.textContent = `${y} 年 ${m + 1} 月`;
+        const first = new Date(y, m, 1);
+        const startIdx = (first.getDay() + 6) % 7; // 周一开头
+        const days = new Date(y, m + 1, 0).getDate();
+        const now = new Date();
+        const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        let html = '';
+        for (let i = 0; i < startIdx; i++) html += '<span></span>';
+        for (let d = 1; d <= days; d++) {
+            const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const label = `${m + 1}月${d}日`;
+            const past = iso < todayIso;
+            const isSel = customDate === iso;
+            const isToday = iso === todayIso;
+            html += `<button type="button" ${past ? 'disabled' : `onclick="pickCustomDate('${label}','${iso}')"`}
+                class="h-10 w-full rounded-lg text-[12px] transition ${past ? 'text-gray-600 cursor-not-allowed' : (isSel ? 'bg-[#cf9a86] text-[#161a21] font-bold' : 'text-gray-300 hover:bg-white/10')} ${isToday && !isSel ? 'ring-1 ring-[#6fa8a5]/60' : ''}">${d}</button>`;
+        }
+        grid.innerHTML = html;
+        renderCustomChips();
+    }
+
+    // 把「自选企划：xxx」同步进活动企划下拉，并刷新顶部档期摘要
+    function syncCustomName() {
+        const name = ((document.getElementById('customEventInput') || {}).value || '').trim();
+        const evSel = document.getElementById('eventSelect');
+        if (evSel) {
+            let opt = Array.from(evSel.options).find(o => o.value === '__custom__');
+            if (!opt) {
+                evSel.insertAdjacentHTML('beforeend', '<option value="__custom__">＋ 自选企划（自己填项目名称）</option>');
+                opt = Array.from(evSel.options).find(o => o.value === '__custom__');
+            }
+            if (opt) opt.textContent = '自选企划：' + (name || '未命名');
+            evSel.value = '__custom__';
+        }
+        updateScheduleSummary();
+        if (typeof checkFormReady === 'function') checkFormReady();
+    }
+
+    function updateScheduleSummary() {
+        const el = document.getElementById('scheduleSummary');
+        if (!el) return;
+        const idx = (document.getElementById('eventSelect') || {}).value || '';
+        const name = customMode
+            ? (((document.getElementById('customEventInput') || {}).value || '').trim() || '自选企划')
+            : ((eventsData[idx] && eventsData[idx].name) || '');
+        const date = (document.getElementById('dateSelect') || {}).value || '';
+        const times = (window.selectedTimes || selectedTimes || []).length
+            ? (window.selectedTimes || selectedTimes).join(' / ') : '';
+        const svcTitle = window.__service ? window.__service.title : '';
+        const parts = [svcTitle, name, date, times].filter(Boolean);
+        if (!parts.length) {
+            el.textContent = '未选择';
+            el.className = 'text-[10px] px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#8b92a5] tracking-widest max-w-full truncate';
+            return;
+        }
+        el.textContent = parts.join(' · ');
+        el.className = 'text-[10px] px-3 py-1 rounded-full bg-[#6fa8a5]/15 border border-[#6fa8a5]/30 text-[#84c5c1] tracking-widest max-w-full truncate';
+    }
+
+    function pickCustomDate(label, iso) {
+        customMode = true;
+        customDate = iso;
+        setCustomUi(true);
+        const evSel = document.getElementById('eventSelect');
+        if (evSel) {
+            let opt = Array.from(evSel.options).find(o => o.value === '__custom__');
+            if (!opt) {
+                evSel.insertAdjacentHTML('beforeend', '<option value="__custom__">＋ 自选企划（自己填项目名称）</option>');
+                opt = Array.from(evSel.options).find(o => o.value === '__custom__');
+            }
+            if (opt) evSel.value = '__custom__';
+        }
+        const sel = document.getElementById('dateSelect');
+        sel.disabled = false;
+        let has = false;
+        for (const o of sel.options) { if (o.value === label) has = true; }
+        if (!has) { const o = document.createElement('option'); o.value = label; o.textContent = label + '（自选）'; sel.appendChild(o); }
+        sel.value = label;
+        handleDateChange();
+        renderCalendar();
+        syncCustomName();
+        checkFormReady();
+    }
+
+    function renderCustomChips() {
+        const box = document.getElementById('customSlotChips');
+        if (!box) return;
+        box.innerHTML = customSlots.length
+            ? customSlots.map(t => `<button type="button" onclick="toggleCustomSlot('${t}')" class="px-3 py-1.5 rounded-full text-[11px] border transition ${selectedTimes.includes(t) ? 'bg-[#cf9a86] text-[#161a21] border-[#cf9a86] font-bold' : 'bg-black/30 text-gray-300 border-white/15 hover:border-white/30'}">${t}</button>`).join('')
+            : '<span class="text-[10px] text-[#8b92a5]">还没加时段</span>';
+    }
+
+    function addCustomSlot() {
+        const inp = document.getElementById('customSlotInput');
+        const v = ((inp || {}).value || '').trim();
+        if (!v) return;
+        if (!customSlots.includes(v)) customSlots.push(v);
+        inp.value = '';
+        renderCustomChips();
+        if (typeof checkFormReady === 'function') checkFormReady();
+    }
+
+    function toggleCustomSlot(t) {
+        if (selectedTimes.includes(t)) selectedTimes = selectedTimes.filter(x => x !== t);
+        else selectedTimes.push(t);
+        renderCustomChips();
+        if (typeof checkFormReady === 'function') checkFormReady();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        buildCustomPanel();
+        renderCalendar();
+    });
+    </script>
+
+    <script>
+    /* ==== 先选服务（约拍 / 约摄影 / 约开发 / 约抢票） ==== */
+    window.__cats = [{ key: '全部', label: '全部' }];
+    window.__services = [];
+    window.__cat = '全部';
+    window.__svcPick = '';
+    window.__service = null;
+
+    function ensureChooser() {
+        if (document.getElementById('choose-view')) return;
+        const v = document.createElement('div');
+        v.id = 'choose-view';
+        v.className = 'hidden constraint-card w-full max-w-5xl p-5 sm:p-8 md:p-10 animate-[fadeIn_0.5s_ease-out]';
+        v.innerHTML = `
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-black tracking-widest uppercase mb-1">选择服务</h2>
+              <p class="text-[#8b92a5] text-xs font-bold tracking-widest">Client: <span id="chooseClient" class="text-white"></span></p>
+            </div>
+            <button onclick="logout()" class="text-[#8b92a5] text-xs hover:text-white underline underline-offset-4">放弃退出</button>
+          </div>
+          <div id="catHeader" class="hidden mb-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] text-[#8b92a5] font-bold tracking-widest uppercase">当前分类</div>
+                <div id="catTitle" class="text-lg font-black text-white mt-0.5"></div>
+              </div>
+              <button id="catBack" onclick="backToCats()" class="text-[10px] text-[#8b92a5] hover:text-white underline underline-offset-4 tracking-widest">← 返回分类</button>
+            </div>
+            <div class="max-w-sm">
+              <label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">选择具体品类</label>
+              <select id="catServiceSelect" onchange="onCatServiceChange()" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none cursor-pointer">
+                <option value="">全部品类</option>
+              </select>
+            </div>
+          </div>
+          <div id="svcList" class="grid md:grid-cols-2 gap-3"></div>
+          <div id="ticketForm" class="hidden mt-6 p-5 rounded-2xl bg-black/25 border border-white/10">
+            <div class="flex items-center justify-between mb-4">
+              <div class="text-sm font-bold text-white" id="tfTitle">抢票需求</div>
+              <button onclick="resetSimpleForm()" class="text-[10px] text-[#8b92a5] hover:text-white underline underline-offset-4 tracking-widest">返回选择</button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">微信名 / 昵称</label>
+                <input id="tfWxName" placeholder="方便我加你" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none"></div>
+              <div><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">联系电话</label>
+                <input id="tfPhone" placeholder="手机号" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none"></div>
+            </div>
+            <div class="mt-4"><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">B 站 / 大麦 活动链接</label>
+              <input id="tfLink" placeholder="粘贴活动页链接" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none"></div>
+            <div class="grid md:grid-cols-3 gap-4 mt-4">
+              <div><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">场次 / 日期</label>
+                <input id="tfDate" placeholder="如 12月26日 19:30" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none"></div>
+              <div><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">票档</label>
+                <input id="tfTier" placeholder="如 内场 880" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none"></div>
+              <div><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">数量 / 实名人数</label>
+                <input id="tfQty" placeholder="如 2 张 / 2 人" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none"></div>
+            </div>
+            <div class="mt-4"><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">补充说明（选座偏好 / 收货信息 / 其他）</label>
+              <textarea id="tfNote" rows="3" placeholder="有座位要求、连座、收货地址等写这里" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none resize-none"></textarea></div>
+            <div class="mt-4 flex items-center gap-3">
+              <button onclick="submitTicket()" id="tfSubmit" class="px-5 py-3 rounded-full bg-[#cf9a86] text-[#161a21] text-xs font-black tracking-widest">提交抢票需求</button>
+              <span id="tfMsg" class="text-xs text-[#8b92a5]"></span>
+            </div>
+            <p class="text-[10px] text-[#6b7285] mt-3 leading-relaxed">提交后我会开一个票务账号给你，凭账号登录抢票门户扫码 B 站、提交任务。100r 起，按场次与票档报价。</p>
+          </div>
+          <div id="ticketResult" class="hidden mt-6 p-5 rounded-2xl bg-black/30 border border-[#6fa8a5]/40"></div>
+          <div id="simpleForm" class="hidden mt-6 p-5 rounded-2xl bg-black/25 border border-white/10">
+            <div class="flex items-center justify-between mb-4">
+              <div class="text-sm font-bold text-white" id="sfTitle">填写需求</div>
+              <button onclick="backToServices()" class="text-[10px] text-[#8b92a5] hover:text-white underline underline-offset-4 tracking-widest">返回选择</button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">期望时间</label>
+                <input id="sfTime" placeholder="例如：12月26日下午 / 随时" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none"></div>
+              <div><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">预算（可选）</label>
+                <input id="sfBudget" placeholder="例如：500 以内" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none"></div>
+            </div>
+            <div class="mt-4"><label class="block text-[10px] text-[#8b92a5] font-bold tracking-widest mb-2 uppercase">需求说明</label>
+              <textarea id="sfNeed" rows="3" placeholder="想拍什么 / 要做什么，越具体越好" class="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-white text-sm focus:border-[#6fa8a5] outline-none resize-none"></textarea></div>
+            <div class="mt-4 flex items-center gap-3">
+              <button onclick="submitSimple()" id="sfSubmit" class="px-5 py-3 rounded-full bg-[#6fa8a5] text-[#161a21] text-xs font-black tracking-widest">提交需求</button>
+              <span id="sfMsg" class="text-xs text-[#8b92a5]"></span>
+            </div>
+          </div>`;
+        const booking = document.getElementById('booking-view');
+        booking.parentNode.insertBefore(v, booking);
+    }
+
+    async function showServiceChooser() {
+        ensureChooser();
+        document.getElementById('chooseClient').innerText = currentWechat || '';
+        resetSimpleForm();
+        window.__cat = '全部';
+        document.getElementById('choose-view').classList.remove('hidden');
+        document.getElementById('booking-view').classList.add('hidden');
+        if (!window.__services.length) {
+            try {
+                const r = await fetch('/api/services', { cache: 'no-store' });
+                window.__services = await r.json();
+            } catch (e) { window.__services = []; }
+        }
+        // 分类完全由服务卡的 category_label 决定，后台改了就跟着变
+        const labels = [];
+        (window.__services || []).forEach(x => {
+            if (x.hidden) return;
+            const l = (x.category_label || x.category || '其他').trim();
+            if (l && !labels.includes(l)) labels.push(l);
+        });
+        window.__cats = [{ key: '全部', label: '全部' }].concat(labels.map(l => ({ key: l, label: l })));
+        if (!window.__cats.some(c => c.key === window.__cat)) window.__cat = '全部';
+        renderCatHeader();
+        renderServices();
+    }
+
+    function renderCatHeader() {
+        const header = document.getElementById('catHeader');
+        if (!header) return;
+        const isAll = !window.__cat || window.__cat === '全部';
+        header.classList.toggle('hidden', isAll);
+        if (isAll) return;
+        document.getElementById('catTitle').textContent = window.__cat;
+        const list = (window.__services || []).filter(s => !s.hidden && (s.category_label || s.category || '其他') === window.__cat);
+        const sel = document.getElementById('catServiceSelect');
+        sel.innerHTML = '<option value="">全部品类</option>' + list.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
+        if (!list.some(s => s.id === window.__svcPick)) window.__svcPick = '';
+        sel.value = window.__svcPick;
+    }
+
+    function onCatServiceChange() {
+        const sel = document.getElementById('catServiceSelect');
+        window.__svcPick = sel ? sel.value : '';
+        renderServices();
+    }
+
+    function resetSimpleForm() {
+        const f = document.getElementById('simpleForm');
+        if (f) f.classList.add('hidden');
+        const tf = document.getElementById('ticketForm');
+        if (tf) tf.classList.add('hidden');
+        window.__service = null;
+        const msg = document.getElementById('sfMsg');
+        if (msg) msg.innerText = '';
+    }
+    function setCat(k) {
+        window.__cat = k;
+        window.__svcPick = '';
+        resetSimpleForm();
+        renderCatHeader();
+        renderServices();
+    }
+    function backToCats() {
+        window.__cat = '全部';
+        window.__svcPick = '';
+        resetSimpleForm();
+        renderCatHeader();
+        renderServices();
+    }
+
+    function renderServices() {
+        const list = (window.__services || []).filter(s => !s.hidden);
+        // 一级：没选分类时，只显示 3 个大类入口
+        if (window.__cat === '全部' || !window.__cat) {
+            const groups = (window.__cats || []).filter(c => c.key !== '全部');
+            document.getElementById('svcList').innerHTML = groups.map(g => {
+                const n = list.filter(s => (s.category_label || s.category) === g.key).length;
+                return `<button onclick="openCategory('${g.key}')" class="text-left p-6 rounded-2xl bg-black/25 border border-white/10 hover:border-white/25 hover:bg-white/[0.04] transition">
+                    <div class="text-white font-bold text-base mb-1">${g.label}</div>
+                    <div class="text-[10px] text-[#8b92a5] tracking-widest uppercase">${n} 项服务</div>
+                    <div class="mt-4 text-[11px] text-[#6fa8a5]">进入 →</div>
+                </button>`;
+            }).join('');
+            return;
+        }
+        const shown = list.filter(s => {
+            if ((s.category_label || s.category || '其他') !== window.__cat) return false;
+            if (window.__svcPick && s.id !== window.__svcPick) return false;
+            return true;
+        });
+        document.getElementById('svcList').innerHTML = shown.map(s => {
+            const price = s.priceMode === 'dual'
+                ? `￥${s.price_a} / ￥${s.price_b}`
+                : `￥${s.price} ${s.unit || ''}`;
+            const feats = (s.features || []).slice(0, 3).map(f => `<li class="flex gap-2"><span class="text-[#6fa8a5]">·</span><span>${f}</span></li>`).join('');
+            const mode = s.booking_mode || 'event';
+            const btn = mode === 'event' ? '选时间锁档' : (mode === 'ticket' ? '去约抢票' : '提交商议');
+            return `<div class="p-5 rounded-2xl bg-black/25 border border-white/10 hover:border-white/20 transition">
+              <div class="mb-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="text-white font-bold text-sm leading-snug min-w-0 break-words">${s.title}</div>
+                  <div class="text-[#e2bac8] text-xs font-bold whitespace-nowrap shrink-0">${price}</div>
+                </div>
+                <div class="text-[10px] text-[#8b92a5] tracking-widest uppercase mt-1">${s.subtitle || ''}</div>
+              </div>
+              <ul class="text-[11px] text-[#8b92a5] space-y-1 mb-4">${feats}</ul>
+              ${s.coming_soon
+                ? `<button disabled class="w-full py-2.5 rounded-full text-[11px] font-black tracking-widest border border-white/10 text-[#8b92a5] cursor-not-allowed">暂未开放</button>`
+                : `<button onclick="pickService('${s.id}')" class="w-full py-2.5 rounded-full text-[11px] font-black tracking-widest ${mode === 'event' ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-[#6fa8a5] text-[#161a21]'}">${btn}</button>`}
+            </div>`;
+        }).join('') || '<p class="text-[#8b92a5] text-xs">该分类暂无上架服务</p>';
+    }
+
+    // ===== 从分类卡片直接进入锁档页，并在锁档页里选「具体品类」 =====
+    function servicesInCat(cat) {
+        return (window.__services || []).filter(s => !s.hidden && (s.category_label || s.category || '其他') === cat);
+    }
+
+    function openCategory(key) {
+        const list = servicesInCat(key);
+        const canLock = list.some(s => ['event', 'standing'].includes(s.booking_mode || 'event'));
+        if (canLock) { enterBookingCategory(key); return; }
+        // 抢票/咨询类仍走服务卡，进入各自表单
+        setCat(key);
+    }
+
+    function enterBookingCategory(key) {
+        window.__cat = key;
+        window.__svcPick = '';
+        resetSimpleForm();
+        const list = servicesInCat(key);
+        const sel = document.getElementById('servicePickSelect');
+        if (sel) {
+            sel.innerHTML = '<option value="">-- 请选择具体品类 --</option>' + list.map(s => {
+                const price = s.priceMode === 'dual'
+                    ? `￥${s.price_a} / ￥${s.price_b}`
+                    : (s.price ? `￥${s.price} ${s.unit || ''}` : '');
+                return `<option value="${s.id}">${s.title}${price ? ' · ' + price : ''}</option>`;
+            }).join('');
+            sel.value = '';
+        }
+        document.getElementById('choose-view').classList.add('hidden');
+        document.getElementById('booking-view').classList.remove('hidden');
+        onServicePickChange();
+        updateScheduleSummary();
+        checkFormReady();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function onServicePickChange() {
+        const sel = document.getElementById('servicePickSelect');
+        const id = sel ? sel.value : '';
+        const s = (window.__services || []).find(x => x.id === id) || null;
+        window.__service = s;
+        const hint = document.getElementById('servicePickHint');
+        if (hint) {
+            if (!s) {
+                hint.textContent = '选择后这里会显示该品类的价格与说明';
+            } else {
+                const price = s.priceMode === 'dual'
+                    ? `￥${s.price_a} / ￥${s.price_b}`
+                    : (s.price ? `￥${s.price} ${s.unit || ''}` : '');
+                hint.innerHTML = `<span class="text-white">${s.title}</span>${price ? ' · ' + price : ''}${s.note ? ' · ' + s.note : ''}`;
+            }
+        }
+        checkFormReady();
+    }
+
+    function backToServiceChooser() {
+        document.getElementById('booking-view').classList.add('hidden');
+        document.getElementById('choose-view').classList.remove('hidden');
+        window.__service = null;
+        resetSimpleForm();
+    }
+
+    function pickService(id) {
+        const s = (window.__services || []).find(x => x.id === id);
+        if (!s) return;
+        window.__service = s;
+        const mode = s.booking_mode || 'event';
+        resetSimpleForm();
+        if (mode === 'event' || mode === 'standing') {
+            document.getElementById('choose-view').classList.add('hidden');
+            document.getElementById('booking-view').classList.remove('hidden');
+            if (mode === 'standing') {
+                // 常驻服务：随时可约，但仍选时间；直接打开日历，项目名预填服务名
+                const panel = document.getElementById('customPanel');
+                if (panel && panel.classList.contains('hidden')) toggleCustomDate();
+                window.customMode = true;
+                const evi = document.getElementById('customEventInput');
+                if (evi && !evi.value) evi.value = s.title;
+            }
+            checkFormReady();
+        } else if (mode === 'ticket') {
+            resetSimpleForm();
+            window.__service = s;
+            const tf = document.getElementById('ticketForm');
+            if (tf) {
+                tf.classList.remove('hidden');
+                document.getElementById('tfTitle').textContent = s.title + ' · 抢票需求';
+                document.getElementById('tfMsg').textContent = '';
+            }
+        } else {
+            document.getElementById('simpleForm').classList.remove('hidden');
+            document.getElementById('sfTitle').innerText = s.title + (s.priceMode === 'dual' ? '' : ' · ￥' + (s.price || '—') + (s.unit || ''));
+            document.getElementById('sfMsg').innerText = '';
+            document.getElementById('sfNeed').value = '';
+            document.getElementById('sfTime').value = '';
+            document.getElementById('sfBudget').value = '';
+        }
+    }
+
+
+    async function submitTicket() {
+        const s = window.__service || {};
+        const msg = document.getElementById('tfMsg');
+        const wxName = document.getElementById('tfWxName').value.trim();
+        const link = document.getElementById('tfLink').value.trim();
+        if (!wxName) { msg.innerText = '先填微信名'; return; }
+        if (!link) { msg.innerText = '先贴活动链接'; return; }
+        const note = [
+            '场次：' + document.getElementById('tfDate').value.trim(),
+            '票档：' + document.getElementById('tfTier').value.trim(),
+            '数量/实名：' + document.getElementById('tfQty').value.trim(),
+            '电话：' + document.getElementById('tfPhone').value.trim(),
+            '微信名：' + wxName,
+            '备注：' + document.getElementById('tfNote').value.trim()
+        ].join('\n');
+        document.getElementById('tfSubmit').disabled = true;
+        msg.innerText = '开户中…';
+        try {
+            const r = await fetch('/api/ticket_booking', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    wechat: wxName, cn: (s.title || ''), link: link,
+                    note: note, want_time: document.getElementById('tfDate').value.trim()
+                })
+            });
+            const d = await r.json();
+            if (!r.ok || !d.ok) throw new Error(d.message || '开户失败');
+            const box = document.getElementById('ticketResult');
+            box.innerHTML = `
+              <div class="text-sm font-bold text-white mb-1">账号已开好</div>
+              <div class="text-[11px] text-[#8b92a5] mb-4">用下面的账号登录抢票门户，扫码 B 站、粘贴活动链接即可提交任务。</div>
+              <div class="grid md:grid-cols-2 gap-3 mb-4">
+                <div class="rounded-xl bg-black/30 border border-white/10 p-4"><div class="text-[10px] text-[#8b92a5] tracking-widest mb-1">账号</div><div class="text-lg font-bold text-white">${d.username}</div></div>
+                <div class="rounded-xl bg-black/30 border border-white/10 p-4"><div class="text-[10px] text-[#8b92a5] tracking-widest mb-1">密码</div><div class="text-lg font-bold text-white">${d.password}</div></div>
+              </div>
+              <div id="loginQrBox" class="flex items-center gap-4 mb-4"><div class="w-32 h-32 rounded-xl bg-white/10 animate-pulse"></div><div class="text-[11px] text-[#8b92a5] leading-relaxed">正在生成登录二维码…</div></div>
+              <a href="${d.portal_url}" target="_blank" rel="noopener" class="inline-flex px-5 py-2.5 rounded-full bg-[#6fa8a5] text-[#161a21] text-[11px] font-black tracking-widest">打开抢票门户</a>`;
+            box.classList.remove('hidden');
+            document.getElementById('ticketForm').classList.add('hidden');
+            fetch('/api/ticket_login_qr', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ wechat: wxName })
+            }).then(function (r) { return r.json(); }).then(function (q) {
+                var slot = document.getElementById('loginQrBox');
+                if (slot && q && q.qr) {
+                    slot.innerHTML = '<img src="' + q.qr + '" class="w-32 h-32 rounded-xl bg-white p-2">' +
+                      '<div class="text-[11px] text-[#8b92a5] leading-relaxed">这个是登录二维码<br>去抢票门户点「上传二维码登录」上传它<br>10 分钟内有效</div>';
+                } else if (slot) {
+                    slot.innerHTML = '<div class="text-[11px] text-[#8b92a5]">二维码生成失败，可先用账号密码登录</div>';
+                }
+            }).catch(function () {});
+        } catch (e) { msg.innerText = e.message; }
+        document.getElementById('tfSubmit').disabled = false;
+    }
+
+    function backToServices() { document.getElementById('simpleForm').classList.add('hidden'); }
+
+    async function submitSimple() {
+        const s = window.__service;
+        if (!s) return;
+        const msg = document.getElementById('sfMsg');
+        const need = document.getElementById('sfNeed').value.trim();
+        if (!need) { msg.innerText = '写一下需求吧'; return; }
+        document.getElementById('sfSubmit').disabled = true;
+        msg.innerText = '提交中…';
+        try {
+            const r = await fetch('/api/service_request', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    wechat: currentWechat,
+                    service_id: s.id, service_title: s.title, category: s.category || '',
+                    booking_mode: s.booking_mode || '', want_time: document.getElementById('sfTime').value.trim(),
+                    budget: document.getElementById('sfBudget').value.trim(), need
+                })
+            });
+            const d = await r.json();
+            if (!r.ok || !d.ok) throw new Error(d.message || '提交失败');
+            msg.innerText = '已提交，我会尽快微信找你';
+            document.getElementById('sfSubmit').disabled = false;
+        } catch (e) { msg.innerText = e.message; document.getElementById('sfSubmit').disabled = false; }
+    }
+
+    document.addEventListener('DOMContentLoaded', ensureChooser);
+    </script>
+    <script type="module" src="/altcha.min.js"></script>
+  <script src="/visual-edit.js"></script>
 </body>
 </html>

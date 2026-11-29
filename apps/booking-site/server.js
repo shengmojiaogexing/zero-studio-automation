@@ -937,6 +937,52 @@ app.post('/api/worker/upload', requireWorkerToken, (req, res) => {
     });
 });
 
+/** 本地拷卡连接软件健康检查（只需 X-Worker-Token） */
+app.get('/api/worker/card-ping', requireWorkerToken, (req, res) => {
+    workerHeartbeat.last_seen_ms = Date.now();
+    workerHeartbeat.last_ip = req.ip || (req.socket && req.socket.remoteAddress) || '';
+    workerHeartbeat.last_path = req.path || '';
+    res.json({
+        status: 'ok',
+        service: 'zero-studio-booking-site',
+        public_base_url: getPublicBaseUrl(req),
+        time: new Date().toISOString()
+    });
+});
+
+/** 本地拷卡连接软件专用：上传单张 2048px WebP 选图预览图到服务器 /previews/<batch_id>/ */
+app.post('/api/worker/upload-preview', requireWorkerToken, (req, res) => {
+    const rawBatch = String(req.query.batch_id || req.get('X-Batch-Id') || 'local_batch').trim();
+    const safeBatch = rawBatch.replace(/[^\w.\-]/g, '_').slice(0, 80) || 'local_batch';
+    const previewUpload = multer({
+        storage: multer.diskStorage({
+            destination: (req2, file, cb) => {
+                const dir = path.join(PREVIEW_OUTPUT_DIR, safeBatch);
+                fs.mkdirSync(dir, { recursive: true });
+                cb(null, dir);
+            },
+            filename: (req2, file, cb) => {
+                const safeName = path.basename(String(file.originalname || 'preview.webp')).replace(/[^\w.\-]/g, '_');
+                cb(null, safeName);
+            }
+        }),
+        limits: { fileSize: 30 * 1024 * 1024 }
+    }).single('file');
+
+    previewUpload(req, res, (err) => {
+        if (err) return res.status(400).json({ status: 'error', message: err.message });
+        if (!req.file) return res.status(400).json({ status: 'error', message: '未收到预览图文件' });
+        const previewUrl = `/previews/${safeBatch}/${req.file.filename}`;
+        res.json({
+            status: 'ok',
+            batch_id: safeBatch,
+            filename: req.file.filename,
+            bytes: req.file.size,
+            preview_url: previewUrl
+        });
+    });
+});
+
 /** 公网原片下载：Windows 随身修图机在外网（不在家庭局域网）时，按需从 Mac 拉取客户选中的原片 */
 app.get('/api/worker/assets/:assetId/raw', requireWorkerToken, async (req, res) => {
     try {
@@ -1051,6 +1097,7 @@ async function initDb() {
     await dbRun("PRAGMA busy_timeout = 5000;");
 
     await dbRun("CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY, notice TEXT, price_cz TEXT, price_hgh TEXT)");
+    await dbRun("CREATE TABLE IF NOT EXISTS push_events (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, content TEXT, created_at TEXT)");
     await ensureColumns('settings', [
         { name: 'price_hgh', definition: 'TEXT' }
     ]);
@@ -1366,7 +1413,15 @@ function parseLegacySlatePayload(payload) {
     return null;
 }
 
+function recordPushEvent(titleText, bodyText) {
+    dbRun(
+        "INSERT INTO push_events (title, content, created_at) VALUES (?, ?, ?)",
+        [String(titleText || ''), String(bodyText || ''), new Date().toISOString()]
+    ).catch(() => {});
+}
+
 function sendPushPlusNotification(titleText, bodyText) {
+    recordPushEvent(titleText, bodyText);
     if (!PUSHPLUS_TOKEN) return;
     const title = encodeURIComponent(titleText);
     const body = encodeURIComponent(bodyText);
@@ -2017,6 +2072,20 @@ app.get('/booking-qr/:token', async (req, res) => {
 });
 
 // 4.2 中控台用：按订单 id 直接取二维码（base64 DataURL，方便复制 / 下载 / 微信转发）
+app.get('/api/admin/push_events', adminAuth, async (req, res) => {
+    try {
+        const after = Math.max(0, Number(req.query.after_id) || 0);
+        const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
+        const rows = await dbAll(
+            "SELECT id, title, content, created_at FROM push_events WHERE id > ? ORDER BY id ASC LIMIT ?",
+            [after, limit]
+        );
+        res.json({ status: 'ok', events: rows, last_id: rows.length ? rows[rows.length - 1].id : after });
+    } catch (err) {
+        res.status(500).json({ status: 'error', message: err.message });
+    }
+});
+
 app.get('/api/admin/bookings/:id/qr', adminAuth, async (req, res) => {
     try {
         const bookingId = parseInt(req.params.id, 10);
@@ -2129,7 +2198,7 @@ app.get('/api/internal/bookings/:id', requireInternalKey, async (req, res) => {
 });
 
 // 5. 接收拷卡与聚类结果，事务写入批次、资产与多对多关联表，并将关联订单状态流转为 CLUSTERED
-app.post('/api/internal/batches', requireInternalKey, async (req, res) => {
+async function handleIngestBatchPost(req, res) {
     const body = req.body || {};
     const {
         batch_id,
@@ -2317,7 +2386,10 @@ app.post('/api/internal/batches', requireInternalKey, async (req, res) => {
         const statusCode = err.statusCode || 500;
         res.status(statusCode).json({ status: 'error', message: err.message });
     }
-});
+}
+
+app.post('/api/internal/batches', requireInternalKey, handleIngestBatchPost);
+app.post('/api/worker/ingest-batch', requireWorkerToken, handleIngestBatchPost);
 
 // ==================== 插卡拷卡：手动分类分人（批次 / 素材 / 归属） ====================
 
