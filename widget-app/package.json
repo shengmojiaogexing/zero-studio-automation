@@ -1,6 +1,6 @@
 {
   "name": "zero-studio-widget",
-  "version": "1.2.1",
+  "version": "1.2.4",
   "description": "ZERO STUDIO 服务器与订单悬浮窗",
   "main": "main.js",
   "author": "ZERO STUDIO",

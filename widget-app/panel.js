@@ -8,6 +8,11 @@ function setTab(tab) {
   if (tab === 'chat') setTimeout(() => $('cmdInput').focus(), 60);
 }
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+const ONLY = new URLSearchParams(location.search).get('only');
+if (ONLY === 'chat' || ONLY === 'img') {
+  document.querySelectorAll('.tab').forEach((b) => { b.style.display = 'none'; });
+  setTab(ONLY);
+}
 $('closeBtn').addEventListener('click', () => window.zs.closePanel());
 window.zs.onPanelTab((tab) => setTab(tab));
 

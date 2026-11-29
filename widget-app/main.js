@@ -6,6 +6,7 @@ const { WebSocketServer } = require('ws');
 
 let widgetWin = null;
 let panelWin = null;
+let imgWin = null;
 let panelSide = null;
 let panelPositioning = false;
 let panelSnapTimer = null;
@@ -410,8 +411,8 @@ function createWidget() {
   };
   widgetWin.on('move', persist);
   widgetWin.on('move', () => {
-    if (!panelWin || panelWin.isDestroyed() || !panelWin.isVisible()) return;
-    positionPanel();
+    if (panelWin && !panelWin.isDestroyed() && panelWin.isVisible()) positionPanel();
+    if (imgWin && !imgWin.isDestroyed() && imgWin.isVisible()) positionImagePanel();
   });
   widgetWin.on('resize', persist);
   widgetWin.webContents.on('did-finish-load', () => {
@@ -473,6 +474,34 @@ function positionPanel() {
   }
   setTimeout(() => { panelPositioning = false; }, 600);
 }
+function attachSnap(win) {
+  win.on('move', () => {
+    if (panelPositioning) return;
+    clearTimeout(panelSnapTimer);
+    panelSnapTimer = setTimeout(() => {
+      if (!win || win.isDestroyed() || !widgetWin || widgetWin.isDestroyed()) return;
+      const p = win.getBounds();
+      const w = widgetWin.getBounds();
+      const wa = screen.getDisplayMatching(w).workArea;
+      const gap = 8, th = 80;
+      const options = [
+        { d: Math.abs(p.x - (w.x - p.width - gap)), x: w.x - p.width - gap, y: p.y },
+        { d: Math.abs(p.x - (w.x + w.width + gap)), x: w.x + w.width + gap, y: p.y },
+        { d: Math.abs(p.y - (w.y - p.height - gap)), x: p.x, y: w.y - p.height - gap },
+        { d: Math.abs(p.y - (w.y + w.height + gap)), x: p.x, y: w.y + w.height + gap },
+      ];
+      const best = options.sort((a, b) => a.d - b.d)[0];
+      if (!best || best.d > th) return;
+      const nx = Math.min(Math.max(best.x, wa.x + 4), wa.x + wa.width - p.width - 4);
+      const ny = Math.min(Math.max(best.y, wa.y + 4), wa.y + wa.height - p.height - 4);
+      if (Math.abs(nx - p.x) < 2 && Math.abs(ny - p.y) < 2) return;
+      panelPositioning = true;
+      win.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
+      setTimeout(() => { panelPositioning = false; }, 300);
+    }, 160);
+  });
+  win.on('closed', () => { if (win === panelWin) panelWin = null; if (win === imgWin) imgWin = null; });
+}
 function createPanel() {
   if (panelWin && !panelWin.isDestroyed()) return panelWin;
   const b = panelTargetBounds();
@@ -484,51 +513,68 @@ function createPanel() {
     icon: path.join(__dirname, 'assets', 'icon.ico'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false },
   });
-  panelWin.loadFile('panel.html');
+  panelWin.loadFile('panel.html', { query: { only: 'chat' } });
   setTimeout(() => { panelPositioning = false; }, 600);
-  panelWin.on('move', () => {
-    if (panelPositioning) return;
-    clearTimeout(panelSnapTimer);
-    panelSnapTimer = setTimeout(() => {
-      if (!panelWin || panelWin.isDestroyed() || !widgetWin || widgetWin.isDestroyed()) return;
-      const p = panelWin.getBounds();
-      const w = widgetWin.getBounds();
-      const wa = screen.getDisplayMatching(w).workArea;
-      const gap = 8, th = 80;
-      const options = [
-        { d: Math.abs(p.x - (w.x - p.width - gap)), axis: 'x', x: w.x - p.width - gap, y: p.y },
-        { d: Math.abs(p.x - (w.x + w.width + gap)), axis: 'x', x: w.x + w.width + gap, y: p.y },
-        { d: Math.abs(p.y - (w.y - p.height - gap)), axis: 'y', x: p.x, y: w.y - p.height - gap },
-        { d: Math.abs(p.y - (w.y + w.height + gap)), axis: 'y', x: p.x, y: w.y + w.height + gap },
-      ];
-      const best = options.sort((a, b) => a.d - b.d)[0];
-      if (!best || best.d > th) return;
-      const nx = Math.min(Math.max(best.x, wa.x + 4), wa.x + wa.width - p.width - 4);
-      const ny = Math.min(Math.max(best.y, wa.y + 4), wa.y + wa.height - p.height - 4);
-      if (Math.abs(nx - p.x) < 2 && Math.abs(ny - p.y) < 2) return;
-      panelPositioning = true;
-      panelWin.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
-      setTimeout(() => { panelPositioning = false; }, 300);
-    }, 160);
-  });
-  panelWin.on('closed', () => { panelWin = null; });
+  attachSnap(panelWin);
   return panelWin;
 }
+function positionImagePanel() {
+  if (!imgWin || imgWin.isDestroyed() || !widgetWin || widgetWin.isDestroyed()) return;
+  const b = panelTargetBounds();
+  const w = widgetWin.getBounds();
+  const wa = screen.getDisplayMatching(w).workArea;
+  const c = panelWin && !panelWin.isDestroyed() && panelWin.isVisible() ? panelWin.getBounds() : null;
+  const hit = (r) => (r.x < w.x + w.width && r.x + r.width > w.x && r.y < w.y + w.height && r.y + r.height > w.y)
+    || (c && r.x < c.x + c.width && r.x + r.width > c.x && r.y < c.y + c.height && r.y + r.height > c.y);
+  const candidates = [
+    { x: b.x, y: b.y },
+    c ? { x: c.x - b.width - 8, y: c.y } : null,
+    c ? { x: c.x + c.width + 8, y: c.y } : null,
+    { x: w.x, y: w.y + w.height + 8 },
+    { x: w.x, y: w.y - b.height - 8 },
+    { x: w.x + w.width + 8, y: w.y },
+    { x: w.x - b.width - 8, y: w.y },
+  ].filter(Boolean).map((r) => ({
+    x: Math.min(Math.max(r.x, wa.x + 4), wa.x + wa.width - b.width - 4),
+    y: Math.min(Math.max(r.y, wa.y + 4), wa.y + wa.height - b.height - 4),
+  }));
+  const pick = candidates.find((r) => !hit({ x: r.x, y: r.y, width: b.width, height: b.height })) || candidates[0];
+  imgWin.setBounds({ x: pick.x, y: pick.y, width: b.width, height: b.height }, false);
+}
+function createImagePanel() {
+  if (imgWin && !imgWin.isDestroyed()) return imgWin;
+  const b = panelTargetBounds();
+  panelPositioning = true;
+  imgWin = new BrowserWindow({
+    width: b.width, height: b.height, x: b.x, y: b.y,
+    frame: false, transparent: true, resizable: true, skipTaskbar: true,
+    alwaysOnTop: Boolean(loadSettings().alwaysOnTop), hasShadow: false, minWidth: 260, minHeight: 420,
+    icon: path.join(__dirname, 'assets', 'icon.ico'),
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false },
+  });
+  imgWin.loadFile('panel.html', { query: { only: 'img' } });
+  setTimeout(() => { panelPositioning = false; }, 600);
+  attachSnap(imgWin);
+  return imgWin;
+}
 function openPanel(tab) {
+  if (tab === 'img') {
+    const fresh = !imgWin || imgWin.isDestroyed() || !imgWin.isVisible();
+    const win = createImagePanel();
+    if (fresh) positionImagePanel();
+    const show = () => { if (!win || win.isDestroyed()) return; if (!win.isVisible()) win.show(); win.focus(); };
+    if (win.webContents.isLoading()) win.webContents.once('did-finish-load', show); else show();
+    return;
+  }
   const fresh = !panelWin || panelWin.isDestroyed() || !panelWin.isVisible();
   const win = createPanel();
   if (fresh) positionPanel();
-  const show = () => {
-    if (!win || win.isDestroyed()) return;
-    if (!win.isVisible()) win.show();
-    win.focus();
-    win.webContents.send('panel:tab', tab === 'chat' ? 'chat' : 'img');
-  };
+  const show = () => { if (!win || win.isDestroyed()) return; if (!win.isVisible()) win.show(); win.focus(); };
   if (win.webContents.isLoading()) win.webContents.once('did-finish-load', show);
   else show();
 }
 ipcMain.handle('panel:open', (_e, tab) => { openPanel(tab); return { ok: true }; });
-ipcMain.on('panel:close', () => { if (panelWin && !panelWin.isDestroyed()) panelWin.close(); });
+ipcMain.on('panel:close', (e) => { const w = BrowserWindow.fromWebContents(e.sender); if (w && !w.isDestroyed()) w.close(); });
 
 function createTray() {
   const icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'icon.ico'));
