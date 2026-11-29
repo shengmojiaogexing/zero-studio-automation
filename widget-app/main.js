@@ -9,6 +9,11 @@ let panelWin = null;
 let imgWin = null;
 let panelSide = null;
 const panelStates = { chat: { snapped: false, dx: 0, dy: 0 }, img: { snapped: false, dx: 0, dy: 0 } };
+let deckOn = false;
+let deckFront = 'chat';
+let deckDrag = null;
+let deckDragTimer = null;
+let deckSyncing = false;
 let panelPositioning = false;
 let panelSnapTimer = null;
 
@@ -490,13 +495,34 @@ function positionPanel() {
 }
 function attachSnap(win) {
   win.on('move', () => {
-    if (panelPositioning) return;
+    if (panelPositioning || deckSyncing) return;
+    if (deckOn) {
+      const b = win.getBounds();
+      if (!deckDrag || deckDrag.win !== win) deckDrag = { win, x: b.x, y: b.y };
+      const dx = b.x - deckDrag.x;
+      const dy = b.y - deckDrag.y;
+      if (dx || dy) {
+        const other = win === panelWin ? imgWin : panelWin;
+        if (other && !other.isDestroyed()) {
+          const ob = other.getBounds();
+          deckSyncing = true;
+          other.setBounds({ x: ob.x + dx, y: ob.y + dy, width: ob.width, height: ob.height }, false);
+          setTimeout(() => { deckSyncing = false; }, 30);
+        }
+        deckDrag.x = b.x;
+        deckDrag.y = b.y;
+      }
+      clearTimeout(deckDragTimer);
+      deckDragTimer = setTimeout(() => { deckDrag = null; deckSyncing = false; }, 260);
+      return;
+    }
     clearTimeout(panelSnapTimer);
     panelSnapTimer = setTimeout(() => {
       if (!win || win.isDestroyed() || !widgetWin || widgetWin.isDestroyed()) return;
       const p = win.getBounds();
       const w = widgetWin.getBounds();
       const wa = screen.getDisplayMatching(w).workArea;
+      setTimeout(arrangeDeck, 420);
       const key = win === panelWin ? 'chat' : 'img';
       const ix = Math.max(0, Math.min(p.x + p.width, w.x + w.width) - Math.max(p.x, w.x));
       const iy = Math.max(0, Math.min(p.y + p.height, w.y + w.height) - Math.max(p.y, w.y));
@@ -508,6 +534,7 @@ function attachSnap(win) {
         win.setAlwaysOnTop(true, 'floating');
         win.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
         setTimeout(() => { panelPositioning = false; }, 300);
+        setTimeout(arrangeDeck, 360);
         return;
       }
       const gap = 8, th = 80;
@@ -526,9 +553,50 @@ function attachSnap(win) {
       panelPositioning = true;
       win.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
       setTimeout(() => { panelPositioning = false; }, 300);
+      setTimeout(arrangeDeck, 360);
     }, 160);
   });
   win.on('closed', () => { if (win === panelWin) panelWin = null; if (win === imgWin) imgWin = null; });
+}
+function deckWindows() {
+  const chat = panelWin && !panelWin.isDestroyed() && panelWin.isVisible() ? panelWin : null;
+  const img = imgWin && !imgWin.isDestroyed() && imgWin.isVisible() ? imgWin : null;
+  return { chat, img };
+}
+function sendDeck(payload) {
+  [panelWin, imgWin].forEach((w) => { if (w && !w.isDestroyed() && !w.webContents.isDestroyed()) w.webContents.send('deck:mode', payload); });
+}
+function arrangeDeck(force = false) {
+  const { chat, img } = deckWindows();
+  if (!chat || !img) {
+    if (deckOn) { deckOn = false; sendDeck({ on: false }); }
+    return;
+  }
+  const a = chat.getBounds(), b = img.getBounds();
+  const ix = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x));
+  const iy = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+  const area = ix * iy;
+  const minArea = Math.min(a.width * a.height, b.width * b.height);
+  if (!force && area < minArea * 0.3) {
+    if (deckOn) { deckOn = false; sendDeck({ on: false }); }
+    return;
+  }
+  deckOn = true;
+  const front = deckFront === 'img' ? img : chat;
+  const back = deckFront === 'img' ? chat : img;
+  const ax = Math.min(a.x, b.x), ay = Math.min(a.y, b.y);
+  const f = front.getBounds(), k = back.getBounds();
+  panelPositioning = true;
+  front.setBounds({ x: ax, y: ay, width: f.width, height: f.height }, true);
+  back.setBounds({ x: ax, y: ay + 14, width: k.width, height: k.height }, true);
+  front.moveTop();
+  sendDeck({ on: true, front: deckFront });
+  setTimeout(() => { panelPositioning = false; }, 300);
+}
+function flipDeck() {
+  if (!deckOn) return;
+  deckFront = deckFront === 'chat' ? 'img' : 'chat';
+  arrangeDeck(true);
 }
 function createPanel() {
   if (panelWin && !panelWin.isDestroyed()) return panelWin;
@@ -591,7 +659,7 @@ function openPanel(tab) {
     const fresh = !imgWin || imgWin.isDestroyed() || !imgWin.isVisible();
     const win = createImagePanel();
     if (fresh) positionImagePanel();
-    const show = () => { if (!win || win.isDestroyed()) return; if (!win.isVisible()) win.show(); win.focus(); };
+    const show = () => { if (!win || win.isDestroyed()) return; if (!win.isVisible()) win.show(); win.focus(); setTimeout(arrangeDeck, 500); };
     if (win.webContents.isLoading()) win.webContents.once('did-finish-load', show); else show();
     return;
   }
@@ -603,6 +671,7 @@ function openPanel(tab) {
   else show();
 }
 ipcMain.handle('panel:open', (_e, tab) => { openPanel(tab); return { ok: true }; });
+ipcMain.on('panel:flip', () => flipDeck());
 ipcMain.on('panel:close', (e) => { const w = BrowserWindow.fromWebContents(e.sender); if (w && !w.isDestroyed()) w.close(); });
 
 function createTray() {

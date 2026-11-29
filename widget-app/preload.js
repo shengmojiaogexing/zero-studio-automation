@@ -41,6 +41,8 @@ contextBridge.exposeInMainWorld('zs', {
   onPanelTab: (cb) => ipcRenderer.on('panel:tab', (_e, tab) => cb(tab)),
   onGlow: (cb) => ipcRenderer.on('widget:glow', () => cb()),
   onDomainStatus: (cb) => ipcRenderer.on('domain:status', (_e, s) => cb(s)),
+  onDeck: (cb) => ipcRenderer.on('deck:mode', (_e, s) => cb(s)),
+  flipPanel: () => ipcRenderer.send('panel:flip'),
   notify: (title, body) => ipcRenderer.invoke('notify:show', title, body),
   openSettings: () => ipcRenderer.send('widget:openSettings'),
   toggleLock: () => ipcRenderer.send('widget:lock'),

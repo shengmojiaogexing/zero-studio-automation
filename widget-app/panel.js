@@ -15,6 +15,20 @@ if (ONLY === 'chat' || ONLY === 'img') {
 }
 $('closeBtn').addEventListener('click', () => window.zs.closePanel());
 window.zs.onPanelTab((tab) => setTab(tab));
+let deckMode = false;
+let lastFlip = 0;
+window.zs.onDeck((s) => {
+  deckMode = Boolean(s && s.on);
+  document.body.classList.toggle('deck', deckMode);
+});
+window.addEventListener('wheel', (e) => {
+  if (!deckMode) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now - lastFlip < 360) return;
+  lastFlip = now;
+  window.zs.flipPanel();
+}, { passive: false });
 
 function showEmptyChat() {
   $('chatLog').innerHTML = '<div class="emptyChat"><div><b>开始对话</b>输入一句话，或点下面的快捷指令<br>AI 会直接帮你处理订单、文件和电脑操作</div></div>';
