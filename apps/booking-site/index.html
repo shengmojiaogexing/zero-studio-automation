@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <link rel="icon" href="brand/favicon.ico?v=20261129" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZERO STUDIO | 摄影企划与自助预约</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>零柒Zero | 摄影企划</title>
+    <script src="/tailwind.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
+        @import url('https://fonts.loli.net/css2?family=Montserrat:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
         :root { --bg-color: #161a21; --card-bg: rgba(30, 34, 43, 0.4); --card-border: rgba(255, 255, 255, 0.04); --color-teal: #6fa8a5; --color-pink: #e2bac8; --color-khaki: #c4c698; --color-text-main: #eef0f4; --color-text-muted: #8b92a5; }
         body { background: radial-gradient(circle at 50% 50%, rgba(45, 52, 64, 0.5) 0%, rgba(22, 26, 33, 1) 100%), var(--bg-color); color: var(--color-text-main); font-family: 'Montserrat', 'Noto Sans SC', sans-serif; min-height: 100vh; scroll-behavior: smooth; position: relative; overflow-x: hidden; }
         body::before { content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeContrast amount='1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1; mix-blend-mode: overlay; }
@@ -34,17 +37,20 @@
     <div class="relative-content">
         <nav class="fixed w-full z-50 py-6">
             <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
-                <a href="index.html" class="text-xl font-display tracking-[0.3em] text-white">ZERO</a>
+                <a href="index.html" class="flex items-center gap-3"><img src="brand/zs-mark.svg" alt="ZERO STUDIO" class="w-9 h-9 rounded-xl" /><span class="text-lg font-display tracking-[0.28em] text-white" data-content="brand_name">ZERO STUDIO</span></a>
                 <div class="hidden md:flex items-center gap-4">
                     <div class="nav-container" id="nav-group">
                         <div class="nav-indicator" id="nav-indicator"></div>
-                        <a href="#services" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#8b92a5] uppercase">服务列表</a>
-                        <a href="#portfolio" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#8b92a5] uppercase">作品图库</a>
-                        <a href="#workflow" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#8b92a5] uppercase">流程须知</a>
-                        <a href="portal.html" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#e2bac8] uppercase">自助预约</a>
+                        <a href="#services" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#8b92a5] uppercase" data-content="nav_services">服务列表</a>
+                        <a href="#portfolio" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#8b92a5] uppercase" data-content="nav_portfolio">作品图库</a>
+                        <a href="projects.html" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#8b92a5] uppercase" data-content="nav_projects">开发案例</a>
+                        <a href="#workflow" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#8b92a5] uppercase" data-content="nav_workflow">流程须知</a>
+                        <a href="portal.html" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#e2bac8] uppercase" data-content="nav_booking">自助预约</a>
+                        <a href="/ticket/" class="nav-item text-[10px] font-bold tracking-[0.2em] text-[#84c5c1] uppercase" data-content="nav_ticket">票务门户</a>
                     </div>
                 </div>
-                <div class="md:hidden">
+                <div class="md:hidden flex items-center gap-2">
+                    <a href="/ticket/" class="text-[10px] font-bold tracking-widest text-[#84c5c1] border border-[#84c5c1]/30 px-3 py-1.5 rounded-full uppercase">票务</a>
                     <a href="portal.html" class="text-[10px] font-bold tracking-widest text-[#e2bac8] border border-[#e2bac8]/30 px-3 py-1.5 rounded-full uppercase">自助预约</a>
                 </div>
             </div>
@@ -53,15 +59,16 @@
         <header class="min-h-screen flex items-center relative px-6 max-w-7xl mx-auto pt-20 pb-10">
             <div class="absolute right-[5%] top-[10%] w-[400px] h-[500px] rounded-[6rem] bg-[#6fa8a5] opacity-10 blur-3xl -z-10 bg-shape"></div>
             <div class="w-full md:w-3/4 lg:w-2/3 flex flex-col items-start relative z-10">
-                <div class="animate-on-load inline-block px-4 py-1.5 rounded-full border border-white/10 text-[10px] text-[#c4c698] mb-8 tracking-[0.2em] font-bold uppercase bg-white/5 backdrop-blur-sm">Status: Available</div>
+                <div class="animate-on-load inline-block px-4 py-1.5 rounded-full border border-white/10 text-[10px] text-[#c4c698] mb-8 tracking-[0.2em] font-bold uppercase bg-white/5 backdrop-blur-sm" data-content="hero_badge">Status: Available</div>
                 <h1 class="animate-on-load delay-100 font-display text-5xl md:text-7xl lg:text-8xl mb-8 leading-[1.05] text-white">
-                    定格破次元的<br/>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#8b92a5] font-light tracking-[0.15em] text-3xl md:text-5xl lg:text-6xl block mt-4 uppercase">LIGHT & SHADOW.</span>
+                    <span data-content="hero_title1">定格破次元的</span><br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#8b92a5] font-light tracking-[0.15em] text-3xl md:text-5xl lg:text-6xl block mt-4 uppercase" data-content="hero_title2">LIGHT & SHADOW.</span>
                 </h1>
-                <p class="animate-on-load delay-200 text-sm md:text-base text-[#8b92a5] max-w-xl mb-12 leading-relaxed tracking-wide">专注二次元漫展场照、专属棚拍与绝美外景。用镜头的温度记录共鸣时刻。</p>
+                <p class="animate-on-load delay-200 text-sm md:text-base text-[#8b92a5] max-w-xl mb-12 leading-relaxed tracking-wide" data-content="hero_desc">专注二次元漫展场照、专属棚拍与绝美外景。用镜头的温度记录共鸣时刻。</p>
                 <div class="animate-on-load delay-300 flex flex-wrap gap-4">
-                    <a href="#services" class="pill-btn pill-btn-primary">服务列表</a>
-                    <a href="portfolio.html" class="pill-btn pill-btn-outline">作品图库</a>
+                    <a href="#services" class="pill-btn pill-btn-primary" data-content="cta_services">服务列表</a>
+                    <a href="portfolio.html" class="pill-btn pill-btn-outline" data-content="cta_portfolio">作品图库</a>
+                    <a href="projects.html" class="pill-btn pill-btn-outline" data-content="cta_projects">开发案例</a>
                 </div>
             </div>
         </header>
@@ -78,10 +85,10 @@
 
         <section id="services" class="py-20 px-6 max-w-7xl mx-auto">
             <div class="mb-16 animate-on-load text-center md:text-left">
-                <h2 class="font-display text-4xl text-white mb-2 uppercase tracking-tighter">摄影服务 · 专属企划</h2>
-                <p class="text-[#8b92a5] text-[10px] font-bold tracking-[0.3em] uppercase">透明报价，按需选择，用心对待每一次快门</p>
+                <h2 class="font-display text-4xl text-white mb-2 uppercase tracking-tighter" data-content="section_services_title">摄影服务 · 专属企划</h2>
+                <p class="text-[#8b92a5] text-[10px] font-bold tracking-[0.3em] uppercase" data-content="section_services_sub">透明报价，按需选择，用心对待每一次快门</p>
             </div>
-            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="constraint-card md:col-span-2 p-10 flex items-center justify-center text-[#8b92a5] text-xs tracking-widest">正在加载服务方案...</div>
             </div>
         </section>
@@ -89,8 +96,8 @@
         <section id="portfolio" class="py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 animate-on-load">
                 <div>
-                    <h2 class="font-display text-4xl text-white mb-2 uppercase">作品图库</h2>
-                    <p class="text-[#8b92a5] text-[10px] font-bold uppercase tracking-[0.3em]">Work Archives</p>
+                    <h2 class="font-display text-4xl text-white mb-2 uppercase" data-content="section_portfolio_title">作品图库</h2>
+                    <p class="text-[#8b92a5] text-[10px] font-bold uppercase tracking-[0.3em]" data-content="section_portfolio_sub">Work Archives</p>
                 </div>
             </div>
             <div id="gallery-container" class="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -98,38 +105,39 @@
             </div>
         </section>
 
-        <section id="workflow" class="py-24 px-6 max-w-5xl mx-auto border-t border-white/5 animate-on-load">
-            <div class="text-center mb-16">
-                <h2 class="font-display text-4xl text-white mb-4 tracking-[0.3em] uppercase">流程须知</h2>
-                <p class="text-[#8b92a5] text-xs tracking-widest uppercase">Flow</p>
+
+        <section id="more" class="py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+                <div>
+                    <h2 class="font-display text-4xl text-white mb-2 uppercase tracking-tighter" data-content="section_projects_title">技术 · 抢票 · 开发</h2>
+                    <p class="text-[#8b92a5] text-[10px] font-bold tracking-[0.3em] uppercase" data-content="section_projects_sub">Ticketing / Dev &amp; Ops</p>
+                </div>
+                <a href="projects.html" class="text-[10px] font-black tracking-widest text-[#8b92a5] hover:text-white transition-colors mt-4 md:mt-0 uppercase">全部开发案例 →</a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-16">
-                <div class="relative">
-                    <div class="absolute -top-12 -left-6 text-9xl font-black text-white opacity-[0.015] select-none">01</div>
-                    <h4 class="text-sm font-black text-[#6fa8a5] mb-4 border-b border-white/10 pb-2 uppercase tracking-widest">Consulting</h4>
-                    <p class="text-[#8b92a5] text-xs font-medium tracking-wide">提供角色、类型及风格参考。探讨呈现方式。</p>
-                </div>
-                <div class="relative mt-8 md:mt-0 md:top-12">
-                    <div class="absolute -top-12 -left-6 text-9xl font-black text-white opacity-[0.015] select-none">02</div>
-                    <h4 class="text-sm font-black text-[#e2bac8] mb-4 border-b border-white/10 pb-2 uppercase tracking-widest">Booking</h4>
-                    <p class="text-[#8b92a5] text-xs font-medium tracking-wide">确认细节及报价，进入自助系统锁定档期。</p>
-                </div>
-                <div class="relative">
-                    <div class="absolute -top-12 -left-6 text-9xl font-black text-white opacity-[0.015] select-none">03</div>
-                    <h4 class="text-sm font-black text-[#c4c698] mb-4 border-b border-white/10 pb-2 uppercase tracking-widest">Execution</h4>
-                    <p class="text-[#8b92a5] text-xs font-medium tracking-wide">线下拍摄。结束后提供原片，挑选心仪画面。</p>
-                </div>
-                <div class="relative mt-8 md:mt-0 md:top-12">
-                    <div class="absolute -top-12 -left-6 text-9xl font-black text-white opacity-[0.015] select-none">04</div>
-                    <h4 class="text-sm font-black text-white mb-4 border-b border-white/10 pb-2 uppercase tracking-widest">Delivery</h4>
-                    <p class="text-[#8b92a5] text-xs font-medium tracking-wide">高规格后期精修介入，最终交付高清原件。</p>
-                </div>
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <a href="ticket.html" class="constraint-card p-8 hover:border-white/20 transition">
+                    <div class="text-[9px] font-black tracking-[0.2em] text-[#cf9a86] uppercase mb-3">TICKETING</div>
+                    <h3 class="text-2xl font-display text-white mb-2">B 站 / 大麦 抢票</h3>
+                    <p class="text-[11.5px] text-[#8b92a5] leading-relaxed mb-6">开票前完成环境与网络准备，开票瞬间自动提交，全程盯守，结果第一时间同步。100r 起。</p>
+                    <span class="text-[10px] font-black tracking-widest text-[#cf9a86] uppercase">了解抢票服务 →</span>
+                </a>
+                <a href="projects.html" class="constraint-card p-8 hover:border-white/20 transition">
+                    <div class="text-[9px] font-black tracking-[0.2em] text-[#7f93a8] uppercase mb-3">DEV &amp; OPS</div>
+                    <h3 class="text-2xl font-display text-white mb-2">全栈开发与运维</h3>
+                    <p class="text-[11.5px] text-[#8b92a5] leading-relaxed mb-6">从需求梳理到上线交付，服务器部署、域名 HTTPS、监控告警，长期维护。800r 项目起。</p>
+                    <span class="text-[10px] font-black tracking-widest text-[#7f93a8] uppercase">查看开发案例 →</span>
+                </a>
+            </div>
+            <div id="devcaseMini" class="grid md:grid-cols-3 gap-4">
+                <div class="constraint-card p-6 text-[#8b92a5] text-xs">加载开发案例中...</div>
             </div>
         </section>
 
+        
+
         <section id="contact" class="py-32 px-6 max-w-5xl mx-auto border-t border-white/5 animate-on-load">
             <div class="text-center mb-16">
-                <h2 class="font-display text-4xl text-white mb-4 tracking-[0.3em] uppercase">联系咨询</h2>
+                <h2 class="font-display text-4xl text-white mb-4 tracking-[0.3em] uppercase" data-content="section_contact_title">联系咨询</h2>
                 <p class="text-[#8b92a5] text-xs tracking-widest uppercase">提交咨询留言 · 或直接通过微信联系</p>
             </div>
             <div class="grid md:grid-cols-2 gap-12 items-center">
@@ -149,16 +157,16 @@
                 <div class="flex flex-col justify-center gap-6">
                     <div class="constraint-card py-6 px-8 flex items-center gap-6 hover:bg-white hover:text-black cursor-pointer group transition-colors">
                         <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-black/5"><svg class="w-5 h-5 text-[#8b92a5] group-hover:text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12.004 2C6.485 2 2.008 5.86 2.008 10.612c0 2.706 1.488 5.12 3.82 6.643-.284 1.343-1.026 2.716-1.054 2.771-.044.091-.016.195.068.257.086.064.204.062.29-.005.025-.018 1.834-1.378 3.268-1.573 1.096.31 2.308.483 3.596.483 5.522 0 10.003-3.86 10.003-8.613C22.007 5.86 17.525 2 12.004 2zm3.324 7.218c.613 0 1.11.455 1.11 1.018 0 .56-.497 1.016-1.11 1.016-.612 0-1.11-.456-1.11-1.016 0-.563.498-1.018 1.11-1.018zm-6.648 0c.613 0 1.11.455 1.11 1.018 0 .56-.497 1.016-1.11 1.016-.612 0-1.11-.456-1.11-1.016 0-.563.498-1.018 1.11-1.018z"/></svg></div>
-                        <div><span class="block text-[10px] font-black text-[#8b92a5] group-hover:text-gray-500 uppercase tracking-widest mb-1">WeChat</span><span id="contact-wechat" class="block text-xl font-bold select-all">请在后台配置微信号</span></div>
+                        <div><span class="block text-[10px] font-black text-[#8b92a5] group-hover:text-gray-500 uppercase tracking-widest mb-1">WeChat</span><span class="block text-xl font-bold select-all">zhao2243511192</span></div>
                     </div>
                     <div class="constraint-card py-6 px-8 flex items-center gap-6 hover:bg-white hover:text-black cursor-pointer group transition-colors">
                         <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-black/5"><span class="font-black text-lg text-[#8b92a5] group-hover:text-black">Q</span></div>
-                        <div><span class="block text-[10px] font-black text-[#8b92a5] group-hover:text-gray-500 uppercase tracking-widest mb-1">QQ Group</span><span id="contact-qq" class="block text-xl font-bold select-all">请在后台配置 QQ / 群号</span></div>
+                        <div><span class="block text-[10px] font-black text-[#8b92a5] group-hover:text-gray-500 uppercase tracking-widest mb-1">QQ Group</span><span class="block text-xl font-bold select-all">3921209139</span></div>
                     </div>
                 </div>
             </div>
         </section>
-        <footer class="py-12 text-center border-t border-white/5 text-[10px] text-[#8b92a5] font-bold tracking-[0.3em] uppercase"><p>© 2026 <span id="footer-brand">ZERO STUDIO</span>. ALL RIGHTS RESERVED.</p></footer>
+        <footer class="py-12 text-center border-t border-white/5 text-[10px] text-[#8b92a5] font-bold tracking-[0.3em] uppercase"><p data-content="footer_text">© 2026 ZERO STUDIO. ALL RIGHTS RESERVED.</p></footer>
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -171,7 +179,7 @@
             function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
             const ACCENT_TEXT = { '#e2bac8': 'text-[#e2bac8]', '#6fa8a5': 'text-[#6fa8a5]', '#c4c698': 'text-[#c4c698]', '#eef0f4': 'text-white', '#8b92a5': 'text-[#8b92a5]' };
-            const CARD_BG = { exhibition: '', visualfx: 'bg-[#2d262a] hover:bg-[#382d32]', outdoor: 'bg-[#222a2c] hover:bg-[#283234]', studio: 'bg-gradient-to-r from-[#20252b] to-[#1e222b]' };
+            const CARD_BG = { exhibition: '', visualfx: 'bg-[#2d262a] hover:bg-[#382d32]', outdoor: 'bg-[#222a2c] hover:bg-[#283234]', studio: 'bg-gradient-to-r from-[#20252b] to-[#1e222b]', ticket: 'bg-[#2a2523] hover:bg-[#332d29]', devops: 'bg-[#212630] hover:bg-[#272d38]' };
             const accentText = c => ACCENT_TEXT[c] || 'text-white';
 
             function featureList(features, accent) {
@@ -191,57 +199,34 @@
             function renderServiceCard(s, index) {
                 if (s.hidden) return '';
                 const delay = `delay-${(index % 4 + 1) * 100}`;
-                const wide = s.layout === 'wide' ? 'md:col-span-2' : '';
-                const note = s.note ? `<p class="text-xs text-[#8b92a5] mb-4 leading-relaxed whitespace-pre-wrap">${esc(s.note)}</p>` : '';
-
-                if (s.id === 'exhibition') {
-                    // 主推大卡：双地区报价 + 左侧按钮
-                    return `<div class="constraint-card ${wide} p-10 flex flex-col justify-between relative group animate-on-load ${delay}">
-                        <div class="absolute inset-0 bg-gradient-to-br from-[#1e222b] to-transparent opacity-50 z-0"></div>
-                        <div class="relative z-10 flex flex-col h-full">
-                            <div class="flex justify-between items-start mb-8">
-                                <div class="text-[10px] font-black tracking-widest border ${accentText(s.accent)} border-current bg-current/10 px-4 py-1 rounded-full">${esc(s.badge)}</div>
-                                ${priceBlock(s)}
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-6 uppercase tracking-wider">${esc(s.title)} <span class="text-sm font-normal text-[#8b92a5] ml-2 tracking-widest">${esc(s.subtitle)}</span></h3>
-                            ${note}
-                            <ul class="space-y-3 text-[#8b92a5] text-xs font-medium tracking-wide mb-10 flex-grow">${featureList(s.features, s.accent)}</ul>
-                            <a href="portal.html" class="inline-block self-start text-[10px] font-black tracking-widest text-[#1e222b] bg-[${esc(s.accent)}] hover:bg-white transition-colors py-3 px-8 rounded-full uppercase">${esc(s.cta)}</a>
+                const soon = !!s.coming_soon;
+                const note = s.note ? `<p class="text-[11px] text-[#8b92a5] mb-4 leading-relaxed whitespace-pre-wrap">${esc(s.note)}</p>` : '';
+                const priceHtml = s.priceMode === 'dual'
+                    ? `<div class="text-right shrink-0">
+                           <div class="text-2xl font-display text-white leading-tight">¥${esc(s.price_a)}<span class="text-[10px] font-normal text-[#8b92a5] ml-1">${esc(s.region_a)}</span></div>
+                           <div class="text-2xl font-display text-white leading-tight">¥${esc(s.price_b)}<span class="text-[10px] font-normal text-[#8b92a5] ml-1">${esc(s.region_b)}</span></div>
+                           <div class="text-[10px] text-[#8b92a5] mt-1">${esc(s.unit)}</div>
+                       </div>`
+                    : `<div class="text-right shrink-0">
+                           <div class="text-2xl font-display text-white leading-none">${s.price ? '¥' + esc(s.price) : '—'}</div>
+                           <div class="text-[10px] text-[#8b92a5] mt-1.5">${esc(s.unit || '')}</div>
+                       </div>`;
+                const cta = soon
+                    ? `<span class="inline-flex items-center px-6 py-2.5 rounded-full border border-white/10 text-[10px] font-black tracking-[0.18em] uppercase text-[#8b92a5]">暂未开放</span>`
+                    : `<a href="${esc(s.link || 'portal.html')}" class="inline-flex items-center px-6 py-2.5 rounded-full bg-[${esc(s.accent)}] text-[#1e222b] text-[10px] font-black tracking-[0.18em] uppercase hover:opacity-90 transition">${esc(s.cta)}</a>`;
+                return `<div class="constraint-card p-7 flex flex-col ${CARD_BG[s.id] || ''} animate-on-load ${delay} ${soon ? 'opacity-75' : ''}">
+                    <div class="flex items-start justify-between gap-5">
+                        <div class="min-w-0">
+                            ${s.badge ? `<div class="inline-block text-[9px] font-black tracking-[0.2em] uppercase px-2.5 py-1 rounded-full border ${accentText(s.accent)} border-current/40">${esc(s.badge)}</div>` : ''}
+                            <h3 class="text-xl font-display text-white mt-3 leading-tight">${esc(s.title)}</h3>
+                            <p class="text-[10px] tracking-[0.22em] uppercase text-[#8b92a5] mt-1.5">${esc(s.subtitle)}</p>
                         </div>
-                    </div>`;
-                }
-
-                if (s.layout === 'wide') {
-                    // 横向宽卡：左侧特征，右侧报价 + 按钮
-                    return `<div class="constraint-card ${wide} p-10 flex flex-col justify-between ${CARD_BG[s.id] || ''} animate-on-load ${delay}">
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-stretch h-full w-full">
-                            <div class="flex flex-col mb-8 md:mb-0 w-full md:w-3/5">
-                                ${s.badge ? `<div class="text-[10px] uppercase font-bold tracking-[0.2em] ${accentText(s.accent)} mb-2">${esc(s.badge)}</div>` : ''}
-                                <h3 class="text-2xl font-display ${accentText(s.accent)} mb-2 uppercase tracking-wider">${esc(s.title)}</h3>
-                                <p class="text-sm font-normal text-[#8b92a5] mb-6 tracking-widest">${esc(s.subtitle)}</p>
-                                ${note}
-                                <ul class="space-y-3 text-[#8b92a5] text-xs font-medium tracking-wide">${featureList(s.features, s.accent)}</ul>
-                            </div>
-                            <div class="flex flex-col justify-between items-start md:items-end w-full md:w-auto h-full">
-                                <div class="text-4xl font-display text-white mb-8 md:mb-0">¥${esc(s.price)} <span class="text-xs font-normal text-[#8b92a5]">${esc(s.unit)}</span></div>
-                                <a href="portal.html" class="inline-block text-[10px] font-black tracking-widest text-[#1e222b] bg-[${esc(s.accent)}] hover:bg-white transition-colors py-3 px-8 rounded-full uppercase mt-auto">${esc(s.cta)}</a>
-                            </div>
-                        </div>
-                    </div>`;
-                }
-
-                // 竖版小卡
-                return `<div class="constraint-card p-10 flex flex-col justify-between ${CARD_BG[s.id] || ''} animate-on-load ${delay}">
-                    <div class="flex flex-col h-full">
-                        <div class="flex justify-between items-start mb-8">
-                            <div class="text-[10px] ${accentText(s.accent)} uppercase font-bold tracking-[0.2em]">${esc(s.catalog)}</div>
-                            ${priceBlock(s)}
-                        </div>
-                        <h3 class="text-2xl font-display ${accentText(s.accent)} mb-6 uppercase tracking-wider">${esc(s.title)}<span class="block text-sm font-normal text-[#8b92a5] mt-2 tracking-widest">${esc(s.subtitle)}</span></h3>
-                        ${note}
-                        <ul class="space-y-3 text-[#8b92a5] text-xs font-medium tracking-wide mb-10 flex-grow">${featureList(s.features, s.accent)}</ul>
-                        <a href="portal.html" class="inline-block text-center text-[10px] font-black tracking-widest text-white border border-white/20 hover:bg-white/10 transition-colors py-3 px-6 rounded-full uppercase">${esc(s.cta)}</a>
+                        ${priceHtml}
                     </div>
+                    <div class="mt-5 mb-5 h-px bg-white/5"></div>
+                    ${note}
+                    <ul class="space-y-2 text-[11.5px] text-[#8b92a5] leading-relaxed flex-grow">${featureList(s.features, s.accent)}</ul>
+                    <div class="flex justify-end mt-7">${cta}</div>
                 </div>`;
             }
 
@@ -260,21 +245,8 @@
 
             function fetchSettings() {
                 fetch('/api/settings').then(res => res.json()).then(data => {
-                    if (data) {
-                        if (data.notice) document.getElementById('notice-text').innerText = data.notice;
-                        if (data.studio_name) {
-                            document.title = `${data.studio_name} | 摄影企划与自助预约`;
-                            const fb = document.getElementById('footer-brand');
-                            if (fb) fb.innerText = data.studio_name;
-                        }
-                        if (data.wechat_id) {
-                            const wEl = document.getElementById('contact-wechat');
-                            if (wEl) wEl.innerText = data.wechat_id;
-                        }
-                        if (data.qq_group) {
-                            const qEl = document.getElementById('contact-qq');
-                            if (qEl) qEl.innerText = data.qq_group;
-                        }
+                    if (data) { 
+                        if (data.notice) document.getElementById('notice-text').innerText = data.notice; 
                     }
                 }).catch(e => console.error(e));
             }
@@ -299,6 +271,76 @@
                 .catch(err => { btn.innerText = "发送失败，请重试"; btn.classList.remove("opacity-50", "cursor-not-allowed"); });
             });
         });
+    </script>
+    <script>
+    // 开发案例：从 /api/projects 读取（中控台可维护），带真实成功率与近 30 天折线
+    (function () {
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+        function spark(trend, w, h) {
+            var pts = (trend || []).filter(function (t) { return t.rate !== null && t.rate !== undefined; });
+            if (pts.length < 2) return '';
+            var pad = 2;
+            var xs = pts.map(function (_, i) { return pad + i * (w - pad * 2) / (pts.length - 1); });
+            var ys = pts.map(function (t) { return h - pad - (Number(t.rate) / 100) * (h - pad * 2); });
+            var d = xs.map(function (x, i) { return (i ? 'L' : 'M') + x.toFixed(1) + ',' + ys[i].toFixed(1); }).join(' ');
+            return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" preserveAspectRatio="none" class="mt-2"><path d="' + d + '" fill="none" stroke="#6fa8a5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+        }
+        function metric(stats) {
+            if (!stats || !stats.found) return '';
+            if (stats.rate === null || stats.rate === undefined) return '';
+            return '<div class="flex items-center gap-2 mt-2"><span class="text-[11px] font-bold text-[#6fa8a5]">' + stats.rate + '%</span>'
+                + '<span class="text-[9px] text-[#6b7285]">近 30 天 · ' + (stats.completed || 0) + ' 单</span></div>' + spark(stats.trend, 120, 24);
+        }
+        fetch('/api/projects', { cache: 'no-store' })
+            .then(function (r) { return r.json(); })
+            .then(function (list) {
+                var grid = document.getElementById('devcaseMini');
+                if (!Array.isArray(list) || !list.length) { grid.innerHTML = '<div class="text-[#8b92a5] text-xs">暂无开发案例</div>'; return; }
+                grid.innerHTML = list.slice(0, 3).map(function (p) {
+                    var href = p.link || 'projects.html';
+                    var external = href.indexOf('http') === 0;
+                    return '<a href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener"' : '')
+                        + ' class="constraint-card p-6 hover:border-white/20 transition group">'
+                        + '<div class="text-white font-bold text-sm mb-2 group-hover:text-[#8ee0dc] transition">' + esc(p.name) + '</div>'
+                        + '<p class="text-[11px] text-[#8b92a5] leading-relaxed">' + esc(p.description || '') + '</p>'
+                        + metric(p.stats) + '</a>';
+                }).join('');
+            })
+            .catch(function () {});
+    })();
+    </script>
+    <script>
+    (function () {
+      fetch('/api/site_content', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var c = (d && d.content) || {};
+          document.querySelectorAll('[data-content]').forEach(function (el) {
+            var v = c[el.getAttribute('data-content')];
+            if (typeof v === 'string' && v.trim()) el.textContent = v;
+          });
+          if (new URLSearchParams(location.search).get('edit') === '1') {
+            var st = document.createElement('style');
+            st.textContent = 'body.zs-edit [data-content]{outline:1px dashed rgba(226,186,200,.7);outline-offset:3px;cursor:text;min-height:1em}body.zs-edit [data-content]:focus{outline:2px solid #e2bac8;background:rgba(226,186,200,.08)}';
+            document.head.appendChild(st);
+            document.body.classList.add('zs-edit');
+            document.querySelectorAll('[data-content]').forEach(function (el) {
+              el.setAttribute('contenteditable', 'true');
+              el.spellcheck = false;
+              el.addEventListener('input', function () {
+                try { parent.postMessage({ type: 'zs-site-edit', key: el.getAttribute('data-content'), value: el.textContent }, '*'); } catch (_) {}
+              });
+              el.addEventListener('click', function (ev) { if (el.tagName === 'A') ev.preventDefault(); });
+            });
+          }
+
+        })
+        .catch(function () {});
+    })();
     </script>
 </body>
 </html>

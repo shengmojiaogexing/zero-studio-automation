@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+    <link rel="icon" href="/static/favicon.ico?v=20261129" />
+    <link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png" />
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZERO STUDIO · 摄影工作室智能中控台</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>ZERO STUDIO · CN.庄泽 / 零柒 摄影工作室中控台</title>
+    <script src="/static/tailwind.js"></script>
     <style>
         :root {
             --bg: #0b0d12;
@@ -91,7 +94,7 @@
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6fa8a5] to-[#3d6b69] flex items-center justify-center text-[#0b0d12] font-black text-base shadow-lg shadow-[#6fa8a5]/20">ZS</div>
                 <div class="min-w-0">
                     <div class="text-sm font-bold tracking-wide text-white truncate">ZERO STUDIO</div>
-                    <div class="text-[11px] text-gray-400 truncate">ZERO STUDIO · 商业摄影自动化工作台</div>
+                    <div class="text-[11px] text-gray-400 truncate">CN.庄泽 / 零柒 · 工作室</div>
                 </div>
             </div>
 
@@ -110,6 +113,10 @@
                     <span class="flex-1 text-left">消息中心</span>
                     <span id="navMessageNeeds" class="hidden min-w-[20px] px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] text-center font-bold">0</span>
                 </button>
+                <button onclick="switchTab('crm')" id="nav-crm" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19a4 4 0 00-8 0m4-7a4 4 0 100-8 4 4 0 000 8zm8 7a3 3 0 00-3-3m1-4a3 3 0 10-2-5"/></svg>
+                    <span>客户微信</span>
+                </button>
                 <button onclick="switchTab('services')" id="nav-services" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                     <span>服务套餐与档期</span>
@@ -117,6 +124,22 @@
                 <button onclick="switchTab('site')" id="nav-site" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span>作品图库与留言</span>
+                </button>
+                <button onclick="switchTab('sitecontent')" id="nav-sitecontent" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16M4 12h10M4 19h7M16 14l2.5 2.5L22 13"/></svg>
+                    <span>主页内容</span>
+                </button>
+                <button onclick="switchTab('ticket')" id="nav-ticket" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4zM13 5v14"/></svg>
+                    <span>票务门户</span>
+                </button>
+                <button onclick="switchTab('devcase')" id="nav-devcase" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    <span>开发案例</span>
+                </button>
+                <button onclick="switchTab('monitor')" id="nav-monitor" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l4-8 4 5 4-9 4 7M3 21h18"/></svg>
+                    <span>服务器监控</span>
                 </button>
                 <button onclick="switchTab('studio')" id="nav-studio" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
@@ -164,7 +187,7 @@
             </div>
             <div class="flex items-center gap-2 text-xs">
                 <button onclick="copyPublicBookingUrl()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-medium transition">复制客户预约链接</button>
-                <a id="openPublicSiteBtn" href="/" target="_blank" class="px-3 py-1.5 rounded-lg bg-[#6fa8a5]/15 hover:bg-[#6fa8a5]/25 border border-[#6fa8a5]/30 text-[#84c5c1] font-semibold transition">打开客户官网 ↗</a>
+                <a id="openPublicSiteBtn" href="https://zezero.online" target="_blank" class="px-3 py-1.5 rounded-lg bg-[#6fa8a5]/15 hover:bg-[#6fa8a5]/25 border border-[#6fa8a5]/30 text-[#84c5c1] font-semibold transition">打开客户官网 ↗</a>
             </div>
         </div>
 
@@ -177,6 +200,43 @@
                         <p class="text-xs text-gray-400 mt-1">实时掌握接单进度、场记二维码与客户选图链接</p>
                     </div>
                     <button onclick="loadOverview()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium transition">刷新数据</button>
+                </div>
+
+                <!-- 运行总览：服务器状态 + 票务系统入口（融合到工作台首页） -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+                    <div class="xl:col-span-2 surface rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="text-sm font-bold text-white">服务器状态</div>
+                                <div class="text-[11px] text-gray-400 mt-0.5">CPU / 内存 / 磁盘 / 运行时长 · 每 10 秒刷新</div>
+                            </div>
+                            <button onclick="switchTab('monitor')" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-[11px] font-semibold transition">查看监控详情 →</button>
+                        </div>
+                        <div id="ovSysGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="rounded-xl bg-white/[0.03] border border-white/5 p-3 text-[11px] text-gray-500">读取中...</div>
+                        </div>
+                        <div id="ovSvcRow" class="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-gray-400"></div>
+                    </div>
+                    <div class="surface rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-white">票务系统 · AuroraTix</div>
+                                <div class="text-[11px] text-gray-400 mt-0.5">官网预约 / 抢票任务 / 开户</div>
+                            </div>
+                            <span id="ovTixState" class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-gray-400">检测中</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="rounded-xl bg-white/[0.03] border border-white/5 py-2"><div class="text-lg font-black text-white" id="ovTixRate">—</div><div class="text-[9px] text-gray-500 mt-0.5">成功率</div></div>
+                            <div class="rounded-xl bg-white/[0.03] border border-white/5 py-2"><div class="text-lg font-black text-white" id="ovTixActive">—</div><div class="text-[9px] text-gray-500 mt-0.5">进行中</div></div>
+                            <div class="rounded-xl bg-white/[0.03] border border-white/5 py-2"><div class="text-lg font-black text-white" id="ovTixUsers">—</div><div class="text-[9px] text-gray-500 mt-0.5">账号数</div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="https://zezero.online/ticket/" target="_blank" rel="noopener" class="text-[11px] px-3 py-2 rounded-xl bg-[#cf9a86] text-[#1e222b] font-bold hover:opacity-90">打开抢票门户</a>
+                            <a href="https://zezero.online/ticket/admin" target="_blank" rel="noopener" class="text-[11px] px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:bg-white/10">打开票务管理台</a>
+                            <a href="https://zezero.online/ticket.html" target="_blank" rel="noopener" class="text-[11px] px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:bg-white/10">官网抢票页</a>
+                            <a href="https://zezero.online/portal.html" target="_blank" rel="noopener" class="text-[11px] px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:bg-white/10">自助预约</a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 4 个核心经营指标卡 -->
@@ -324,7 +384,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
                                 <div class="text-sm font-bold text-white">AI 自动聊天人设与接单话术（系统提示词）</div>
-                                <div class="text-[11px] text-gray-400 mt-0.5">支持自定义工作室价目、档期、接单人设、婉拒规则与器材说明（热加载即时生效）</div>
+                                <div class="text-[11px] text-gray-400 mt-0.5">已内置 CN.庄泽 / 零柒 的完整价目、互勉 IP、婉拒规则、档期与器材清单</div>
                             </div>
                             <button onclick="saveImConfig()" class="px-5 py-2.5 rounded-xl bg-[#6fa8a5] hover:bg-[#7fbab7] text-[#0b0d12] text-xs font-bold transition shadow-lg shadow-[#6fa8a5]/15">保存全部规则并生效</button>
                         </div>
@@ -408,12 +468,58 @@
                 </div>
             </section>
 
-            <!-- ==================== 3. 服务套餐与档期（对应官网「服务列表」四张卡） ==================== -->
+            <!-- ==================== 客户微信：约过我的人 + 聊天/喜好 ==================== -->
+            <section id="tab-crm" class="hidden space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">客户微信</h1>
+                        <p class="text-xs text-gray-400 mt-1">所有找过我约拍 / 抢票 / 咨询的客户，按微信号汇总；点开可看聊天记录与喜好标签</p>
+                    </div>
+                    <button onclick="loadCrmTab()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium transition">刷新客户</button>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="surface rounded-2xl p-4"><div class="text-xs text-gray-400">客户总数</div><strong id="crmStatTotal" class="block text-2xl mt-1">--</strong></div>
+                    <div class="surface rounded-2xl p-4"><div class="text-xs text-emerald-300">有聊天记录</div><strong id="crmStatChat" class="block text-2xl mt-1 text-emerald-300">--</strong></div>
+                    <div class="surface rounded-2xl p-4"><div class="text-xs text-sky-300">约拍 / 抢票客户</div><strong id="crmStatOrder" class="block text-2xl mt-1 text-sky-300">--</strong></div>
+                    <div class="surface rounded-2xl p-4"><div class="text-xs text-amber-300">有喜好标签</div><strong id="crmStatPref" class="block text-2xl mt-1 text-amber-300">--</strong></div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
+                    <div class="surface rounded-2xl overflow-hidden">
+                        <div class="p-3.5 border-b border-white/10">
+                            <input id="crmSearch" oninput="renderCrmList()" placeholder="搜索微信号 / CN / 角色" class="w-full rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder-gray-500 outline-none focus:border-[#6fa8a5]" />
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs min-w-[600px]">
+                                <thead class="text-gray-400 border-b border-white/10">
+                                    <tr>
+                                        <th class="py-3 px-3 font-medium">微信 / 昵称</th>
+                                        <th class="py-3 px-3 font-medium">约拍</th>
+                                        <th class="py-3 px-3 font-medium">抢票</th>
+                                        <th class="py-3 px-3 font-medium">需求</th>
+                                        <th class="py-3 px-3 font-medium">聊天</th>
+                                        <th class="py-3 px-3 font-medium">CN / 角色</th>
+                                        <th class="py-3 px-3 font-medium">最近联系</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="crmTbody" class="divide-y divide-white/5 text-gray-300"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="surface rounded-2xl p-5 space-y-3 xl:sticky xl:top-[76px]">
+                        <div class="text-sm font-bold text-white">客户详情</div>
+                        <div id="crmDetailBody" class="text-[11px] text-gray-400 max-h-[560px] overflow-y-auto">左侧点一位客户查看</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. 服务套餐与档期（对应官网「服务列表」六张卡） ==================== -->
             <section id="tab-services" class="hidden space-y-6">
                 <div class="flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h1 class="text-2xl font-bold tracking-tight">服务套餐与档期</h1>
-                        <p class="text-xs text-gray-400 mt-1">这里就是客户官网「服务列表」的四张卡片：漫展场照 / 场照特效合成 / 绝美外景 / 定制棚拍企划。改完立即生效。</p>
+                        <p class="text-xs text-gray-400 mt-1">这里就是客户官网「服务列表」的六张卡片：漫展场照 / 场照特效合成 / 绝美外景 / 定制棚拍企划 / B站科技抢票 / 全栈开发运维。改完立即生效。</p>
                     </div>
                     <a href="/api/proxy-site/" target="_blank" class="text-xs text-[#84c5c1] hover:underline">打开官网预览 →</a>
                 </div>
@@ -421,12 +527,26 @@
                 <div class="surface rounded-2xl p-6 space-y-5 text-xs">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <div class="text-sm font-bold text-white">四张服务卡片</div>
+                            <div class="text-sm font-bold text-white">六张服务卡片</div>
                             <div class="text-[11px] text-gray-400 mt-0.5">标题、价格、单位、徽标、卖点都可改；关闭「上架」后该卡片在官网消失</div>
                         </div>
                         <button onclick="saveServices()" class="px-5 py-2.5 rounded-xl bg-[#e2bac8] hover:opacity-90 text-[#0b0d12] font-bold transition">保存全部卡片</button>
                     </div>
                     <div id="servicesEditor" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+                </div>
+
+                <div class="surface rounded-2xl p-6 space-y-4 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="text-sm font-bold text-white">客户预约项目（锁档页「选择预约项目」）</div>
+                            <div class="text-[11px] text-gray-400 mt-0.5">客户在自助锁档页看到的价格档位；每行「名称 | 价格」，可增删改，保存后立即生效</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="addPriceOptionRow()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition">+ 添加一项</button>
+                            <button onclick="savePriceOptions()" class="px-5 py-2.5 rounded-xl bg-[#6fa8a5] hover:bg-[#7fbab7] text-[#0b0d12] font-bold transition">保存预约项目</button>
+                        </div>
+                    </div>
+                    <div id="priceOptionsEditor" class="space-y-2"></div>
                 </div>
 
                 <div class="surface rounded-2xl p-6 space-y-5 text-xs">
@@ -492,6 +612,7 @@
                                     <option value="双端展示">双端展示</option>
                                     <option value="首页画廊">仅首页</option>
                                     <option value="个人档案">仅作品页</option>
+                                    <option value="开发案例">开发案例</option>
                                 </select>
                             </div>
                             <div class="flex gap-2">
@@ -513,6 +634,68 @@
                 <div class="surface rounded-2xl p-6 space-y-3 text-xs">
                     <div class="text-sm font-bold text-white">客户网页咨询留言</div>
                     <div id="siteMessagesList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-400">暂无留言</div>
+                </div>
+            </section>
+
+            <!-- ==================== 3.5 票务门户 AuroraTix ==================== -->
+            <section id="tab-ticket" class="hidden space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">票务门户</h1>
+                        <p class="text-xs text-gray-400 mt-1">AuroraTix 管理台原生内置：总览、全局设置、代理 IP、账号分配、抢票分析、全部任务</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="https://zezero.online/ticket/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition">在新窗口打开 ↗</a>
+                        <button onclick="ticketTab(currentTicketTab, true)" class="px-4 py-2 rounded-xl bg-[#6fa8a5]/15 border border-[#6fa8a5]/30 text-[#84c5c1] hover:bg-[#6fa8a5]/25 text-xs font-semibold transition">刷新</button>
+                    </div>
+                </div>
+                <div id="ticketSubtabs" class="flex flex-wrap gap-2"></div>
+                <div id="ttab-dashboard" class="space-y-4"></div>
+                <div id="ttab-global" class="hidden"></div>
+                <div id="ttab-proxy" class="hidden space-y-4"></div>
+                <div id="ttab-accounts" class="hidden space-y-4"></div>
+                <div id="ttab-analysis" class="hidden space-y-4"></div>
+                <div id="ttab-tasks" class="hidden space-y-4"></div>
+            </section>
+
+            <!-- ==================== 3.6 开发案例管理 ==================== -->
+            <section id="tab-devcase" class="hidden space-y-6">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">开发案例</h1>
+                        <p class="text-xs text-gray-400 mt-1">维护官网「开发案例」展示内容；绑定票务账号后，卡片会显示真实成功率与近 30 天折线。</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="https://zezero.online/projects.html" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition">预览前台 ↗</a>
+                        <button onclick="loadDevcaseTab()" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition">刷新</button>
+                        <button onclick="addDevcaseProject()" class="px-4 py-2 rounded-xl bg-[#6fa8a5] hover:bg-[#7fbab7] text-[#0b0d12] text-xs font-bold transition">+ 新增案例</button>
+                    </div>
+                </div>
+                <div id="devcaseEditor" class="space-y-4"></div>
+            </section>
+
+            <!-- ==================== 3.7 服务器监控（中控台内置） ==================== -->
+            <section id="tab-monitor" class="hidden space-y-6">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">服务器监控</h1>
+                        <p class="text-xs text-gray-400 mt-1">CPU / 内存 / 磁盘 / 网络 / 服务状态，数据来自本机 zs-monitor，内嵌在中控台内刷新</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="monUpdated" class="text-[11px] text-gray-500"></span>
+                        <button onclick="loadMonitorTab()" class="px-4 py-2 rounded-xl bg-[#6fa8a5]/15 border border-[#6fa8a5]/30 text-[#84c5c1] hover:bg-[#6fa8a5]/25 text-xs font-semibold transition">刷新</button>
+                    </div>
+                </div>
+                <div id="monGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div class="surface rounded-2xl p-5 space-y-3 lg:col-span-2">
+                        <div class="text-sm font-bold text-white">服务状态</div>
+                        <div id="monServices" class="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2 text-[11px] text-gray-300"></div>
+                    </div>
+                    <div class="surface rounded-2xl p-5 space-y-2">
+                        <div class="text-sm font-bold text-white">磁盘 / 网络</div>
+                        <div id="monDiskNet" class="text-[11px] text-gray-300 space-y-2"></div>
+                    </div>
                 </div>
             </section>
 
@@ -808,6 +991,31 @@
                 </div>
             </section>
 
+            <section id="tab-sitecontent" class="hidden space-y-6">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">主页内容</h1>
+                        <p class="text-xs text-gray-400 mt-1">修改官网首页的导航、首屏文案、区块标题与页脚；保存后刷新官网立即生效</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="https://zezero.online/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition">预览官网 ↗</a>
+                        <button onclick="loadSiteContent()" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition">重新载入</button>
+                        <button onclick="saveSiteContent()" class="px-5 py-2 rounded-xl bg-[#6fa8a5] hover:bg-[#7fbab7] text-[#0b0d12] text-xs font-bold transition">保存并生效</button>
+                    </div>
+                </div>
+                <div class="surface rounded-2xl overflow-hidden">
+                    <div class="flex items-center justify-between px-4 py-3 border-b border-white/5">
+                        <div class="text-xs font-bold text-white">主页实时预览 <span class="text-gray-500 font-normal">· 直接点文字修改，右侧表单同步</span></div>
+                        <button onclick="reloadSitePreview()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px]">刷新预览</button>
+                    </div>
+                    <iframe id="scPreview" src="about:blank" class="w-full bg-[#161a21]" style="height:620px;border:0"></iframe>
+                </div>
+                <div class="surface rounded-2xl p-6">
+                    <div id="scForm" class="grid grid-cols-1 xl:grid-cols-2 gap-5 text-xs"></div>
+                    <div id="scHint" class="text-[11px] text-gray-500 mt-4"></div>
+                </div>
+            </section>
+
             <!-- ==================== 5. 系统设置 ==================== -->
             <!-- ==================== 6.5 云盘 NAS 与分享（原生集成，无 iframe） ==================== -->
             <section id="tab-nas" class="hidden space-y-5">
@@ -967,7 +1175,7 @@
                 <div class="flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h1 class="text-2xl font-bold tracking-tight">系统设置</h1>
-                        <p class="text-xs text-gray-400 mt-1">按使用场景分成 6 个子栏目，一屏只看一个场景；所有改动先在本地暂存，确认后统一保存</p>
+                        <p class="text-xs text-gray-400 mt-1">左侧按 6 个场景分组（存储 → AI → 消息通道 → 后期 → 外网 → 安全），右侧逐项编辑；改动先暂存，底部统一保存生效</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <button onclick="loadSettingsTab()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-medium transition">重新载入</button>
@@ -986,31 +1194,17 @@
                     <div id="settingsSetupActions" class="flex flex-wrap gap-2 pl-7"></div>
                 </div>
 
-                <!-- 状态概览：全局唯一的数据源，切换子栏目时不再整页重绘 -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <div class="surface rounded-2xl p-4 space-y-1">
-                        <div class="text-[11px] text-gray-400">已配置项</div>
-                        <div id="setStatConfigured" class="text-2xl font-bold tracking-tight text-white">–</div>
-                        <div class="text-[11px] text-gray-500">全部可配置字段</div>
-                    </div>
-                    <div class="surface rounded-2xl p-4 space-y-1">
-                        <div class="text-[11px] text-gray-400">必填待补</div>
-                        <div id="setStatRequired" class="text-2xl font-bold tracking-tight text-white">–</div>
-                        <div class="text-[11px] text-gray-500">缺失会中断对应流程</div>
-                    </div>
-                    <div class="surface rounded-2xl p-4 space-y-1">
-                        <div class="text-[11px] text-gray-400">待保存修改</div>
-                        <div id="setStatDirty" class="text-2xl font-bold tracking-tight text-amber-300">0</div>
-                        <div class="text-[11px] text-gray-500">尚未写入 .env</div>
-                    </div>
-                    <div class="surface rounded-2xl p-4 space-y-1 min-w-0">
-                        <div class="text-[11px] text-gray-400">NAS 原片存储</div>
-                        <div id="setStatNas" class="text-sm font-bold tracking-tight text-gray-300 pt-1.5 truncate">未检测</div>
-                        <div id="setStatNasSub" class="text-[11px] text-gray-500 truncate" title="">保存后可测试连通</div>
-                    </div>
+                <div class="surface rounded-2xl px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px]">
+                    <span class="text-gray-400">已配置 <b id="setStatConfigured" class="text-white">–</b></span>
+                    <span class="text-gray-400">必填待补 <b id="setStatRequired" class="text-amber-300">–</b></span>
+                    <span class="text-gray-400">待保存 <b id="setStatDirty" class="text-amber-300">0</b></span>
+                    <span class="text-gray-400">NAS <b id="setStatNas" class="text-gray-200">未检测</b> <span id="setStatNasSub" class="text-gray-500"></span></span>
+                    <div class="flex-1"></div>
+                    <input id="setSearch" oninput="filterSettingsFields()" placeholder="搜索设置：名称 / 键名 / 说明" class="w-full sm:w-72 rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-xs text-white placeholder-gray-500 outline-none focus:border-[#6fa8a5]" />
+                    <button onclick="clearSettingsSearch()" class="px-2.5 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-300">清除</button>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-[212px_minmax(0,1fr)] gap-5 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-5 items-start">
                     <!-- 子栏目索引：窄屏横向滚动，宽度跟随内容而不是内容撑破页面 -->
                     <nav id="setIndex" aria-label="设置分类" class="surface rounded-2xl p-2 space-y-1 lg:sticky lg:top-20 min-w-0 max-w-full overflow-hidden lg:overflow-visible">
                         <div id="setIndexList" class="flex lg:block gap-1 overflow-x-auto pb-0.5 max-w-full"></div>
@@ -1094,7 +1288,7 @@
             REVIEW_PENDING: ['待终审', 'bg-orange-500/20 text-orange-300'],
             DELIVERED: ['已交付', 'bg-emerald-500/15 text-emerald-300'],
         };
-        let allBookings = [], orderFilter = 'ALL', activeOrder = null, publicBookingUrl = '';
+        let allBookings = [], orderFilter = 'ALL', activeOrder = null, publicBookingUrl = 'https://zezero.online';
         let imRules = {}, wxRunning = false, presetsCache = { presets: {} }, activeSkill = '', jobTimer = null;
 
         function toast(msg, type = 'ok') {
@@ -1123,7 +1317,7 @@
         async function logout() { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/login'; }
 
         function switchTab(name) {
-            ['overview','im','messages','services','site','studio','nas','settings'].forEach(t => {
+            ['overview','im','messages','crm','services','site','sitecontent','ticket','devcase','monitor','studio','nas','settings'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
                 document.getElementById(`nav-${t}`).classList.toggle('active', t === name);
             });
@@ -1131,11 +1325,895 @@
             if (name === 'overview') loadOverview();
             if (name === 'im') loadImTab();
             if (name === 'messages') loadConversations();
+            if (name === 'crm') loadCrmTab();
             if (name === 'services') loadServicesTab();
             if (name === 'site') loadSiteTab();
+            if (name === 'sitecontent') loadSiteContent();
+            if (name === 'ticket') ticketTab(currentTicketTab);
+            if (name === 'devcase') loadDevcaseTab();
+            if (name === 'monitor') loadMonitorTab();
             if (name === 'studio') loadStudioTab();
             if (name === 'nas') ensureNasLoaded();
             if (name === 'settings') loadSettingsTab();
+        }
+
+        // ---------- 客户微信（约过我的人 + 聊天/喜好） ----------
+        let crmCustomers = [];
+        let crmPrefs = {};
+        let crmSelected = '';
+        async function loadCrmTab() {
+            try {
+                const [c, p] = await Promise.all([api('/api/crm/customers'), api('/api/crm/preferences')]);
+                crmCustomers = c.items || [];
+                crmPrefs = {};
+                (p.items || []).forEach(x => { crmPrefs[x.wechat] = x; });
+                document.getElementById('crmStatTotal').textContent = crmCustomers.length;
+                document.getElementById('crmStatChat').textContent = crmCustomers.filter(x => (x.msg_count || 0) > 0).length;
+                document.getElementById('crmStatOrder').textContent = crmCustomers.filter(x => (x.booking_count || 0) + (x.ticket_count || 0) > 0).length;
+                document.getElementById('crmStatPref').textContent = Object.keys(crmPrefs).length;
+                renderCrmList();
+                if (crmSelected) selectCrmCustomer(crmSelected);
+                else if (crmCustomers.length) selectCrmCustomer(crmCustomers[0].wechat);
+            } catch (e) {
+                toast(e.message || '客户数据加载失败', 'err');
+            }
+        }
+        function renderCrmList() {
+            const tbody = document.getElementById('crmTbody');
+            if (!tbody) return;
+            const q = (document.getElementById('crmSearch').value || '').trim().toLowerCase();
+            const list = crmCustomers.filter(c => {
+                if (!q) return true;
+                return [c.wechat, c.cn_list, c.character_list].some(v => String(v || '').toLowerCase().includes(q));
+            });
+            if (!list.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-gray-500">没有匹配的客户</td></tr>';
+                return;
+            }
+            tbody.innerHTML = list.map(c => `
+                <tr onclick="selectCrmCustomer('${esc(c.wechat)}')" class="cursor-pointer ${crmSelected === c.wechat ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'}">
+                    <td class="py-2.5 px-3"><span class="text-white font-medium">${esc(c.wechat)}</span>${crmPrefs[c.wechat] ? '<span class="ml-2 text-[9px] text-[#84c5c1]">有喜好</span>' : ''}</td>
+                    <td class="py-2.5 px-3">${c.booking_count || 0}</td>
+                    <td class="py-2.5 px-3">${c.ticket_count || 0}</td>
+                    <td class="py-2.5 px-3">${c.request_count || 0}</td>
+                    <td class="py-2.5 px-3">${c.msg_count || 0}</td>
+                    <td class="py-2.5 px-3 text-gray-400">${esc([c.cn_list, c.character_list].filter(Boolean).join(' / ') || '-')}</td>
+                    <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap">${esc(c.last_seen || '-')}</td>
+                </tr>`).join('');
+        }
+        async function selectCrmCustomer(wechat) {
+            crmSelected = wechat;
+            renderCrmList();
+            const c = crmCustomers.find(x => x.wechat === wechat) || {};
+            const pref = crmPrefs[wechat] || {};
+            const body = document.getElementById('crmDetailBody');
+            body.innerHTML = '<div class="py-8 text-center text-gray-500">读取聊天记录...</div>';
+            let chats = [];
+            try {
+                const r = await api('/api/crm/chat?wechat=' + encodeURIComponent(wechat) + '&limit=100');
+                chats = r.items || [];
+            } catch (e) { chats = []; }
+            const parseList = v => { try { const a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } };
+            const tags = [].concat(
+                parseList(pref.ips).map(x => 'IP：' + x),
+                parseList(pref.styles).map(x => '风格：' + x),
+                parseList(pref.keywords).map(x => '关键词：' + x)
+            );
+            body.innerHTML = `
+                <div class="space-y-3">
+                    <div class="rounded-xl bg-white/[0.03] border border-white/5 p-3 space-y-1">
+                        <div class="text-white font-bold">${esc(wechat)}</div>
+                        <div class="text-gray-400">约拍 ${c.booking_count || 0} · 抢票 ${c.ticket_count || 0} · 需求 ${c.request_count || 0} · 聊天 ${c.msg_count || 0}</div>
+                        <div class="text-gray-500">最近：${esc(c.last_seen || '-')}</div>
+                    </div>
+                    <div>
+                        <div class="text-gray-400 mb-1.5">喜好标签</div>
+                        <div class="flex flex-wrap gap-1.5">${tags.length ? tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-[#6fa8a5]/15 border border-[#6fa8a5]/30 text-[#84c5c1]">${esc(t)}</span>`).join('') : '<span class="text-gray-600">暂无</span>'}</div>
+                        ${pref.notes ? `<div class="text-gray-500 mt-1.5">备注：${esc(pref.notes)}</div>` : ''}
+                    </div>
+                    <div>
+                        <div class="text-gray-400 mb-1.5">最近聊天（${chats.length}）</div>
+                        <div class="space-y-1.5 max-h-[320px] overflow-y-auto pr-1">
+                            ${chats.length ? chats.slice().reverse().map(m => `
+                                <div class="rounded-lg p-2 ${m.direction === 'out' ? 'bg-[#6fa8a5]/10 border border-[#6fa8a5]/20' : 'bg-black/30 border border-white/5'}">
+                                    <div class="flex justify-between text-[9px] text-gray-500 mb-0.5"><span>${esc(m.channel || 'wechat')} · ${m.direction === 'out' ? '我' : '客户'}</span><span>${esc(m.ts || m.created_at || '')}</span></div>
+                                    <div class="text-gray-200 whitespace-pre-wrap break-words">${esc(m.text || '')}</div>
+                                </div>`).join('') : '<div class="text-gray-600">暂无聊天记录</div>'}
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+
+        // ==================== 票务门户：原生管理台 ====================
+        const TICKET_TABS = [
+            ['dashboard', '总览'], ['global', '全局抢票设置'], ['proxy', '代理 IP'],
+            ['accounts', '账号与代理分配'], ['analysis', '抢票分析'], ['tasks', '全部抢票任务']
+        ];
+        let currentTicketTab = 'dashboard';
+        let ticketSettings = {};
+        let ticketPool = [];
+        let ticketUsers = [];
+        let ticketAssign = {};
+        let ticketManualProxies = [];
+
+        function tEsc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+        function tTime(v) {
+            if (!v) return '-';
+            if (typeof v === 'number') return new Date(v * 1000).toLocaleString('zh-CN', {hour12:false});
+            return String(v).replace('T', ' ');
+        }
+        async function ta(path, method = 'GET', body = null) {
+            const opts = { method, headers: {} };
+            if (body !== null) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+            const res = await fetch('/api/ticket/admin/' + path, opts);
+            let data = {};
+            try { data = await res.json(); } catch (_) {}
+            if (!res.ok) throw new Error(data.detail || data.message || '请求失败');
+            return data;
+        }
+
+        function ticketTab(name, force) {
+            currentTicketTab = name || 'dashboard';
+            document.getElementById('ticketSubtabs').innerHTML = TICKET_TABS.map(([k, label]) =>
+                `<button onclick="ticketTab('${k}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${k === currentTicketTab ? 'bg-[#6fa8a5] text-[#0b0d12]' : 'bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10'}">${label}</button>`
+            ).join('');
+            TICKET_TABS.forEach(([k]) => {
+                const el = document.getElementById('ttab-' + k);
+                if (el) el.classList.toggle('hidden', k !== currentTicketTab);
+            });
+            const loaders = {
+                dashboard: loadTicketDashboard, global: loadTicketGlobal, proxy: loadTicketProxy,
+                accounts: loadTicketAccounts, analysis: loadTicketAnalysis, tasks: loadTicketTasks
+            };
+            if (loaders[currentTicketTab]) loaders[currentTicketTab]();
+        }
+
+        async function loadTicketDashboard() {
+            const box = document.getElementById('ttab-dashboard');
+            box.innerHTML = '<div class="text-xs text-gray-500">加载中…</div>';
+            try {
+                const [ov, pool] = await Promise.all([ta('overview'), ta('proxy-pool')]);
+                const c = ov.counts || {}, ps = pool.summary || {};
+                const chips = [
+                    ['朋友账号', ov.users ?? 0], ['抢票中', c.running ?? 0], ['已排程', c.scheduled ?? 0],
+                    ['成功', c.succeeded ?? 0], ['失败', c.failed ?? 0], ['待命 IP', `${ps.available ?? 0}/${ps.target ?? 0}`]
+                ];
+                const cards = [
+                    ['代理 IP', '动态代理与待命池', 'proxy', `${ps.available ?? 0} 可用`],
+                    ['账号与代理分配', '账号管理和代理模式', 'accounts', `${ov.users ?? 0} 个账号`],
+                    ['全部抢票任务', '任务、日志与订单结果', 'tasks', `${c.scheduled ?? 0} 已排程`],
+                    ['抢票分析', '成功率与风控', 'analysis', '近 30 天'],
+                    ['全局抢票设置', '提前发送与默认间隔', 'global', `${ticketSettings.lead_ms ?? 0} ms`],
+                    ['抢票任务', '打开全部任务列表', 'tasks', '查看 →']
+                ];
+                box.innerHTML = `
+                    <div class="surface rounded-2xl p-5 space-y-3">
+                        <div class="text-sm font-bold text-white">整体运行状态</div>
+                        <div class="flex flex-wrap gap-2">${chips.map(([k, v]) => `<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-gray-300">${k} <b class="text-white">${tEsc(v)}</b></span>`).join('')}</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+                        ${cards.map(([t, d, tab, meta]) => `<button onclick="ticketTab('${tab}')" class="text-left surface rounded-2xl p-5 hover:border-white/20 transition"><div class="text-sm font-bold text-white">${t}</div><div class="text-[11px] text-gray-400 mt-1">${d}</div><div class="text-[10px] text-[#84c5c1] mt-3">${tEsc(meta)}</div></button>`).join('')}
+                    </div>`;
+            } catch (e) { box.innerHTML = `<div class="text-xs text-red-300">加载失败：${tEsc(e.message)}</div>`; }
+        }
+
+        async function loadTicketGlobal() {
+            const box = document.getElementById('ttab-global');
+            box.innerHTML = '<div class="text-xs text-gray-500">加载中…</div>';
+            try {
+                ticketSettings = await ta('settings');
+                const s = ticketSettings;
+                box.innerHTML = `
+                    <div class="surface rounded-2xl p-6 space-y-4 text-xs">
+                        <div class="text-sm font-bold text-white">全局抢票设置</div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label class="space-y-1.5 text-gray-400">提前发送（毫秒）<input id="tgLead" type="number" min="0" max="5000" step="50" value="${Number(s.lead_ms ?? 0)}" class="w-full rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-white outline-none"></label>
+                            <label class="space-y-1.5 text-gray-400">默认抢票间隔（毫秒）<input id="tgInterval" type="number" min="100" max="10000" step="100" value="${Number(s.default_interval ?? 1000)}" class="w-full rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-white outline-none"></label>
+                            <div class="flex items-end"><button onclick="saveTicketGlobal()" class="px-5 py-2.5 rounded-xl bg-[#6fa8a5] hover:bg-[#7fbab7] text-[#0b0d12] font-bold transition">保存设置</button></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="space-y-1.5 text-gray-400">PushPlus Token<input id="tgPushToken" type="password" autocomplete="off" value="${tEsc(s.pushplus_token || '')}" class="w-full rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-white outline-none"></label>
+                            <label class="flex items-center gap-2 text-gray-400 self-end min-h-[38px]"><input id="tgPushEnabled" type="checkbox" ${s.pushplus_enabled ? 'checked' : ''} class="accent-[#6fa8a5]"> 抢票结束后推送结果</label>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="testTicketPush()" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-[11px] font-semibold transition">发送测试推送</button>
+                            <span class="text-[11px] text-gray-500">提前发送建议 0~300ms；已排程任务使用创建时的快照</span>
+                        </div>
+                        <div id="tgHint" class="text-[11px] text-gray-500"></div>
+                    </div>`;
+            } catch (e) { box.innerHTML = `<div class="text-xs text-red-300">加载失败：${tEsc(e.message)}</div>`; }
+        }
+
+        async function saveTicketGlobal() {
+            try {
+                const s = Object.assign({}, ticketSettings, {
+                    lead_ms: Number(document.getElementById('tgLead').value || 0),
+                    default_interval: Number(document.getElementById('tgInterval').value || 1000),
+                    pushplus_token: document.getElementById('tgPushToken').value.trim(),
+                    pushplus_enabled: document.getElementById('tgPushEnabled').checked
+                });
+                ticketSettings = await ta('settings', 'POST', s);
+                document.getElementById('tgHint').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', {hour12:false});
+            } catch (e) { document.getElementById('tgHint').textContent = '保存失败：' + e.message; }
+        }
+        async function testTicketPush() {
+            try {
+                await ta('notify/test', 'POST', { token: document.getElementById('tgPushToken').value.trim() });
+                document.getElementById('tgHint').textContent = '测试推送已发送';
+            } catch (e) { document.getElementById('tgHint').textContent = '推送失败：' + e.message; }
+        }
+
+        async function loadTicketProxy() {
+            const box = document.getElementById('ttab-proxy');
+            box.innerHTML = '<div class="text-xs text-gray-500">加载中…</div>';
+            try {
+                const [s, pool] = await Promise.all([ta('settings'), ta('proxy-pool')]);
+                ticketSettings = s; ticketPool = pool.items || [];
+                ticketManualProxies = ticketPool.filter(x => x.source === 'manual');
+                const sm = pool.summary || {};
+                box.innerHTML = `
+                    <div class="surface rounded-2xl p-6 space-y-4 text-xs">
+                        <div class="flex items-center justify-between"><div class="text-sm font-bold text-white">动态代理 API 与代理 IP 池</div><span class="text-[11px] text-gray-500">可用 ${sm.available ?? 0} / 目标 ${sm.target ?? 0}</span></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="space-y-1.5 text-gray-400">代理提取 API 链接<input id="tpApi" value="${tEsc(s.proxy_api_url || '')}" placeholder="http://api.example.com/getip?num=10" class="w-full rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-white outline-none"></label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="space-y-1.5 text-gray-400">协议<select id="tpProtocol" class="w-full rounded-xl bg-black/40 border border-white/10 px-2 py-2 text-white outline-none"><option value="http" ${s.proxy_api_protocol === 'http' ? 'selected' : ''}>HTTP</option><option value="socks5" ${s.proxy_api_protocol === 'socks5' ? 'selected' : ''}>SOCKS5</option></select></label>
+                                <label class="space-y-1.5 text-gray-400">时长(分)<input id="tpTtl" type="number" min="1" max="1440" value="${Number(s.proxy_ttl_minutes ?? 5)}" class="w-full rounded-xl bg-black/40 border border-white/10 px-2 py-2 text-white outline-none"></label>
+                                <label class="space-y-1.5 text-gray-400">倍数<input id="tpMult" type="number" min="1" max="10" value="${Number(s.proxy_pool_multiplier ?? 2)}" class="w-full rounded-xl bg-black/40 border border-white/10 px-2 py-2 text-white outline-none"></label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                            <label class="space-y-1.5 text-gray-400">单次提取上限<input id="tpCount" type="number" min="1" max="50" value="${Number(s.proxy_api_request_count ?? 10)}" class="w-full rounded-xl bg-black/40 border border-white/10 px-2 py-2 text-white outline-none"></label>
+                            <label class="flex items-center gap-2 text-gray-400 min-h-[38px]"><input id="tpWhitelist" type="checkbox" ${s.whitelist_enabled ? 'checked' : ''} class="accent-[#6fa8a5]"> 自动添加本机公网 IP 到白名单</label>
+                            <div class="flex gap-2"><button onclick="saveTicketProxySettings()" class="px-4 py-2 rounded-xl bg-[#6fa8a5] text-[#0b0d12] font-bold">保存代理设置</button><button onclick="testTicketProxyApi()" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px]">测试提取</button></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="refillTicketPool()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px]">立即补充</button>
+                            <button onclick="cleanTicketPool()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px]">清理失效</button>
+                            <span id="tpHint" class="text-[11px] text-gray-500 self-center"></span>
+                        </div>
+                        <pre id="tpResult" class="hidden rounded-xl bg-black/40 border border-white/10 p-3 text-[11px] text-gray-300 whitespace-pre-wrap"></pre>
+                    </div>
+                    <div class="surface rounded-2xl p-6 space-y-3 text-xs">
+                        <div class="flex items-center justify-between"><div class="text-sm font-bold text-white">当前代理 IP 池</div><button onclick="loadTicketProxy()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px]">刷新</button></div>
+                        <div class="flex flex-wrap gap-2 items-end">
+                            <input id="tpLabel" placeholder="备注，如 日本-01" class="flex-1 min-w-[140px] rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-white outline-none">
+                            <input id="tpUrl" placeholder="http://user:pass@host:port" class="flex-[2] min-w-[220px] rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-white outline-none">
+                            <button onclick="addTicketProxy()" class="px-4 py-2 rounded-xl bg-[#6fa8a5] text-[#0b0d12] font-bold">添加手工代理</button>
+                        </div>
+                        <div class="overflow-x-auto"><table class="w-full text-left text-xs min-w-[640px]"><thead class="text-gray-400 border-b border-white/10"><tr><th class="py-2 pr-2">来源</th><th class="py-2 pr-2">地址</th><th class="py-2 pr-2">状态</th><th class="py-2 pr-2">剩余</th><th class="py-2 pr-2">最近检测</th><th class="py-2 pr-2 text-right">操作</th></tr></thead><tbody id="tpRows" class="divide-y divide-white/5"></tbody></table></div>
+                    </div>`;
+                renderTicketPool();
+            } catch (e) { box.innerHTML = `<div class="text-xs text-red-300">加载失败：${tEsc(e.message)}</div>`; }
+        }
+        function renderTicketPool() {
+            const rows = document.getElementById('tpRows');
+            if (!rows) return;
+            if (!ticketPool.length) { rows.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-gray-500">代理池为空，保存提取 API 后会自动补充</td></tr>'; return; }
+            rows.innerHTML = ticketPool.map((it, i) => {
+                const left = it.expires_at ? Math.max(0, Math.round((it.expires_at - Date.now() / 1000) / 60)) + ' 分' : '-';
+                return `<tr><td class="py-2 pr-2">${tEsc(it.source || '-')}</td><td class="py-2 pr-2 break-all">${tEsc(it.proxy || '')}</td><td class="py-2 pr-2">${tEsc(it.status || '')}</td><td class="py-2 pr-2">${left}</td><td class="py-2 pr-2 text-gray-500">${tEsc(tTime(it.last_checked_at))}</td><td class="py-2 pr-2 text-right space-x-1"><button onclick="ticketProxyAction(${i},'test')" class="px-2 py-1 rounded bg-white/5 border border-white/10">测试</button><button onclick="ticketProxyAction(${i},'delete')" class="px-2 py-1 rounded bg-red-500/15 text-red-300">删除</button></td></tr>`;
+            }).join('');
+        }
+        async function saveTicketProxySettings() {
+            const hint = document.getElementById('tpHint');
+            try {
+                const s = Object.assign({}, ticketSettings, {
+                    proxy_api_url: document.getElementById('tpApi').value.trim(),
+                    proxy_api_protocol: document.getElementById('tpProtocol').value,
+                    proxy_ttl_minutes: Number(document.getElementById('tpTtl').value || 5),
+                    proxy_pool_multiplier: Number(document.getElementById('tpMult').value || 2),
+                    proxy_api_request_count: Number(document.getElementById('tpCount').value || 10),
+                    whitelist_enabled: document.getElementById('tpWhitelist').checked
+                });
+                ticketSettings = await ta('settings', 'POST', s);
+                hint.textContent = '代理设置已保存';
+                loadTicketProxy();
+            } catch (e) { hint.textContent = '保存失败：' + e.message; }
+        }
+        async function testTicketProxyApi() {
+            const pre = document.getElementById('tpResult');
+            pre.classList.remove('hidden'); pre.textContent = '正在提取…';
+            try {
+                const d = await ta('proxy-api/test', 'POST', {});
+                pre.textContent = [`本机公网 IP：${d.public_ip || '-'}`, `提取 ${d.count || 0} 个，过滤失效 ${d.filtered_dead || 0} 个`, '', ...(d.sample || [])].join('\n');
+            } catch (e) { pre.textContent = '提取失败：' + e.message; }
+        }
+        async function refillTicketPool() { try { const d = await ta('proxy-pool/refill', 'POST', {}); document.getElementById('tpHint').textContent = `已提取 ${d.result?.fetched ?? 0} 个`; loadTicketProxy(); } catch (e) { alert(e.message); } }
+        async function cleanTicketPool() { if (!confirm('清理所有失效/过期的动态代理？')) return; try { await ta('proxy-pool/clean', 'POST', {}); loadTicketProxy(); } catch (e) { alert(e.message); } }
+        async function addTicketProxy() {
+            const label = document.getElementById('tpLabel').value.trim();
+            const url = document.getElementById('tpUrl').value.trim();
+            if (!url) return alert('请填写代理地址');
+            try { await ta('proxies', 'POST', { label, url }); document.getElementById('tpLabel').value = ''; document.getElementById('tpUrl').value = ''; loadTicketProxy(); } catch (e) { alert(e.message); }
+        }
+        async function ticketProxyAction(i, action) {
+            const it = ticketPool[i];
+            if (!it) return;
+            try {
+                if (action === 'test') {
+                    const d = await ta('proxy-pool/test', 'POST', { proxy: it.proxy, source: it.source || 'dynamic' });
+                    alert(d.message || (d.success ? '可用' : '不可用'));
+                } else {
+                    if (!confirm('删除这个代理？')) return;
+                    if (it.source === 'manual') await ta('proxies/' + it.id, 'DELETE');
+                    else await ta('proxy-pool/dynamic/delete', 'POST', { proxy: it.proxy });
+                }
+                loadTicketProxy();
+            } catch (e) { alert(e.message); }
+        }
+
+        async function loadTicketAccounts() {
+            const box = document.getElementById('ttab-accounts');
+            box.innerHTML = '<div class="text-xs text-gray-500">加载中…</div>';
+            try {
+                const [assign, users, pool] = await Promise.all([ta('user-proxies'), ta('users'), ta('proxy-pool')]);
+                ticketAssign = {};
+                (assign.items || []).forEach(x => { ticketAssign[x.id] = x; });
+                ticketUsers = users.items || [];
+                ticketManualProxies = (pool.items || []).filter(x => x.source === 'manual');
+                box.innerHTML = `
+                    <div class="surface rounded-2xl p-6 space-y-4 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2"><div class="text-sm font-bold text-white">账号与代理分配</div><span class="text-[11px] text-gray-500">共 ${ticketUsers.length} 个账号</span></div>
+                        <div class="flex flex-wrap gap-2 items-end">
+                            <input id="taUser" placeholder="新朋友用户名，如 friend02" class="flex-1 min-w-[180px] rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-white outline-none">
+                            <input id="taPass" placeholder="初始密码（至少 8 位）" class="flex-1 min-w-[180px] rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-white outline-none">
+                            <button onclick="createTicketUser()" class="px-4 py-2 rounded-xl bg-[#6fa8a5] text-[#0b0d12] font-bold">创建账号</button>
+                        </div>
+                        <div class="overflow-x-auto"><table class="w-full text-left text-xs min-w-[880px]"><thead class="text-gray-400 border-b border-white/10"><tr><th class="py-2 pr-2">账号</th><th class="py-2 pr-2">B 站登录</th><th class="py-2 pr-2">代理模式</th><th class="py-2 pr-2">代理选择</th><th class="py-2 pr-2">最近任务</th><th class="py-2 pr-2 text-right">操作</th></tr></thead><tbody id="taRows" class="divide-y divide-white/5"></tbody></table></div>
+                    </div>`;
+                renderTicketAccounts();
+            } catch (e) { box.innerHTML = `<div class="text-xs text-red-300">加载失败：${tEsc(e.message)}</div>`; }
+        }
+        function renderTicketAccounts() {
+            const rows = document.getElementById('taRows');
+            if (!rows) return;
+            rows.innerHTML = ticketUsers.map(u => {
+                const a = ticketAssign[u.id] || {};
+                const mode = a.mode || 'direct';
+                const chosen = new Set(a.proxy_ids || []);
+                const proxyBox = mode === 'direct' || mode === 'dynamic'
+                    ? `<span class="text-gray-500">${mode === 'dynamic' ? '自动使用代理池待命 IP' : '直连'}</span>`
+                    : (ticketManualProxies.length
+                        ? ticketManualProxies.map(p => `<label class="inline-flex items-center gap-1 mr-2"><input type="checkbox" class="acct-proxy" data-uid="${u.id}" value="${p.id}" ${chosen.has(p.id) ? 'checked' : ''}>${tEsc(p.label || p.proxy || p.id)}</label>`).join('')
+                        : '<span class="text-gray-500">暂无手工代理</span>');
+                const last = (u.tasks && u.tasks[0]) ? u.tasks[0].status : '-';
+                return `<tr><td class="py-2 pr-2"><div class="text-white">${tEsc(u.username)}</div><div class="text-gray-500">${tEsc(u.display_name || '')}</div></td>
+                    <td class="py-2 pr-2">${u.bili_username ? '已绑定 ' + tEsc(u.bili_username) : '<span class="text-gray-500">未绑定</span>'}</td>
+                    <td class="py-2 pr-2"><select id="taMode-${u.id}" class="rounded-lg bg-black/40 border border-white/10 px-2 py-1 text-white"><option value="direct" ${mode === 'direct' ? 'selected' : ''}>直连</option><option value="single" ${mode === 'single' ? 'selected' : ''}>单代理</option><option value="rotate" ${mode === 'rotate' ? 'selected' : ''}>多代理轮询</option><option value="dynamic" ${mode === 'dynamic' ? 'selected' : ''}>动态代理</option></select></td>
+                    <td class="py-2 pr-2">${proxyBox}</td>
+                    <td class="py-2 pr-2 text-gray-500">${tEsc(last)}</td>
+                    <td class="py-2 pr-2 text-right space-x-1"><button onclick="saveTicketAssign(${u.id})" class="px-2 py-1 rounded bg-[#6fa8a5] text-[#0b0d12] font-bold">保存</button><button onclick="resetTicketPwd(${u.id})" class="px-2 py-1 rounded bg-white/5 border border-white/10">重置密码</button><button onclick="toggleTicketUser(${u.id}, ${!u.disabled})" class="px-2 py-1 rounded bg-white/5 border border-white/10">${u.disabled ? '启用' : '禁用'}</button></td></tr>`;
+            }).join('');
+        }
+        async function saveTicketAssign(uid) {
+            const mode = document.getElementById('taMode-' + uid).value;
+            const ids = Array.from(document.querySelectorAll(`.acct-proxy[data-uid="${uid}"]:checked`)).map(x => Number(x.value));
+            try { await ta(`user-proxies/${uid}`, 'POST', { mode, proxy_ids: ids }); alert('已保存'); loadTicketAccounts(); } catch (e) { alert(e.message); }
+        }
+        async function createTicketUser() {
+            const username = document.getElementById('taUser').value.trim();
+            const password = document.getElementById('taPass').value;
+            if (!username || password.length < 8) return alert('用户名必填，密码至少 8 位');
+            try { await ta('users', 'POST', { username, password }); loadTicketAccounts(); } catch (e) { alert(e.message); }
+        }
+        async function resetTicketPwd(uid) {
+            const pwd = prompt('设置新密码（至少 8 位）');
+            if (!pwd) return;
+            try { await ta(`users/${uid}/password`, 'POST', { password: pwd }); alert('已重置'); } catch (e) { alert(e.message); }
+        }
+        async function toggleTicketUser(uid, disabled) {
+            try { await ta(`users/${uid}/disabled`, 'POST', { disabled }); loadTicketAccounts(); } catch (e) { alert(e.message); }
+        }
+
+        async function loadTicketAnalysis() {
+            const box = document.getElementById('ttab-analysis');
+            box.innerHTML = '<div class="text-xs text-gray-500">加载中…</div>';
+            try {
+                const d = await ta('analytics');
+                const t = d.totals || {};
+                const kpis = [['任务', t.tasks], ['成功', t.success], ['失败', t.failed], ['成功率', (t.success_rate ?? 0) + '%'], ['HTTP 412', t.e412], ['HTTP 429', t.e429], ['业务码', (t.biz412 || 0) + '/' + (t.biz352 || 0)], ['代理切换', t.proxy_switches]];
+                box.innerHTML = `
+                    <div class="surface rounded-2xl p-6 space-y-4 text-xs">
+                        <div class="flex items-center justify-between"><div class="text-sm font-bold text-white">抢票成功率与风控分析（近 ${d.days || 30} 天）</div><button onclick="loadTicketAnalysis()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px]">刷新</button></div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">${kpis.map(([k, v]) => `<div class="rounded-xl bg-white/[0.03] border border-white/5 p-3"><div class="text-[10px] text-gray-400">${k}</div><div class="text-xl font-black text-white mt-1">${tEsc(v ?? 0)}</div></div>`).join('')}</div>
+                        <div class="overflow-x-auto"><table class="w-full text-left text-xs min-w-[760px]"><thead class="text-gray-400 border-b border-white/10"><tr><th class="py-2 pr-2">用户</th><th class="py-2 pr-2">任务</th><th class="py-2 pr-2">成功</th><th class="py-2 pr-2">失败</th><th class="py-2 pr-2">成功率</th><th class="py-2 pr-2">412</th><th class="py-2 pr-2">429</th><th class="py-2 pr-2">-412/-352</th><th class="py-2 pr-2">代理切换</th></tr></thead><tbody id="tanaRows" class="divide-y divide-white/5"></tbody></table></div>
+                    </div>`;
+                document.getElementById('tanaRows').innerHTML = (d.per_user || []).map(u => `<tr><td class="py-2 pr-2 text-white">${tEsc(u.username)}</td><td class="py-2 pr-2">${u.tasks}</td><td class="py-2 pr-2">${u.success}</td><td class="py-2 pr-2">${u.failed}</td><td class="py-2 pr-2">${u.success_rate ?? 0}%</td><td class="py-2 pr-2">${u.e412}</td><td class="py-2 pr-2">${u.e429}</td><td class="py-2 pr-2">${u.biz412}/${u.biz352}</td><td class="py-2 pr-2">${u.proxy_switches}</td></tr>`).join('') || '<tr><td colspan="9" class="py-8 text-center text-gray-500">暂无统计</td></tr>';
+            } catch (e) { box.innerHTML = `<div class="text-xs text-red-300">加载失败：${tEsc(e.message)}</div>`; }
+        }
+
+        async function loadTicketTasks() {
+            const box = document.getElementById('ttab-tasks');
+            box.innerHTML = '<div class="text-xs text-gray-500">加载中…</div>';
+            try {
+                const d = await ta('tasks');
+                const items = d.items || [];
+                const label = {scheduled:'已排程',preparing:'准备代理',running:'抢票中',succeeded:'成功',completed:'已完成',failed:'失败',cancelled:'已取消',duplicate_order:'重复订单'};
+                box.innerHTML = `
+                    <div class="surface rounded-2xl p-6 space-y-3 text-xs">
+                        <div class="flex items-center justify-between"><div class="text-sm font-bold text-white">全部抢票任务（${items.length}）</div><button onclick="loadTicketTasks()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px]">刷新</button></div>
+                        <div class="overflow-x-auto"><table class="w-full text-left text-xs min-w-[900px]"><thead class="text-gray-400 border-b border-white/10"><tr><th class="py-2 pr-2">用户</th><th class="py-2 pr-2">状态</th><th class="py-2 pr-2">内容</th><th class="py-2 pr-2">开始时间</th><th class="py-2 pr-2">最近消息</th><th class="py-2 pr-2 text-right">操作</th></tr></thead><tbody id="ttRows" class="divide-y divide-white/5"></tbody></table></div>
+                    </div>`;
+                document.getElementById('ttRows').innerHTML = items.map(t => `<tr><td class="py-2 pr-2 text-white">${tEsc(t.username || '-')}</td><td class="py-2 pr-2">${tEsc(label[t.status] || t.status)}</td><td class="py-2 pr-2 max-w-[420px]"><div>${tEsc(t.project_name || t.detail || '-')}</div><div class="text-gray-500 text-[10px]">${tEsc(t.ticket_label || '')}</div></td><td class="py-2 pr-2">${tEsc(tTime(t.start_at))}</td><td class="py-2 pr-2 text-gray-500">${tEsc(t.last_message || t.error || '-')}</td><td class="py-2 pr-2 text-right"><button onclick="deleteTicketTask('${tEsc(t.id)}')" class="px-2 py-1 rounded bg-red-500/15 text-red-300">删除</button></td></tr>`).join('') || '<tr><td colspan="6" class="py-8 text-center text-gray-500">暂无任务</td></tr>';
+            } catch (e) { box.innerHTML = `<div class="text-xs text-red-300">加载失败：${tEsc(e.message)}</div>`; }
+        }
+        async function deleteTicketTask(id) {
+            if (!confirm('删除这个任务记录？')) return;
+            try { await ta('tasks/' + id, 'DELETE'); loadTicketTasks(); } catch (e) { alert(e.message); }
+        }
+
+
+        // ==================== 主页文案内容 ====================
+        const SC_GROUPS = [
+            { title: '品牌与导航', fields: [
+                ['brand_name', '品牌名称'], ['nav_services', '导航 · 服务列表'], ['nav_portfolio', '导航 · 作品图库'],
+                ['nav_projects', '导航 · 开发案例'], ['nav_workflow', '导航 · 流程须知'], ['nav_booking', '导航 · 自助预约'],
+                ['nav_ticket', '导航 · 票务门户']
+            ] },
+            { title: '首屏 Hero', fields: [
+                ['hero_badge', '状态徽标'], ['hero_title1', '主标题第一行'], ['hero_title2', '主标题第二行'],
+                ['hero_desc', '介绍文案'], ['cta_services', '按钮 1'], ['cta_portfolio', '按钮 2'], ['cta_projects', '按钮 3']
+            ] },
+            { title: '区块标题', fields: [
+                ['section_services_title', '服务区标题'], ['section_services_sub', '服务区副标题'],
+                ['section_portfolio_title', '作品区标题'], ['section_projects_title', '开发案例标题'],
+                ['section_projects_sub', '开发案例副标题'], ['section_contact_title', '联系区标题']
+            ] },
+            { title: '页脚', fields: [['footer_text', '页脚文案']] }
+        ];
+        let scContent = {};
+        function reloadSitePreview() {
+            const f = document.getElementById('scPreview');
+            if (f) f.src = 'https://zezero.online/index.html?edit=1&v=' + Date.now();
+        }
+        window.addEventListener('message', function (e) {
+            const d = e.data;
+            if (!d || d.type !== 'zs-site-edit' || !d.key) return;
+            scContent[d.key] = d.value;
+            const input = document.querySelector('#scForm [data-sc-key="' + d.key + '"]');
+            if (input) input.value = d.value;
+        });
+        async function loadSiteContent() {
+            const box = document.getElementById('scForm');
+            box.innerHTML = '<div class="text-xs text-gray-500">加载中…</div>';
+            try {
+                const r = await api('/api/site/content');
+                scContent = r.content || {};
+                box.innerHTML = SC_GROUPS.map(g => `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#6fa8a5]"></span><h3 class="text-xs font-bold text-white">${esc(g.title)}</h3></div>
+                        ${g.fields.map(([key, label]) => `
+                            <label class="block space-y-1.5">
+                                <span class="text-gray-400">${esc(label)} <code class="text-[10px] text-gray-600 font-mono">${esc(key)}</code></span>
+                                <input data-sc-key="${esc(key)}" value="${esc(scContent[key] || '')}" placeholder="留空则用默认文案" class="w-full rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-white outline-none focus:border-[#6fa8a5]" />
+                            </label>`).join('')}
+                    </div>`).join('');
+                document.getElementById('scHint').textContent = '留空的字段会使用官网默认文案。';
+                reloadSitePreview();
+            } catch (e) {
+                box.innerHTML = `<div class="text-xs text-red-300">加载失败：${esc(e.message)}</div>`;
+            }
+        }
+        async function saveSiteContent() {
+            const content = {};
+            document.querySelectorAll('#scForm [data-sc-key]').forEach(el => {
+                const v = el.value.trim();
+                if (v) content[el.dataset.scKey] = v;
+            });
+            try {
+                await api('/api/site/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content }) });
+                document.getElementById('scHint').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+            } catch (e) {
+                document.getElementById('scHint').textContent = '保存失败：' + e.message;
+            }
+        }
+
+        // ---------- 服务器监控（中控台内置） ----------
+        function monBar(pct) {
+            const p = Math.max(0, Math.min(100, Number(pct) || 0));
+            const color = p > 85 ? '#cf7a7a' : (p > 65 ? '#cf9a86' : '#6fa8a5');
+            return `<div class="h-1.5 rounded-full bg-white/10 mt-2 overflow-hidden"><i class="block h-full rounded-full" style="width:${p}%;background:${color}"></i></div>`;
+        }
+        function monCard(label, value, sub, pct, compact) {
+            return `<div class="rounded-2xl bg-white/[0.03] border border-white/5 p-4">
+                <div class="text-[10px] text-gray-500 tracking-widest uppercase">${esc(label)}</div>
+                <div class="${compact ? 'text-xl' : 'text-2xl'} font-black text-white mt-1 whitespace-nowrap">${value}</div>
+                ${pct === undefined || pct === null ? '' : monBar(pct)}
+                ${sub ? `<div class="text-[10px] text-gray-500 mt-2 truncate">${esc(sub)}</div>` : ''}
+            </div>`;
+        }
+        function renderOverviewSys(m) {
+            const grid = document.getElementById('ovSysGrid');
+            const svc = document.getElementById('ovSvcRow');
+            if (!grid || !m) return;
+            const mem = m.mem || {};
+            const disk = (m.disk || [])[0] || {};
+            grid.innerHTML = [
+                monCard('CPU', `${m.cpu ? m.cpu.pct : '—'}<span class="text-[11px] text-gray-500 ml-1">%</span>`, m.cpu ? `load ${(m.cpu.load || []).join(' / ')}` : '', m.cpu ? m.cpu.pct : 0, true),
+                monCard('内存', `${mem.used_mb ?? '—'}<span class="text-[11px] text-gray-500 ml-1">/ ${mem.total_mb ?? '—'} MB</span>`, `已用 ${mem.pct ?? '—'}%`, mem.pct, true),
+                monCard('磁盘', `${disk.used_gb ?? '—'}<span class="text-[11px] text-gray-500 ml-1">/ ${disk.total_gb ?? '—'} GB</span>`, `挂载 ${disk.mount || '/'}`, disk.pct, true),
+                monCard('运行时长', esc(m.uptime || '—'), `↓ ${m.net ? m.net.rx_gb : '—'} GB · ↑ ${m.net ? m.net.tx_gb : '—'} GB`, undefined, true),
+            ].join('');
+            if (svc) {
+                svc.innerHTML = (m.services || []).map(s => `<span class="flex items-center gap-1.5"><span style="width:6px;height:6px;border-radius:99px;background:${s.state === 'active' ? '#6fa6a5' : '#cf7a7a'}"></span>${esc(s.label || s.unit)}</span>`).join('');
+            }
+            const tix = (m.services || []).find(s => s.unit === 'auroratix-portal');
+            const st = document.getElementById('ovTixState');
+            if (st && tix) {
+                const ok = tix.state === 'active';
+                st.textContent = ok ? '运行中' : esc(tix.state);
+                st.className = 'text-[10px] px-2 py-0.5 rounded-full border ' + (ok ? 'bg-[#6fa8a5]/15 border-[#6fa8a5]/40 text-[#8ee0dc]' : 'bg-rose-500/15 border-rose-400/40 text-rose-300');
+            }
+        }
+        async function loadOverviewSys() {
+            try {
+                const d = await api('/api/monitor/metrics');
+                renderOverviewSys(d.metrics || {});
+            } catch (e) {
+                const grid = document.getElementById('ovSysGrid');
+                if (grid) grid.innerHTML = '<div class="rounded-xl bg-white/[0.03] border border-white/5 p-3 text-[11px] text-gray-500 col-span-full">监控数据暂不可用</div>';
+            }
+        }
+        async function loadOverviewTix() {
+            try {
+                const [ov, users] = await Promise.all([
+                    api('/api/ticket/overview'),
+                    api('/api/ticket/users').catch(() => ({ users: [] }))
+                ]);
+                const s = ov.stats || {};
+                const rate = document.getElementById('ovTixRate');
+                rate.textContent = (s.rate === null || s.rate === undefined) ? '—' : s.rate + '%';
+                const counts = s.counts || {};
+                const active = Array.from(TICKET_ACTIVE).reduce((sum, k) => sum + (counts[k] || 0), 0);
+                document.getElementById('ovTixActive').textContent = active;
+                document.getElementById('ovTixUsers').textContent = (users.users || []).length;
+            } catch (e) { /* 票务读取失败不打断首页 */ }
+        }
+        async function loadMonitorTab() {
+            try {
+                const d = await api('/api/monitor/metrics');
+                const m = d.metrics || {};
+                const mem = m.mem || {};
+                const disks = m.disk || [];
+                const net = m.net || {};
+                document.getElementById('monGrid').innerHTML = [
+                    monCard('CPU', `${m.cpu ? m.cpu.pct : '—'}<span class="text-[11px] text-gray-500 ml-1">%</span>`, `负载 ${(m.cpu && m.cpu.load || []).join(' / ')}`, m.cpu ? m.cpu.pct : 0),
+                    monCard('内存', `${mem.used_mb ?? '—'}<span class="text-[11px] text-gray-500 ml-1">/ ${mem.total_mb ?? '—'} MB</span>`, `已用 ${mem.pct ?? '—'}%${mem.swap_total_mb ? ` · Swap ${mem.swap_used_mb}/${mem.swap_total_mb} MB` : ''}`, mem.pct),
+                    monCard('磁盘', disks.length ? `${disks[0].used_gb}<span class="text-[11px] text-gray-500 ml-1">/ ${disks[0].total_gb} GB</span>` : '—', disks.length ? `挂载 ${disks.map(x => x.mount).join(' / ')}` : '', disks.length ? disks[0].pct : 0),
+                    monCard('运行时长', esc(m.uptime || '—'), `↓ ${net.rx_gb ?? '—'} GB · ↑ ${net.tx_gb ?? '—'} GB`, undefined),
+                ].join('');
+                document.getElementById('monServices').innerHTML = (m.services || []).map(s =>
+                    `<div class="flex items-center gap-2"><span style="width:7px;height:7px;border-radius:99px;background:${s.state === 'active' ? '#6fa6a5' : '#cf7a7a'}"></span><span class="text-gray-300">${esc(s.label || s.unit)}</span><span class="ml-auto text-[10px] ${s.state === 'active' ? 'text-emerald-300' : 'text-rose-300'}">${esc(s.state)}</span></div>`
+                ).join('') || '<div class="text-gray-500">暂无服务数据</div>';
+                document.getElementById('monDiskNet').innerHTML = disks.map(dk =>
+                    `<div class="flex items-center justify-between"><span>${esc(dk.mount)}</span><span class="text-gray-400">${dk.used_gb} / ${dk.total_gb} GB · ${dk.pct}%</span></div>${monBar(dk.pct)}`
+                ).join('') + `<div class="pt-2 border-t border-white/5 text-gray-400">网络 ↓ ${net.rx_gb ?? '—'} GB · ↑ ${net.tx_gb ?? '—'} GB</div>`;
+                document.getElementById('monUpdated').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+            } catch (e) {
+                toast(e.message || '监控数据加载失败', 'err');
+            }
+        }
+
+        // ---------- 票务门户 AuroraTix ----------
+        const TICKET_STATUS_LABEL = {
+            scheduled: '已排程', preparing: '准备代理', starting: '启动中', pending: '等待中',
+            running: '抢票中', succeeded: '抢票成功', completed: '已完成',
+            duplicate_order: '重复订单', failed: '失败', cancelled: '已取消',
+        };
+        const TICKET_ACTIVE = new Set(['scheduled', 'preparing', 'starting', 'running', 'pending']);
+        function fmtTicketTs(v) {
+            if (!v) return '-';
+            const d = new Date(Number(v) * 1000);
+            if (Number.isNaN(d.getTime())) return String(v);
+            return d.toLocaleString('zh-CN', { hour12: false });
+        }
+        function ticketStatusClass(status) {
+            if (status === 'succeeded' || status === 'completed') return 'text-emerald-300';
+            if (status === 'failed') return 'text-rose-300';
+            if (status === 'duplicate_order') return 'text-amber-300';
+            if (status === 'cancelled') return 'text-gray-500';
+            return 'text-[#84c5c1]';
+        }
+        function renderTicketTasks(tasks) {
+            const tbody = document.getElementById('ticketTaskRows');
+            document.getElementById('ticketSync').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+            if (!tasks || !tasks.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="py-10 text-center text-gray-500">暂无抢票任务</td></tr>';
+                return;
+            }
+            tbody.innerHTML = tasks.map(t => {
+                const active = TICKET_ACTIVE.has(t.status);
+                const label = TICKET_STATUS_LABEL[t.status] || t.status;
+                const owner = t.display_name || t.username || ('用户#' + (t.user_id ?? ''));
+                const action = active
+                    ? `<button onclick="cancelTicketTask('${esc(t.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-200 hover:bg-rose-500/25 transition">取消</button>`
+                    : '<span class="text-gray-600">—</span>';
+                return `<tr>
+                    <td class="py-2.5 pr-3 font-mono text-[11px] text-gray-500">${esc(String(t.id || '').slice(0, 8))}</td>
+                    <td class="py-2.5 pr-3">${esc(owner)}</td>
+                    <td class="py-2.5 pr-3">${esc(t.project_name || '-')}</td>
+                    <td class="py-2.5 pr-3">${esc(t.ticket_label || '-')}</td>
+                    <td class="py-2.5 pr-3 whitespace-nowrap">${esc(fmtTicketTs(t.start_ts))}</td>
+                    <td class="py-2.5 pr-3 font-semibold ${ticketStatusClass(t.status)}">${esc(label)}</td>
+                    <td class="py-2.5 pr-3 text-right">${action}</td>
+                </tr>`;
+            }).join('');
+        }
+        let ticketAdminLoaded = false;
+        function ensureTicketAdmin(force) {
+            const frame = document.getElementById('ticketAdminFrame');
+            if (!frame) return;
+            if (force || !ticketAdminLoaded) {
+                frame.src = '/api/ticket/embed?ts=' + Date.now();
+                ticketAdminLoaded = true;
+            }
+        }
+        function setTicketMode(mode) {
+            const adminPane = document.getElementById('ticketAdminPane');
+            const quickPane = document.getElementById('ticketQuickPane');
+            const adminBtn = document.getElementById('ticketModeAdminBtn');
+            const quickBtn = document.getElementById('ticketModeQuickBtn');
+            if (!adminPane || !quickPane) return;
+            const isAdmin = mode !== 'quick';
+            adminPane.classList.toggle('hidden', !isAdmin);
+            quickPane.classList.toggle('hidden', isAdmin);
+            if (adminBtn) adminBtn.className = isAdmin
+                ? 'px-3.5 py-2 rounded-xl bg-[#6fa8a5] text-[#0b0d12] text-xs font-bold transition'
+                : 'px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold transition';
+            if (quickBtn) quickBtn.className = isAdmin
+                ? 'px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold transition'
+                : 'px-3.5 py-2 rounded-xl bg-[#6fa8a5] text-[#0b0d12] text-xs font-bold transition';
+            if (isAdmin) ensureTicketAdmin(false);
+            else loadTicketTab();
+        }
+
+        async function loadTicketTab() {
+            try {
+                const data = await api('/api/ticket/overview');
+                const s = data.stats || {};
+                document.getElementById('ticketRate').textContent =
+                    (s.rate === null || s.rate === undefined) ? '—' : s.rate + '%';
+                document.getElementById('ticketDone').textContent = (s.completed ?? 0);
+                const counts = s.counts || {};
+                const activeCount = Array.from(TICKET_ACTIVE).reduce((sum, k) => sum + (counts[k] || 0), 0);
+                document.getElementById('ticketActive').textContent = activeCount;
+                document.getElementById('ticketTotal').textContent = (s.total ?? 0);
+                document.getElementById('ticketOverrideHint').textContent =
+                    '当前展示：' + ((s.rate === null || s.rate === undefined) ? '—' : s.rate + '%') +
+                    ' / ' + (s.completed ?? 0) + ' 单';
+                renderTicketTasks(data.tasks || []);
+                loadTicketUsers();
+                loadTicketSettings();
+            } catch (e) {
+                toast(e.message || '票务数据加载失败', 'err');
+            }
+        }
+        async function cancelTicketTask(id) {
+            if (!confirm('确认取消这个抢票任务？取消后不可恢复。')) return;
+            try {
+                await api('/api/ticket/tasks/' + encodeURIComponent(id) + '/cancel', { method: 'POST' });
+                toast('任务已取消');
+                loadTicketTab();
+            } catch (e) {
+                toast(e.message || '取消失败', 'err');
+            }
+        }
+        async function provisionTicketAccount() {
+            const wechat = document.getElementById('ticketProvisionWechat').value.trim();
+            if (!wechat) return toast('请填写微信号', 'err');
+            try {
+                const r = await api('/api/ticket/provision', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ wechat })
+                });
+                document.getElementById('ticketProvisionResult').innerHTML =
+                    `已创建：账号 <b class="text-white">${esc(r.username)}</b> / 密码 <b class="text-white">${esc(r.password)}</b>（请发给客户，密码仅本次显示）`;
+                document.getElementById('ticketProvisionWechat').value = '';
+                toast('开户成功');
+            } catch (e) {
+                toast(e.message || '开户失败', 'err');
+            }
+        }
+
+        // ---------- 票务账号 / 核定 / 设置 ----------
+        function renderTicketUsers(users) {
+            const tbody = document.getElementById('ticketUserRows');
+            if (!tbody) return;
+            if (!users || !users.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-gray-500">暂无票务账号</td></tr>';
+                return;
+            }
+            tbody.innerHTML = users.map(u => {
+                const t = u.tasks || {};
+                const actions = [];
+                if (u.role !== 'admin') {
+                    actions.push(`<button onclick="resetTicketPassword(${u.id}, '${esc(u.username)}')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20">改密</button>`);
+                    actions.push(`<button onclick="toggleTicketUser(${u.id}, ${u.disabled ? 'false' : 'true'})" class="px-2 py-1 rounded-lg ${u.disabled ? 'bg-emerald-500/15 text-emerald-200' : 'bg-amber-500/15 text-amber-200'} hover:opacity-80">${u.disabled ? '启用' : '停用'}</button>`);
+                    actions.push(`<button onclick="deleteTicketUser(${u.id}, '${esc(u.username)}')" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-200 hover:bg-rose-500/25">删除</button>`);
+                }
+                return `<tr>
+                    <td class="py-2.5 pr-3 font-mono text-[11px]">${esc(u.username)}</td>
+                    <td class="py-2.5 pr-3">${esc(u.display_name || '-')}</td>
+                    <td class="py-2.5 pr-3">${u.role === 'admin' ? '管理员' : '用户'}</td>
+                    <td class="py-2.5 pr-3">${t.active || 0} / ${t.succeeded || 0} / ${t.failed || 0}</td>
+                    <td class="py-2.5 pr-3 ${u.disabled ? 'text-rose-300' : 'text-emerald-300'}">${u.disabled ? '已停用' : '正常'}</td>
+                    <td class="py-2.5 pr-3 text-right space-x-1">${actions.join('') || '<span class="text-gray-600">—</span>'}</td>
+                </tr>`;
+            }).join('');
+        }
+        async function loadTicketUsers() {
+            try {
+                const data = await api('/api/ticket/users');
+                renderTicketUsers(data.users || []);
+            } catch (e) { toast(e.message || '账号加载失败', 'err'); }
+        }
+        async function resetTicketPassword(id, username) {
+            const pwd = prompt('给「' + username + '」设置新密码（至少 8 位）：', '');
+            if (!pwd) return;
+            if (pwd.length < 8) return toast('密码至少 8 位', 'err');
+            try {
+                await api('/api/ticket/users/' + id + '/password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pwd }) });
+                toast('密码已更新');
+            } catch (e) { toast(e.message || '改密失败', 'err'); }
+        }
+        async function toggleTicketUser(id, disabled) {
+            try {
+                await api('/api/ticket/users/' + id + '/disabled', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ disabled }) });
+                toast(disabled ? '账号已停用' : '账号已启用');
+                loadTicketUsers();
+            } catch (e) { toast(e.message || '操作失败', 'err'); }
+        }
+        async function deleteTicketUser(id, username) {
+            if (!confirm('确认删除票务账号「' + username + '」？该账号的任务与会话会一并删除。')) return;
+            try {
+                await api('/api/ticket/users/' + id, { method: 'DELETE' });
+                toast('账号已删除');
+                loadTicketUsers();
+            } catch (e) { toast(e.message || '删除失败', 'err'); }
+        }
+        async function saveTicketOverride() {
+            const rateRaw = document.getElementById('ticketOverrideRate').value.trim();
+            const doneRaw = document.getElementById('ticketOverrideDone').value.trim();
+            const payload = {};
+            if (rateRaw !== '') payload.rate = Number(rateRaw);
+            if (doneRaw !== '') payload.completed = Number(doneRaw);
+            try {
+                await api('/api/ticket/stats_override', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                toast('成功率核定已保存');
+                loadTicketTab();
+            } catch (e) { toast(e.message || '保存失败', 'err'); }
+        }
+        async function loadTicketSettings() {
+            try {
+                const s = await api('/api/ticket/settings');
+                document.getElementById('tsLead').value = s.lead_ms ?? 0;
+                document.getElementById('tsInterval').value = s.default_interval ?? 1000;
+                document.getElementById('tsProxyApi').value = s.proxy_api_url || '';
+                document.getElementById('tsPublicIp').value = s.proxy_public_ip || '';
+                document.getElementById('tsPushToken').value = s.pushplus_token || '';
+                document.getElementById('tsPushEnabled').checked = !!s.pushplus_enabled;
+                document.getElementById('tsWhitelist').checked = !!s.whitelist_enabled;
+            } catch (e) { /* 设置加载失败不打断任务面板 */ }
+        }
+        async function saveTicketSettings() {
+            const payload = {
+                lead_ms: Number(document.getElementById('tsLead').value || 0),
+                default_interval: Number(document.getElementById('tsInterval').value || 1000),
+                proxy_api_url: document.getElementById('tsProxyApi').value.trim(),
+                proxy_public_ip: document.getElementById('tsPublicIp').value.trim(),
+                pushplus_token: document.getElementById('tsPushToken').value.trim(),
+                pushplus_enabled: document.getElementById('tsPushEnabled').checked,
+                whitelist_enabled: document.getElementById('tsWhitelist').checked
+            };
+            try {
+                await api('/api/ticket/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                document.getElementById('ticketSettingsHint').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+                toast('票务设置已保存');
+            } catch (e) { toast(e.message || '保存失败', 'err'); }
+        }
+
+        // ---------- 开发案例项目管理 ----------
+        let devcaseProjects = [];
+        function sparkline(trend, w, h) {
+            const pts = (trend || []).filter(t => t.rate !== null && t.rate !== undefined);
+            if (pts.length < 2) return '<span class="text-[10px] text-gray-600">暂无趋势数据</span>';
+            const pad = 2;
+            const xs = pts.map((_, i) => pad + i * (w - pad * 2) / (pts.length - 1));
+            const ys = pts.map(t => h - pad - (Number(t.rate) / 100) * (h - pad * 2));
+            const d = xs.map((x, i) => (i ? 'L' : 'M') + x.toFixed(1) + ',' + ys[i].toFixed(1)).join(' ');
+            return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#6fa8a5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+        }
+        function projectMetricText(stats) {
+            if (!stats) return { label: '未绑定', cls: 'text-gray-500' };
+            if (!stats.found) return { label: '账号不存在', cls: 'text-rose-300' };
+            if (stats.rate === null || stats.rate === undefined) return { label: '暂无成交数据', cls: 'text-gray-500' };
+            return { label: stats.rate + '% · ' + (stats.completed || 0) + ' 单', cls: 'text-[#84c5c1]' };
+        }
+        async function loadDevcaseTab() {
+            try {
+                const [data, users] = await Promise.all([
+                    api('/api/site/projects'),
+                    api('/api/ticket/users').catch(() => ({ users: [] }))
+                ]);
+                devcaseProjects = data.projects || [];
+                const options = [{ username: '', label: '不绑定' }, { username: '__all__', label: '全部票务账号' }]
+                    .concat((users.users || []).map(u => ({ username: u.username, label: (u.display_name || u.username) + ' (' + u.username + ')' })));
+                const editor = document.getElementById('devcaseEditor');
+                if (!devcaseProjects.length) {
+                    editor.innerHTML = '<div class="surface rounded-2xl p-8 text-center text-gray-500 text-xs">暂无案例，点击右上角「+ 新增案例」</div>';
+                    return;
+                }
+                editor.innerHTML = devcaseProjects.map(p => {
+                    const m = projectMetricText(p.stats);
+                    const opts = options.map(o => `<option value="${esc(o.username)}"${p.ticket_username === o.username ? ' selected' : ''}>${esc(o.label)}</option>`).join('');
+                    return `<div class="surface rounded-2xl p-5 space-y-3 text-xs" data-pid="${p.id}">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <b class="text-white text-sm">${esc(p.name)}</b>
+                                <span class="${m.cls}">${esc(m.label)}</span>
+                                ${sparkline(p.stats && p.stats.trend, 120, 28)}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="flex items-center gap-1.5 text-gray-400"><input type="checkbox" data-field="hidden" ${p.hidden ? 'checked' : ''}> 隐藏</label>
+                                <button onclick="saveDevcaseProject(${p.id})" class="px-3 py-1.5 rounded-lg bg-[#6fa8a5] text-[#0b0d12] font-bold">保存</button>
+                                <button onclick="deleteDevcaseProject(${p.id}, '${esc(p.name)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-200">删除</button>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <div class="space-y-1"><label class="text-gray-400">名称</label><input data-field="name" value="${esc(p.name)}" class="w-full rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none"></div>
+                            <div class="space-y-1"><label class="text-gray-400">副标题</label><input data-field="subtitle" value="${esc(p.subtitle || '')}" class="w-full rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none"></div>
+                            <div class="space-y-1 md:col-span-2"><label class="text-gray-400">描述</label><textarea data-field="description" rows="2" class="w-full rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none">${esc(p.description || '')}</textarea></div>
+                            <div class="space-y-1"><label class="text-gray-400">链接</label><input data-field="link" value="${esc(p.link || '')}" class="w-full rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none"></div>
+                            <div class="space-y-1"><label class="text-gray-400">技术标签</label><input data-field="tags" value="${esc(p.tags || '')}" class="w-full rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none"></div>
+                            <div class="space-y-1"><label class="text-gray-400">绑定票务账号（取真实成功率）</label><select data-field="ticket_username" class="w-full rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none">${opts}</select></div>
+                            <div class="space-y-1"><label class="text-gray-400">排序（数字越小越前）</label><input data-field="sort" type="number" value="${p.sort ?? 0}" class="w-full rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none"></div>
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (e) {
+                toast(e.message || '开发案例加载失败', 'err');
+            }
+        }
+        function collectDevcase(id) {
+            const card = document.querySelector(`#devcaseEditor [data-pid="${id}"]`);
+            if (!card) return null;
+            const payload = { id: Number(id) };
+            card.querySelectorAll('[data-field]').forEach(el => {
+                const field = el.getAttribute('data-field');
+                payload[field] = el.type === 'checkbox' ? el.checked : el.value;
+            });
+            return payload;
+        }
+        async function saveDevcaseProject(id) {
+            const payload = collectDevcase(id);
+            if (!payload) return;
+            try {
+                await api('/api/site/projects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                toast('案例已保存');
+                loadDevcaseTab();
+            } catch (e) { toast(e.message || '保存失败', 'err'); }
+        }
+        async function deleteDevcaseProject(id, name) {
+            if (!confirm('确认删除开发案例「' + name + '」？')) return;
+            try {
+                await api('/api/site/projects/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+                toast('案例已删除');
+                loadDevcaseTab();
+            } catch (e) { toast(e.message || '删除失败', 'err'); }
+        }
+        async function addDevcaseProject() {
+            const name = prompt('新案例名称：', '');
+            if (!name) return;
+            try {
+                await api('/api/site/projects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
+                toast('已新增，可继续编辑');
+                loadDevcaseTab();
+            } catch (e) { toast(e.message || '新增失败', 'err'); }
         }
 
         let nasCurPath = '', nasCurItems = [], nasPendingShare = { path: '', name: '' }, nasLastShareCopy = '';
@@ -1359,6 +2437,8 @@
                 </div>
             `).join('');
             renderOrdersTable();
+            loadOverviewSys();
+            loadOverviewTix();
         }
 
         function setOrderFilter(st) {
@@ -1848,7 +2928,7 @@
         // ---------- 3. 官网与作品例图 ----------
         let siteServices = [];
         let siteEvents = [];
-        const LOC_LABEL = { '首页画廊': '仅首页', '个人档案': '仅作品页', '双端展示': '双端展示' };
+        const LOC_LABEL = { '首页画廊': '仅首页', '个人档案': '仅作品页', '双端展示': '双端展示', '开发案例': '开发案例' };
 
         async function loadSiteTab() {
             const data = await api('/api/site/summary');
@@ -1860,7 +2940,70 @@
 
         // 服务套餐与档期页：一次载入两张编辑区
         async function loadServicesTab() {
-            await Promise.all([loadServicesEditor(), loadEventsEditor()]);
+            await Promise.all([loadServicesEditor(), loadEventsEditor(), loadPriceOptions()]);
+        }
+
+        // ---------- 客户预约项目（价格档位） ----------
+        let priceOptions = [];
+        async function loadPriceOptions() {
+            try {
+                const r = await api('/api/site/price-options');
+                priceOptions = String(r.price_options || '').split('\n').map(x => x.trim()).filter(Boolean).map(line => {
+                    const i = line.indexOf('|');
+                    return i >= 0
+                        ? { name: line.slice(0, i).trim(), price: line.slice(i + 1).trim() }
+                        : { name: line, price: '' };
+                });
+                renderPriceOptions();
+            } catch (e) {
+                toast(e.message || '预约项目加载失败', 'err');
+            }
+        }
+        function renderPriceOptions() {
+            const box = document.getElementById('priceOptionsEditor');
+            if (!box) return;
+            box.innerHTML = priceOptions.length ? priceOptions.map((it, idx) => `
+                <div class="flex flex-wrap items-center gap-2">
+                    <input data-poi="${idx}" data-pof="name" value="${esc(it.name)}" placeholder="名称，如 石家庄场照(4张)" class="flex-1 min-w-[180px] rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none focus:border-[#6fa8a5]">
+                    <span class="text-gray-500">¥</span>
+                    <input data-poi="${idx}" data-pof="price" value="${esc(it.price)}" placeholder="价格" class="w-28 rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none focus:border-[#6fa8a5]">
+                    <button onclick="removePriceOptionRow(${idx})" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-300 hover:bg-red-500/25 transition">删除</button>
+                </div>`).join('') : '<div class="text-gray-500 py-2">暂无预约项目，点「+ 添加一项」</div>';
+        }
+        function collectPriceOptions() {
+            const out = [];
+            document.querySelectorAll('#priceOptionsEditor [data-poi]').forEach(el => {
+                const idx = Number(el.getAttribute('data-poi'));
+                const field = el.getAttribute('data-pof');
+                if (!out[idx]) out[idx] = { name: '', price: '' };
+                out[idx][field] = el.value.trim();
+            });
+            return out.filter(x => x && (x.name || x.price));
+        }
+        function addPriceOptionRow() {
+            priceOptions = collectPriceOptions();
+            priceOptions.push({ name: '', price: '' });
+            renderPriceOptions();
+        }
+        function removePriceOptionRow(idx) {
+            priceOptions = collectPriceOptions();
+            priceOptions.splice(idx, 1);
+            renderPriceOptions();
+        }
+        async function savePriceOptions() {
+            const rows = collectPriceOptions();
+            if (rows.some(r => !r.name || !r.price)) return toast('每一行都要填写名称和价格', 'err');
+            const text = rows.map(r => `${r.name}|${r.price}`).join('\n');
+            try {
+                await api('/api/site/price-options', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ price_options: text })
+                });
+                toast('预约项目已保存');
+                loadPriceOptions();
+            } catch (e) {
+                toast(e.message || '保存失败', 'err');
+            }
         }
 
         function renderSiteMessages(msgs) {
@@ -1884,7 +3027,7 @@
                             <span class="px-1.5 py-0.5 rounded bg-white/10 text-gray-300 shrink-0">${esc(p.category || '')}</span>
                         </div>
                         <select onchange="updatePhotoLoc(${p.id}, this.value)" class="w-full rounded-lg bg-black/40 border border-white/10 px-2 py-1 text-[11px] text-gray-200 outline-none">
-                            ${['双端展示', '首页画廊', '个人档案'].map(v => `<option value="${v}"${(p.display_location === v) ? ' selected' : ''}>${LOC_LABEL[v]}</option>`).join('')}
+                            ${['双端展示', '首页画廊', '个人档案', '开发案例'].map(v => `<option value="${v}"${(p.display_location === v) ? ' selected' : ''}>${LOC_LABEL[v]}</option>`).join('')}
                         </select>
                     </div>
                 </div>
@@ -1938,6 +3081,16 @@
                               : svcInput(s.id, 'unit', '单位', { value: s.unit })}
                         ${svcInput(s.id, 'cta', '按钮文案', { value: s.cta })}
                         ${svcInput(s.id, 'accent', '主题色 (#hex)', { value: s.accent })}
+                        ${svcInput(s.id, 'category_label', '分类（预约页标签）', { value: s.category_label || '' })}
+                        <div class="space-y-1"><label class="text-gray-400">预约方式</label>
+                            <select data-sid="${s.id}" data-field="booking_mode" class="w-full rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-white outline-none">
+                                ${[['event','选时间锁档'],['standing','常驻随时约'],['ticket','约抢票'],['simple','提交商议']].map(([v,l]) => `<option value="${v}"${((s.booking_mode||'event')===v)?' selected':''}>${l}</option>`).join('')}
+                            </select>
+                        </div>
+                        ${svcInput(s.id, 'sort', '排序（数字越小越前）', { value: s.sort ?? '' })}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <label class="flex items-center gap-2 text-gray-400"><input data-sid="${s.id}" data-field="coming_soon" type="checkbox" ${s.coming_soon ? 'checked' : ''} class="accent-[#6fa8a5]"> 暂未开放</label>
                     </div>
                     <div class="space-y-1">
                         <label class="text-gray-400">卖点列表（每行一条）</label>
@@ -1965,6 +3118,10 @@
                 if (!svc || field === 'hidden') return;
                 if (field === 'features') {
                     svc.features = el.value.split('\n').map(x => x.trim()).filter(Boolean);
+                } else if (el.type === 'checkbox') {
+                    svc[field] = el.checked;
+                } else if (field === 'sort') {
+                    svc[field] = el.value === '' ? '' : Number(el.value);
                 } else {
                     svc[field] = el.value.trim();
                 }
@@ -1982,7 +3139,7 @@
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ services: collectServices() })
             });
-            toast('首页四张套餐卡片已更新');
+            toast('首页六张套餐卡片已更新');
             loadServicesTab();
         }
 
@@ -2980,28 +4137,50 @@
                 ? (f.is_set ? '已配置，保持不变请勿改动' : '尚未配置，请粘贴完整密钥')
                 : (f.default ? `推荐：${f.default}` : '未设置'));
             const badges = [];
-            if (req) badges.push(`<span class="px-1.5 py-0.5 rounded-md ${f.is_set ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">${f.is_set ? '必填 · 已配置' : '必填 · 未配置'}</span>`);
-            if (f.is_secret) badges.push(`<span class="px-1.5 py-0.5 rounded-md bg-white/5 text-gray-400">${f.is_set ? '密钥已配置' : '未设置'}</span>`);
+            if (req) badges.push(`<span class="px-1.5 py-0.5 rounded-md ${f.is_set ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">${f.is_set ? '必填' : '必填 · 未配置'}</span>`);
+            if (f.is_secret) badges.push(`<span class="px-1.5 py-0.5 rounded-md bg-white/5 text-gray-400">${f.is_set ? '已配置' : '未设置'}</span>`);
             if (!f.is_secret && f.is_default) badges.push(`<span class="px-1.5 py-0.5 rounded-md bg-white/5 text-gray-400">默认值</span>`);
             if (dirty) badges.push(`<span class="px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-200 font-semibold">已修改</span>`);
+            const showReset = (!f.is_secret && f.default && !f.is_default);
             return `
-                <div class="set-field ${dirty ? 'is-dirty' : ''} rounded-xl bg-black/20 pl-3 pr-3 py-2.5 space-y-1.5" data-key="${esc(f.key)}">
-                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <label for="set-in-${esc(f.key)}" class="font-semibold text-gray-100">${esc(f.label)}</label>
-                        <code class="text-[10px] text-gray-500 font-mono">${esc(f.key)}</code>
-                        ${badges.join('')}
+                <div class="set-field ${dirty ? 'is-dirty' : ''} py-4 border-b border-white/5 last:border-0" data-key="${esc(f.key)}">
+                    <div class="grid grid-cols-1 xl:grid-cols-[minmax(230px,300px)_minmax(0,1fr)] gap-2.5 xl:gap-6 items-start">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <label for="set-in-${esc(f.key)}" class="font-semibold text-gray-100">${esc(f.label)}</label>
+                                ${badges.join('')}
+                                <code class="text-[10px] text-gray-600 font-mono">${esc(f.key)}</code>
+                            </div>
+                            <div class="text-[11px] text-gray-500 leading-relaxed break-words">
+                                ${esc(f.desc || '')}${hint.tip ? `<span class="text-gray-400"> · ${esc(hint.tip)}</span>` : ''}${req && !f.is_set ? `<span class="text-amber-300/90"> · 留空：${esc(req.why)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="min-w-0 space-y-1.5">
+                            <input id="set-in-${esc(f.key)}" data-set-key="${esc(f.key)}" value="${esc(f.value ?? '')}" placeholder="${esc(placeholder)}"
+                                autocomplete="off" spellcheck="false" inputmode="text"
+                                class="set-input w-full rounded-lg bg-black/45 border border-white/10 px-3 py-2 text-white font-mono text-xs outline-none transition focus:border-[#6fa8a5]" />
+                            ${(f.is_secret && f.is_set) || showReset ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                                ${f.is_secret && f.is_set ? '<span class="text-gray-500">脱敏显示；原样保存不会覆盖真实密钥</span>' : ''}
+                                ${showReset ? `<span class="text-gray-500">推荐值 <code class="font-mono text-gray-300">${esc(f.default)}</code></span><button type="button" data-reset-key="${esc(f.key)}" class="text-[#84c5c1] hover:underline">恢复推荐值</button>` : ''}
+                            </div>` : ''}
+                        </div>
                     </div>
-                    <input id="set-in-${esc(f.key)}" data-set-key="${esc(f.key)}" value="${esc(f.value ?? '')}" placeholder="${esc(placeholder)}"
-                        autocomplete="off" spellcheck="false" inputmode="text"
-                        class="set-input w-full rounded-lg bg-black/50 border border-white/10 px-3 py-2 text-white font-mono text-xs outline-none transition" />
-                    <div class="text-[11px] text-gray-500 leading-relaxed break-words">
-                        ${esc(f.desc || '')}${hint.tip ? `<span class="text-gray-400"> · ${esc(hint.tip)}</span>` : ''}${req ? `<span class="text-amber-300/90"> · 留空将导致：${esc(req.why)}</span>` : ''}
-                    </div>
-                    ${(f.is_secret && f.is_set) || (!f.is_secret && f.default && !f.is_default) ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
-                        ${f.is_secret && f.is_set ? '<span class="text-gray-500">显示为脱敏值，原样保存不会覆盖真实密钥</span>' : ''}
-                        ${!f.is_secret && f.default && !f.is_default ? `<span class="text-gray-500">推荐值 <code class="font-mono text-gray-300">${esc(f.default)}</code></span><button type="button" data-reset-key="${esc(f.key)}" class="text-[#84c5c1] hover:underline">恢复推荐值</button>` : ''}
-                    </div>` : ''}
                 </div>`;
+        }
+
+        function filterSettingsFields() {
+            const q = (document.getElementById('setSearch')?.value || '').trim().toLowerCase();
+            document.querySelectorAll('#setPanel .set-field').forEach(el => {
+                el.classList.toggle('hidden', !!q && !el.innerText.toLowerCase().includes(q));
+            });
+            document.querySelectorAll('#setPanel .set-section').forEach(sec => {
+                const any = [...sec.querySelectorAll('.set-field')].some(el => !el.classList.contains('hidden'));
+                sec.classList.toggle('hidden', !any);
+            });
+        }
+        function clearSettingsSearch() {
+            const inp = document.getElementById('setSearch');
+            if (inp) { inp.value = ''; filterSettingsFields(); }
         }
 
         function renderSettingsPanel() {
@@ -3037,13 +4216,14 @@
                             const fields = (g.fields || []).filter(f => sec.keys.includes(f.key));
                             if (!fields.length) return '';
                             return `
-                            <div class="space-y-2">
-                                <div class="flex flex-wrap items-baseline gap-2">
-                                    <h3 class="text-[11px] font-bold text-gray-200 tracking-wide">${esc(sec.title)}</h3>
+                            <div class="set-section space-y-2">
+                                <div class="flex flex-wrap items-center gap-2 pt-1">
+                                    <span class="w-1 h-3.5 rounded-full bg-[#6fa8a5]"></span>
+                                    <h3 class="text-xs font-bold text-white tracking-wide">${esc(sec.title)}</h3>
                                     ${sec.hint ? `<span class="text-[11px] text-gray-500">${esc(sec.hint)}</span>` : ''}
                                     ${sec.reloadAfter ? '<span class="px-1.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300">改动后需重载服务</span>' : ''}
                                 </div>
-                                <div class="grid grid-cols-1 ${g.id === 'security' ? '' : 'xl:grid-cols-2'} gap-2.5">
+                                <div class="rounded-xl border border-white/5 bg-white/[0.015] px-4">
                                     ${fields.map(f => settingsFieldRow(f, meta)).join('')}
                                 </div>
                             </div>`;
@@ -3301,5 +4481,6 @@
         });
 
     </script>
+
 </body>
 </html>

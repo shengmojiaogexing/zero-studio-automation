@@ -8,6 +8,7 @@ let widgetWin = null;
 let panelWin = null;
 let panelSide = null;
 let panelPositioning = false;
+let panelSnapTimer = null;
 
 let settingsWin = null;
 let consoleWin = null;
@@ -468,7 +469,31 @@ function createPanel() {
   });
   panelWin.loadFile('panel.html');
   setTimeout(() => { panelPositioning = false; }, 600);
-  panelWin.on('move', () => {});
+  panelWin.on('move', () => {
+    if (panelPositioning) return;
+    clearTimeout(panelSnapTimer);
+    panelSnapTimer = setTimeout(() => {
+      if (!panelWin || panelWin.isDestroyed() || !widgetWin || widgetWin.isDestroyed()) return;
+      const p = panelWin.getBounds();
+      const w = widgetWin.getBounds();
+      const wa = screen.getDisplayMatching(w).workArea;
+      const gap = 8, th = 80;
+      const options = [
+        { d: Math.abs(p.x - (w.x - p.width - gap)), axis: 'x', x: w.x - p.width - gap, y: p.y },
+        { d: Math.abs(p.x - (w.x + w.width + gap)), axis: 'x', x: w.x + w.width + gap, y: p.y },
+        { d: Math.abs(p.y - (w.y - p.height - gap)), axis: 'y', x: p.x, y: w.y - p.height - gap },
+        { d: Math.abs(p.y - (w.y + w.height + gap)), axis: 'y', x: p.x, y: w.y + w.height + gap },
+      ];
+      const best = options.sort((a, b) => a.d - b.d)[0];
+      if (!best || best.d > th) return;
+      const nx = Math.min(Math.max(best.x, wa.x + 4), wa.x + wa.width - p.width - 4);
+      const ny = Math.min(Math.max(best.y, wa.y + 4), wa.y + wa.height - p.height - 4);
+      if (Math.abs(nx - p.x) < 2 && Math.abs(ny - p.y) < 2) return;
+      panelPositioning = true;
+      panelWin.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
+      setTimeout(() => { panelPositioning = false; }, 300);
+    }, 160);
+  });
   panelWin.on('closed', () => { panelWin = null; });
   return panelWin;
 }
