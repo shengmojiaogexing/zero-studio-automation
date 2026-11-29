@@ -428,7 +428,7 @@ function createWidget() {
       const x = Math.min(Math.max(wb.x + st.dx, wa.x + 4), wa.x + wa.width - pb.width - 4);
       const y = Math.min(Math.max(wb.y + st.dy, wa.y + 4), wa.y + wa.height - pb.height - 4);
       panelPositioning = true;
-      win.setBounds({ x, y, width: pb.width, height: pb.height }, false);
+      win.setPosition(x, y, false);
       setTimeout(() => { panelPositioning = false; }, 200);
     });
   });
@@ -506,7 +506,7 @@ function attachSnap(win) {
         if (other && !other.isDestroyed()) {
           const ob = other.getBounds();
           deckSyncing = true;
-          other.setBounds({ x: ob.x + dx, y: ob.y + dy, width: ob.width, height: ob.height }, false);
+          other.setPosition(ob.x + dx, ob.y + dy, false);
           setTimeout(() => { deckSyncing = false; }, 30);
         }
         deckDrag.x = b.x;
@@ -532,7 +532,7 @@ function attachSnap(win) {
         panelStates[key] = { snapped: true, dx: nx - w.x, dy: ny - w.y };
         panelPositioning = true;
         win.setAlwaysOnTop(true, 'floating');
-        win.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
+        win.setPosition(nx, ny, false);
         setTimeout(() => { panelPositioning = false; }, 300);
         setTimeout(arrangeDeck, 360);
         return;
@@ -551,7 +551,7 @@ function attachSnap(win) {
       panelStates[key] = { snapped: true, dx: nx - w.x, dy: ny - w.y };
       if (Math.abs(nx - p.x) < 2 && Math.abs(ny - p.y) < 2) return;
       panelPositioning = true;
-      win.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
+      win.setPosition(nx, ny, false);
       setTimeout(() => { panelPositioning = false; }, 300);
       setTimeout(arrangeDeck, 360);
     }, 160);
@@ -582,12 +582,10 @@ function arrangeDeck(force = false) {
     return;
   }
   deckOn = true;
-  const dw = Math.min(a.width, b.width);
-  const dh = Math.min(a.height, b.height);
   const ax = Math.min(a.x, b.x), ay = Math.min(a.y, b.y);
   panelPositioning = true;
-  chat.setBounds({ x: ax, y: deckFront === 'img' ? ay + 14 : ay, width: dw, height: dh }, true);
-  img.setBounds({ x: ax, y: deckFront === 'img' ? ay : ay + 14, width: dw, height: dh }, true);
+  chat.setPosition(ax, deckFront === 'img' ? ay + 14 : ay, false);
+  img.setPosition(ax, deckFront === 'img' ? ay : ay + 14, false);
   if (deckFront === 'widget' && widgetWin && !widgetWin.isDestroyed()) widgetWin.moveTop();
   else (deckFront === 'img' ? img : chat).moveTop();
   sendDeck({ on: true, front: deckFront });
