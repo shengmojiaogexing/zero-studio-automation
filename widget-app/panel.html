@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #eef1f5; -webkit-app-region: drag; user-select: none; padding: 8px; }
+  .panel { height: 100%; border-radius: 20px; background: linear-gradient(150deg, rgba(26,32,42,.99), rgba(12,15,21,.995)); border: 1px solid rgba(120,180,176,.26); display: flex; flex-direction: column; padding: 14px; gap: 10px; overflow: hidden; }
+  .head { display: flex; align-items: center; gap: 6px; -webkit-app-region: drag; }
+  .tab { -webkit-app-region: no-drag; cursor: pointer; border: 1px solid transparent; background: rgba(255,255,255,.04); color: #aab3c2; padding: 6px 14px; border-radius: 8px; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+  .tab.active { background: #7fc0bb; color: #0b0d12; font-weight: 800; }
+  .close { -webkit-app-region: no-drag; margin-left: auto; cursor: pointer; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.04); color: #cfd6e2; border-radius: 8px; padding: 6px 8px; display: grid; place-items: center; }
+  .ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pane { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 8px; -webkit-app-region: no-drag; }
+  .pane.active { display: flex; }
+  .asstHead { display: flex; align-items: center; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #8fd0cb; }
+  .state { margin-left: auto; font-size: 10px; color: #7f8899; }
+  textarea.mini, input.mini, select.mini { background: rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.1); color: #fff; border-radius: 9px; padding: 8px 10px; font-size: 12px; outline: none; }
+  textarea.mini { resize: none; }
+  .ctrlRow, .convBar, .composerRow, .footer { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .convBar select { flex: 1; min-width: 0; }
+  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #dfe5ee; border-radius: 8px; font-size: 11px; padding: 7px 12px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .btn:hover { background: rgba(127,192,187,.18); }
+  .btn.primary { background: #7fc0bb; color: #0b0d12; border-color: transparent; font-weight: 800; }
+  .btn.icon { padding: 7px 8px; }
+  .hint { font-size: 10px; color: #788294; line-height: 1.5; }
+  .miniLog { display: none; flex-direction: column; gap: 6px; flex: 1; min-height: 100px; overflow-y: auto; padding: 2px 2px 2px 0; }
+  .miniLog.show { display: flex; }
+  .msg { max-width: 92%; padding: 8px 11px; border-radius: 10px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  .msg.user { align-self: flex-end; background: rgba(127,192,187,.2); border: 1px solid rgba(127,192,187,.3); }
+  .msg.assistant { align-self: flex-start; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.06); }
+  .msg.err { color: #f0b9b9; border-color: rgba(207,122,122,.25); }
+  .quickRow { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { cursor: pointer; border: 1px solid rgba(127,192,187,.18); background: rgba(127,192,187,.08); color: #a9d8d4; border-radius: 999px; padding: 5px 9px; font-size: 10px; white-space: nowrap; }
+  .chip:hover { background: rgba(127,192,187,.16); color: #fff; }
+  .composer { border-top: 1px solid rgba(255,255,255,.08); padding-top: 9px; display: flex; flex-direction: column; gap: 7px; }
+  .composer textarea { width: 100%; }
+  #refPreviews { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-height: 0; }
+  .refImg { position: relative; display: inline-block; margin-right: 4px; }
+  .refImg img { height: 42px; width: 42px; object-fit: cover; border-radius: 7px; border: 1px solid rgba(255,255,255,.15); display: block; }
+  .refImg button { position: absolute; top: -6px; right: -6px; padding: 0 5px; font-size: 9px; border-radius: 50%; }
+  #imgPlaceholder { flex: 1; display: grid; place-items: center; text-align: center; line-height: 1.7; border: 1px dashed rgba(255,255,255,.08); border-radius: 10px; min-height: 120px; padding: 10px; }
+  #genImg { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; display: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div class="panel">
+  <div class="head">
+    <button class="tab active" data-tab="img"><svg class="ic"><use href="#i-image"/></svg>生图</button>
+    <button class="tab" data-tab="chat"><svg class="ic"><use href="#i-chat"/></svg>对话</button>
+    <button class="close" id="closeBtn" title="关闭"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+
+  <div class="pane active" id="paneImg">
+    <div class="asstHead"><span>生图</span><span class="state" id="psState"></span></div>
+    <textarea id="imgPrompt" class="mini" rows="2" placeholder="描述画面；可拖入、粘贴或从 PS 截取参考图做图生图"></textarea>
+    <div class="ctrlRow">
+      <button class="btn" id="imgPick">选择参考图</button>
+      <button class="btn" id="psGrab">从 PS 截取</button>
+      <input id="imgFile" type="file" accept="image/*" multiple hidden />
+    </div>
+    <div class="hint" id="imgHint">最多 4 张参考图</div>
+    <div id="refPreviews"></div>
+    <div class="composerRow">
+      <input id="imgAspect" class="mini" style="width:80px" placeholder="auto" />
+      <select id="imgSize" class="mini" style="width:80px"><option>1K</option><option>2K</option><option>4K</option></select>
+      <button class="btn primary" id="imgGen" style="flex:1">生成图片</button>
+    </div>
+    <div id="imgPlaceholder" class="hint">生成的图片会显示在这里<br>支持文生图 / 图生图 / 从 PS 截取参考图</div>
+    <img id="genImg" alt="" />
+  </div>
+
+  <div class="pane" id="paneChat">
+    <div class="convBar">
+      <select id="convSelect" class="mini"></select>
+      <button class="btn" id="newConv"><svg class="ic"><use href="#i-plus"/></svg>新对话</button>
+    </div>
+    <div class="miniLog" id="chatLog"></div>
+    <div class="quickRow">
+      <button class="chip" onclick="quickAsk('查看今天订单')">今天订单</button>
+      <button class="chip" onclick="quickAsk('整理一下桌面')">整理桌面</button>
+      <button class="chip" onclick="quickAsk('打开小红书')">打开小红书</button>
+      <button class="chip" onclick="quickAsk('把最新一张成片发给我')">最新成片</button>
+    </div>
+    <div class="composer">
+      <textarea id="cmdInput" class="mini" rows="2" placeholder="用一句话让 AI 操控电脑：打开浏览器 / 整理桌面 / 记一下明天10点交片…"></textarea>
+      <div class="footer">
+        <button class="btn primary" id="cmdSend"><svg class="ic"><use href="#i-arrow"/></svg>交给 AI</button>
+        <button class="btn" id="cmdMic"><svg class="ic"><use href="#i-mic"/></svg>语音</button>
+        <span class="state" id="state">就绪</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>

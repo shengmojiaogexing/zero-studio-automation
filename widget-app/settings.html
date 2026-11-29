@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>ZERO STUDIO 设置</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0d12; color: #eef1f5; font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; overflow: hidden; }
+  .app { display: flex; height: 100%; }
+
+  .side { width: 210px; flex: 0 0 210px; border-right: 1px solid rgba(255,255,255,.07); padding: 22px 14px; display: flex; flex-direction: column; gap: 6px; background: linear-gradient(180deg,#11151c,#0b0d12); }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; }
+  .mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg,#7fc0bb,#3d6b69); color: #0b0d12; font-weight: 900; display: grid; place-items: center; font-size: 12px; }
+  .brand b { font-size: 13px; letter-spacing: .06em; }
+  .brand span { display: block; font-size: 9px; color: #7f8899; margin-top: 2px; letter-spacing: .1em; }
+  .nav { border: 0; background: transparent; color: #aab3c2; text-align: left; padding: 10px 12px; border-radius: 9px; font-size: 12.5px; cursor: pointer; }
+  .nav:hover { background: rgba(255,255,255,.05); color: #fff; }
+  .nav.active { background: rgba(127,192,187,.14); color: #9fe0db; font-weight: 700; }
+  .side .spacer { flex: 1; }
+  .side .ver { font-size: 10px; color: #667082; padding: 0 10px; line-height: 1.6; }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .top { padding: 24px 30px 8px; }
+  .top h1 { margin: 0; font-size: 20px; letter-spacing: .02em; }
+  .top p { margin: 6px 0 0; font-size: 12px; color: #8b94a6; }
+  .content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 16px 30px 20px; }
+  .panel { display: none; flex-direction: column; gap: 14px; }
+  .panel.active { display: flex; }
+
+  .group { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); border-radius: 14px; padding: 18px; }
+  .group h2 { margin: 0 0 14px; font-size: 12px; color: #8fd0cb; letter-spacing: .1em; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { font-size: 11.5px; color: #aab3c2; }
+  .field .hint { font-size: 10.5px; color: #707a8c; line-height: 1.5; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  input[type=text], input[type=password], input[type=number] { width: 100%; background: rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.1); color: #fff; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; outline: none; }
+  input:focus { border-color: rgba(127,192,187,.65); }
+
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .switch:last-child { border-bottom: 0; }
+  .switch .t { font-size: 12.5px; }
+  .switch .d { font-size: 10.5px; color: #7f8899; margin-top: 3px; line-height: 1.45; }
+  .switch input { width: 38px; height: 22px; accent-color: #7fc0bb; cursor: pointer; }
+
+  .actions { position: sticky; bottom: -20px; margin: 20px 0 -20px; padding: 14px 0 18px; background: rgba(11,13,18,.97); border-top: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; gap: 10px; backdrop-filter: blur(8px); }
+  button.primary, button.ghost { cursor: pointer; border: 0; border-radius: 9px; padding: 10px 20px; font-size: 12.5px; font-weight: 700; }
+  button.primary { background: #7fc0bb; color: #0b0d12; }
+  button.primary:hover { background: #8fd0cb; }
+  button.ghost { background: rgba(255,255,255,.06); color: #dfe5ee; border: 1px solid rgba(255,255,255,.1); }
+  #status { font-size: 11.5px; color: #8fd0cb; }
+  .warn { font-size: 11px; color: #e0b08f; line-height: 1.6; background: rgba(216,165,143,.08); border: 1px solid rgba(216,165,143,.2); border-radius: 9px; padding: 10px 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mark">ZS</div><div><b>ZERO STUDIO</b><span>WORKBENCH</span></div></div>
+    <button class="nav active" data-pane="conn">连接</button>
+    <button class="nav" data-pane="widget">悬浮窗</button>
+    <button class="nav" data-pane="ai">AI 模型</button>
+    <button class="nav" data-pane="control">电脑操控</button>
+    <button class="nav" data-pane="about">关于</button>
+    <div class="spacer"></div>
+    <div class="ver">v1.0.0<br>ZERO STUDIO</div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <h1 id="pageTitle">连接</h1>
+      <p id="pageSub">配置中控台地址与登录账号</p>
+    </div>
+    <div class="content">
+      <div class="panel active" data-panel="conn">
+        <div class="group">
+          <h2>中控台</h2>
+          <div class="field">
+            <label>公网地址</label>
+            <input id="serverUrl" type="text" placeholder="https://studio.zezero.online" />
+          </div>
+          <div class="field">
+            <label>内网地址（可选）</label>
+            <input id="lanUrl" type="text" placeholder="http://192.168.2.50:8081" />
+            <span class="hint">同一局域网时优先直连，连不上再回退公网；NAS / 内网穿透都适用。</span>
+          </div>
+          <div class="switch"><div><div class="t">优先内网</div><div class="d">启动时先探测内网地址（1.2 秒超时）</div></div><input id="preferLan" type="checkbox" /></div>
+          <div class="row2">
+            <div class="field"><label>账号</label><input id="username" type="text" placeholder="admin" /></div>
+            <div class="field"><label>密码</label><input id="password" type="password" placeholder="请输入密码" autocomplete="off" /></div>
+          </div>
+          <div class="field"><span class="hint">密码使用 Windows 凭据加密后保存在本机。</span></div>
+        </div>
+        <div class="group">
+          <h2>连接测试</h2>
+          <div class="field">
+            <span class="hint">保存后可测试登录与监控接口是否正常。</span>
+            <div><button class="ghost" id="test">测试连接</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="widget">
+        <div class="group">
+          <h2>显示内容</h2>
+          <div class="switch"><div><div class="t">服务器监控</div><div class="d">CPU / 内存 / 磁盘 / 服务状态</div></div><input id="modServer" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">单子监控</div><div class="d">今日新单 / 累计订单 / 最新订单</div></div><input id="modOrders" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">抢票任务</div><div class="d">成功率 / 完成数</div></div><input id="modTasks" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">NAS 分享下载</div><div class="d">分享链接总数 / 下载次数（来自 TR3000 NAS）</div></div><input id="modNas" type="checkbox" /></div>
+        </div>
+        <div class="group">
+          <h2>窗口与启动</h2>
+          <div class="row2">
+            <div class="field"><label>刷新间隔（秒）</label><input id="refreshSec" type="number" min="3" max="300" /></div>
+            <div class="field">
+              <label>不透明度 <span id="opacityVal">94%</span></label>
+              <input id="opacity" type="range" min="35" max="100" style="width:100%" />
+            </div>
+          </div>
+          <div class="switch"><div><div class="t">窗口置顶</div><div class="d">悬浮在其他窗口上方</div></div><input id="alwaysOnTop" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">锁定位置与大小</div><div class="d">防止误拖拽</div></div><input id="locked" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">开机自动启动</div><div class="d">静默到托盘并显示悬浮窗</div></div><input id="autostart" type="checkbox" /></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="ai">
+        <div class="group">
+          <h2>DeepSeek（对话 / 执行型助手）</h2>
+          <div class="row2">
+            <div class="field"><label>Base URL</label><input id="dsBase" type="text" placeholder="https://api.deepseek.com" /></div>
+            <div class="field"><label>模型</label><input id="dsModel" type="text" placeholder="deepseek-chat" /></div>
+          </div>
+          <div class="field"><label>API Key</label><input id="dsKey" type="password" placeholder="留空不修改" autocomplete="off" /></div>
+        </div>
+        <div class="group">
+          <h2>GRS（对话 / 生图）</h2>
+          <div class="row2">
+            <div class="field"><label>Base URL</label><input id="grsBase" type="text" placeholder="https://grsai.dakka.com.cn" /></div>
+            <div class="field"><label>对话模型</label><input id="grsModel" type="text" placeholder="grs/gemini-3.1-pro" /></div>
+          </div>
+          <div class="field"><label>API Key</label><input id="grsKey" type="password" placeholder="留空不修改" autocomplete="off" /></div>
+        </div>
+        <div class="group">
+          <h2>生图</h2>
+          <div class="row3">
+            <div class="field"><label>模型</label><input id="imageModel" type="text" placeholder="nano-banana-2.1" /></div>
+            <div class="field"><label>默认比例</label><input id="aspectRatio" type="text" placeholder="auto" /></div>
+            <div class="field"><label>默认尺寸</label><input id="imageSize" type="text" placeholder="1K" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="control">
+        <div class="group">
+          <h2>权限分级</h2>
+          <div class="switch"><div><div class="t">L1 截图 / 读取窗口</div><div class="d">屏幕截图、窗口列表、UIA 控件树</div></div><input id="allowScreen" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">L2 打开网址 / 文件 / 程序</div><div class="d">调用系统默认程序</div></div><input id="allowOpen" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">L2 读写剪贴板</div><div class="d">读取或写入文本</div></div><input id="allowClipboard" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">L3 鼠标 / 键盘控制</div><div class="d">点击、输入、按键、拖拽；每次弹确认；默认关闭</div></div><input id="allowInput" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">L4 执行 PowerShell</div><div class="d">高风险；会先弹确认；默认关闭</div></div><input id="allowShell" type="checkbox" /></div>
+        </div>
+        <div class="warn">所有操控都会写入 %APPDATA%\\zero-studio-widget\\computer_audit.jsonl。只在你信任的任务里开启 L3/L4。</div>
+      </div>
+
+      <div class="panel" data-panel="about">
+        <div class="group">
+          <h2>ZERO STUDIO 工作台</h2>
+          <div class="field"><span class="hint">中控台 + 悬浮窗 + 助手，一体化 Windows 桌面端。</span></div>
+          <div class="field"><label>已包含</label><span class="hint">服务器监控、订单监控、DeepSeek/GRS 对话、GRS 生图（含图生图）、PS 桥、待办提醒、执行型助手。</span></div>
+          <div class="field"><label>快捷键</label><span class="hint">悬浮窗可拖动；托盘可显示/隐藏；命令条 Enter 执行，Shift+Enter 换行。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="save">保存并应用</button>
+      <button class="ghost" id="test2">测试连接</button>
+      <span id="status"></span>
+    </div>
+  </main>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const titles = {
+    conn: ['连接', '配置中控台地址与登录账号'],
+    widget: ['悬浮窗', '显示内容、刷新间隔与窗口行为'],
+    ai: ['AI 模型', 'DeepSeek / GRS 对话与生图配置'],
+    control: ['电脑操控', '分级权限，默认只开安全项'],
+    about: ['关于', 'ZERO STUDIO 工作台']
+  };
+  document.querySelectorAll('.nav').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.nav').forEach((x) => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === b.dataset.pane));
+    const t = titles[b.dataset.pane] || ['设置', ''];
+    $('pageTitle').textContent = t[0];
+    $('pageSub').textContent = t[1];
+  }));
+
+  function fill(s) {
+    $('serverUrl').value = s.serverUrl || '';
+    $('lanUrl').value = s.lanUrl || '';
+    $('preferLan').checked = s.preferLan !== false;
+    $('username').value = s.username || '';
+    $('password').value = '';
+    $('password').placeholder = s.hasPassword ? '已保存，留空不修改' : '请输入密码';
+    $('refreshSec').value = s.refreshSec || 10;
+    $('opacity').value = Math.round((s.opacity || 0.94) * 100);
+    $('opacityVal').textContent = $('opacity').value + '%';
+    $('alwaysOnTop').checked = !!s.alwaysOnTop;
+    $('locked').checked = !!s.locked;
+    $('autostart').checked = !!s.autostart;
+    $('modServer').checked = !!(s.modules && s.modules.server);
+    $('modOrders').checked = !!(s.modules && s.modules.orders);
+    $('modTasks').checked = !!(s.modules && s.modules.tasks);
+    $('modNas').checked = !!(s.modules && s.modules.nas);
+    const ai = s.ai || {};
+    $('dsBase').value = ai.deepseekBase || '';
+    $('dsModel').value = ai.deepseekModel || '';
+    $('grsBase').value = ai.grsBase || '';
+    $('grsModel').value = ai.grsModel || '';
+    $('imageModel').value = ai.imageModel || '';
+    $('aspectRatio').value = ai.aspectRatio || 'auto';
+    $('imageSize').value = ai.imageSize || '1K';
+    $('dsKey').value = ''; $('grsKey').value = '';
+    $('dsKey').placeholder = s.hasDeepseekKey ? '已保存，留空不修改' : '未配置';
+    $('grsKey').placeholder = s.hasGrsKey ? '已保存，留空不修改' : '未配置';
+    const ctl = s.control || {};
+    $('allowScreen').checked = !!ctl.allowScreen;
+    $('allowOpen').checked = !!ctl.allowOpen;
+    $('allowClipboard').checked = !!ctl.allowClipboard;
+    $('allowInput').checked = !!ctl.allowInput;
+    $('allowShell').checked = !!ctl.allowShell;
+  }
+  $('opacity').addEventListener('input', () => { $('opacityVal').textContent = $('opacity').value + '%'; });
+
+  async function save() {
+    const payload = {
+      serverUrl: $('serverUrl').value.trim(),
+      lanUrl: $('lanUrl').value.trim(),
+      preferLan: $('preferLan').checked,
+      username: $('username').value.trim(),
+      password: $('password').value,
+      refreshSec: Number($('refreshSec').value) || 10,
+      opacity: Number($('opacity').value) / 100,
+      alwaysOnTop: $('alwaysOnTop').checked,
+      locked: $('locked').checked,
+      autostart: $('autostart').checked,
+      modules: { server: $('modServer').checked, orders: $('modOrders').checked, tasks: $('modTasks').checked, nas: $('modNas').checked },
+      ai: {
+        deepseekBase: $('dsBase').value.trim(),
+        deepseekModel: $('dsModel').value.trim(),
+        deepseekKey: $('dsKey').value,
+        grsBase: $('grsBase').value.trim(),
+        grsModel: $('grsModel').value.trim(),
+        grsKey: $('grsKey').value,
+        imageModel: $('imageModel').value.trim(),
+        aspectRatio: $('aspectRatio').value.trim() || 'auto',
+        imageSize: $('imageSize').value.trim() || '1K',
+      },
+      control: {
+        allowScreen: $('allowScreen').checked,
+        allowOpen: $('allowOpen').checked,
+        allowClipboard: $('allowClipboard').checked,
+        allowInput: $('allowInput').checked,
+        allowShell: $('allowShell').checked,
+      },
+    };
+    $('status').textContent = '保存中…';
+    try {
+      await window.zs.saveSettings(payload);
+      $('password').value = ''; $('dsKey').value = ''; $('grsKey').value = '';
+      $('status').textContent = '已保存并应用 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+      fill(await window.zs.getSettings());
+    } catch (e) {
+      $('status').textContent = '保存失败：' + e.message;
+    }
+  }
+  $('save').addEventListener('click', save);
+  $('test').addEventListener('click', test);
+  $('test2').addEventListener('click', test);
+  async function test() {
+    $('status').textContent = '测试中…';
+    const r = await window.zs.testConnection();
+    $('status').textContent = (r.ok ? '✓ ' : '✗ ') + r.msg;
+  }
+  window.zs.getSettings().then(fill);
+</script>
+</body>
+</html>

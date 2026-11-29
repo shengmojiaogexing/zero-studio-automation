@@ -81,3 +81,19 @@ Desktop.ini
 *.dll
 *.so
 *.dylib
+.private/
+
+# Personal / ops artifacts
+.ops*/
+.ops-evidence/
+.screenshots/
+releases/
+widget-app/dist*/
+widget-app/build/
+desktop-app/dist*/
+ps-bridge-plugin.zip
+customer-data-api.md
+
+widget-app/electron.zip
+widget-app/inspect*.js
+
