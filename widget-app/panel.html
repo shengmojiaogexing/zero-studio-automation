@@ -15,6 +15,15 @@
   .pane { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 8px; -webkit-app-region: no-drag; }
   .pane.active { display: flex; }
   .asstHead { display: flex; align-items: center; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #8fd0cb; }
+  .chatTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .chatTitle { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: .05em; }
+  .chatSub { font-size: 10px; color: #788294; margin-top: 3px; line-height: 1.45; }
+  .emptyChat { flex: 1; display: grid; place-items: center; text-align: center; padding: 24px 12px; color: #8b94a6; font-size: 11px; line-height: 1.8; }
+  .emptyChat b { display: block; color: #cfd6e2; font-size: 13px; margin-bottom: 6px; }
+  .quickRow { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .quickRow::-webkit-scrollbar { height: 0; }
+  .composer textarea { min-height: 42px; max-height: 108px; line-height: 1.5; }
+  .composer .hint { font-size: 9px; color: #667082; }
   .state { margin-left: auto; font-size: 10px; color: #7f8899; }
   textarea.mini, input.mini, select.mini { background: rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.1); color: #fff; border-radius: 9px; padding: 8px 10px; font-size: 12px; outline: none; }
   textarea.mini { resize: none; }
@@ -81,6 +90,12 @@
   </div>
 
   <div class="pane" id="paneChat">
+    <div class="chatTop">
+      <div>
+        <div class="chatTitle">对话</div>
+        <div class="chatSub">处理订单、整理文件、操作电脑，直接用一句话说</div>
+      </div>
+    </div>
     <div class="convBar">
       <select id="convSelect" class="mini"></select>
       <button class="btn" id="newConv"><svg class="ic"><use href="#i-plus"/></svg>新对话</button>
@@ -93,12 +108,13 @@
       <button class="chip" onclick="quickAsk('把最新一张成片发给我')">最新成片</button>
     </div>
     <div class="composer">
-      <textarea id="cmdInput" class="mini" rows="2" placeholder="用一句话让 AI 操控电脑：打开浏览器 / 整理桌面 / 记一下明天10点交片…"></textarea>
+      <textarea id="cmdInput" class="mini" rows="1" placeholder="输入消息…"></textarea>
       <div class="footer">
-        <button class="btn primary" id="cmdSend"><svg class="ic"><use href="#i-arrow"/></svg>交给 AI</button>
+        <button class="btn primary" id="cmdSend"><svg class="ic"><use href="#i-arrow"/></svg>发送</button>
         <button class="btn" id="cmdMic"><svg class="ic"><use href="#i-mic"/></svg>语音</button>
         <span class="state" id="state">就绪</span>
       </div>
+      <div class="hint">Enter 发送 · Shift+Enter 换行 · 可以让我直接操作电脑</div>
     </div>
   </div>
 </div>

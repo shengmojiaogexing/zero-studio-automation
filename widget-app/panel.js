@@ -16,7 +16,13 @@ if (ONLY === 'chat' || ONLY === 'img') {
 $('closeBtn').addEventListener('click', () => window.zs.closePanel());
 window.zs.onPanelTab((tab) => setTab(tab));
 
+function showEmptyChat() {
+  $('chatLog').innerHTML = '<div class="emptyChat"><div><b>开始对话</b>输入一句话，或点下面的快捷指令<br>AI 会直接帮你处理订单、文件和电脑操作</div></div>';
+  $('chatLog').classList.add('show');
+}
 function addMsg(role, text, err) {
+  const empty = $('chatLog').querySelector('.emptyChat');
+  if (empty) empty.remove();
   const d = document.createElement('div');
   d.className = 'msg ' + role + (err ? ' err' : '');
   d.textContent = text;
@@ -34,14 +40,14 @@ async function refreshConvList() {
 async function renderConversation() {
   const c = await window.zs.getConversation();
   $('chatLog').innerHTML = '';
-  if (!c.messages.length) $('chatLog').classList.remove('show');
+  if (!c.messages.length) showEmptyChat();
   else c.messages.forEach((m) => addMsg(m.role === 'user' ? 'user' : 'assistant', m.content));
   await refreshConvList();
 }
 $('newConv').addEventListener('click', async () => {
   await window.zs.newConversation();
   $('chatLog').innerHTML = '';
-  $('chatLog').classList.remove('show');
+  showEmptyChat();
   await refreshConvList();
   $('cmdInput').focus();
 });
@@ -51,14 +57,24 @@ $('convSelect').addEventListener('change', async (e) => {
   await renderConversation();
 });
 
+function syncComposer() {
+  const t = $('cmdInput');
+  t.style.height = 'auto';
+  t.style.height = Math.min(108, Math.max(42, t.scrollHeight)) + 'px';
+  $('cmdSend').disabled = !t.value.trim();
+}
+$('cmdInput').addEventListener('input', syncComposer);
+
 async function runAgent() {
   const text = $('cmdInput').value.trim();
   if (!text) return;
   $('cmdInput').value = '';
+  syncComposer();
   addMsg('user', text);
   addMsg('assistant', '执行中…');
   const pending = $('chatLog').lastElementChild;
   $('cmdSend').disabled = true;
+  $('state').textContent = '思考中…';
   try {
     const r = await window.zs.agent(text);
     pending.remove();
@@ -72,7 +88,7 @@ async function runAgent() {
     addMsg('assistant', '失败：' + e.message, true);
     $('state').textContent = '出错';
   } finally {
-    $('cmdSend').disabled = false;
+    syncComposer();
   }
 }
 function quickAsk(text) { $('cmdInput').value = text; runAgent(); }
@@ -126,4 +142,5 @@ $('imgGen').addEventListener('click', async () => {
   finally { $('imgGen').disabled = false; }
 });
 
+syncComposer();
 renderConversation();

@@ -205,7 +205,7 @@
   function fill(s) {
     $('serverUrl').value = s.serverUrl || '';
     $('lanUrl').value = s.lanUrl || '';
-    $('monitorUrl').value = s.monitorUrl || '';
+    $('monitorUrl').value = s.monitorUrl || s.serverUrl || '';
     $('preferLan').checked = s.preferLan !== false;
     $('username').value = s.username || '';
     $('password').value = '';
@@ -244,7 +244,7 @@
     const payload = {
       serverUrl: $('serverUrl').value.trim(),
       lanUrl: $('lanUrl').value.trim(),
-      monitorUrl: $('monitorUrl').value.trim(),
+      monitorUrl: $('monitorUrl').value.trim() || $('serverUrl').value.trim(),
       preferLan: $('preferLan').checked,
       username: $('username').value.trim(),
       password: $('password').value,

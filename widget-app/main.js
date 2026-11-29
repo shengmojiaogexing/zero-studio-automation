@@ -261,7 +261,7 @@ async function refresh() {
 }
 function checkDomainHealth() {
   const s = loadSettings();
-  const target = String(s.monitorUrl || '').replace(/\/+$/, '');
+  const target = String(s.monitorUrl || s.serverUrl || '').replace(/\/+$/, '');
   if (!target) { broadcast('domain:status', { configured: false }); return; }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 6000);
