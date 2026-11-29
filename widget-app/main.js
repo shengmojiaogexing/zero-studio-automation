@@ -8,6 +8,7 @@ let widgetWin = null;
 let panelWin = null;
 let imgWin = null;
 let panelSide = null;
+const panelStates = { chat: { snapped: false, dx: 0, dy: 0 }, img: { snapped: false, dx: 0, dy: 0 } };
 let panelPositioning = false;
 let panelSnapTimer = null;
 
@@ -40,6 +41,7 @@ const DEFAULTS = {
   lastPushId: 0,
   lanUrl: '',
   preferLan: true,
+  overlapPanels: true,
   x: null,
   y: null,
   ai: {
@@ -411,8 +413,19 @@ function createWidget() {
   };
   widgetWin.on('move', persist);
   widgetWin.on('move', () => {
-    if (panelWin && !panelWin.isDestroyed() && panelWin.isVisible()) positionPanel();
-    if (imgWin && !imgWin.isDestroyed() && imgWin.isVisible()) positionImagePanel();
+    const wb = widgetWin.getBounds();
+    [[panelWin, 'chat'], [imgWin, 'img']].forEach(([win, key]) => {
+      if (!win || win.isDestroyed() || !win.isVisible()) return;
+      const st = panelStates[key];
+      if (!st.snapped) return;
+      const pb = win.getBounds();
+      const wa = screen.getDisplayMatching(wb).workArea;
+      const x = Math.min(Math.max(wb.x + st.dx, wa.x + 4), wa.x + wa.width - pb.width - 4);
+      const y = Math.min(Math.max(wb.y + st.dy, wa.y + 4), wa.y + wa.height - pb.height - 4);
+      panelPositioning = true;
+      win.setBounds({ x, y, width: pb.width, height: pb.height }, false);
+      setTimeout(() => { panelPositioning = false; }, 200);
+    });
   });
   widgetWin.on('resize', persist);
   widgetWin.webContents.on('did-finish-load', () => {
@@ -471,6 +484,7 @@ function positionPanel() {
     else if (pb.x >= wb.x + wb.width) panelSide = 'right';
     else if (pb.y >= wb.y + wb.height) panelSide = 'below';
     else panelSide = 'above';
+    panelStates.chat = { snapped: true, dx: pb.x - wb.x, dy: pb.y - wb.y };
   }
   setTimeout(() => { panelPositioning = false; }, 600);
 }
@@ -483,6 +497,19 @@ function attachSnap(win) {
       const p = win.getBounds();
       const w = widgetWin.getBounds();
       const wa = screen.getDisplayMatching(w).workArea;
+      const key = win === panelWin ? 'chat' : 'img';
+      const ix = Math.max(0, Math.min(p.x + p.width, w.x + w.width) - Math.max(p.x, w.x));
+      const iy = Math.max(0, Math.min(p.y + p.height, w.y + w.height) - Math.max(p.y, w.y));
+      const overlap = ix * iy > p.width * p.height * 0.35;
+      if (overlap && loadSettings().overlapPanels !== false) {
+        const nx = w.x + 8, ny = w.y + 8;
+        panelStates[key] = { snapped: true, dx: nx - w.x, dy: ny - w.y };
+        panelPositioning = true;
+        win.setAlwaysOnTop(true, 'floating');
+        win.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
+        setTimeout(() => { panelPositioning = false; }, 300);
+        return;
+      }
       const gap = 8, th = 80;
       const options = [
         { d: Math.abs(p.x - (w.x - p.width - gap)), x: w.x - p.width - gap, y: p.y },
@@ -491,9 +518,10 @@ function attachSnap(win) {
         { d: Math.abs(p.y - (w.y + w.height + gap)), x: p.x, y: w.y + w.height + gap },
       ];
       const best = options.sort((a, b) => a.d - b.d)[0];
-      if (!best || best.d > th) return;
+      if (!best || best.d > th) { panelStates[key].snapped = false; return; }
       const nx = Math.min(Math.max(best.x, wa.x + 4), wa.x + wa.width - p.width - 4);
       const ny = Math.min(Math.max(best.y, wa.y + 4), wa.y + wa.height - p.height - 4);
+      panelStates[key] = { snapped: true, dx: nx - w.x, dy: ny - w.y };
       if (Math.abs(nx - p.x) < 2 && Math.abs(ny - p.y) < 2) return;
       panelPositioning = true;
       win.setBounds({ x: nx, y: ny, width: p.width, height: p.height }, true);
@@ -540,6 +568,7 @@ function positionImagePanel() {
   }));
   const pick = candidates.find((r) => !hit({ x: r.x, y: r.y, width: b.width, height: b.height })) || candidates[0];
   imgWin.setBounds({ x: pick.x, y: pick.y, width: b.width, height: b.height }, false);
+  panelStates.img = { snapped: true, dx: pick.x - w.x, dy: pick.y - w.y };
 }
 function createImagePanel() {
   if (imgWin && !imgWin.isDestroyed()) return imgWin;

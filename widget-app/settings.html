@@ -85,6 +85,7 @@
             <span class="hint">优先直连国内服务器；连不上自动回退公网地址。</span>
           </div>
           <div class="switch"><div><div class="t">优先国内直连</div><div class="d">启动时先探测国内地址（1.2 秒超时）</div></div><input id="preferLan" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">允许重叠翻页</div><div class="d">把对话/生图拖到主窗上方时，自动叠在主窗上</div></div><input id="overlapPanels" type="checkbox" /></div>
           <div class="field">
             <label>国外域名（仅监控）</label>
             <input id="monitorUrl" type="text" placeholder="https://studio.zezero.online" />
@@ -207,6 +208,7 @@
     $('lanUrl').value = s.lanUrl || '';
     $('monitorUrl').value = s.monitorUrl || s.serverUrl || '';
     $('preferLan').checked = s.preferLan !== false;
+    $('overlapPanels').checked = s.overlapPanels !== false;
     $('username').value = s.username || '';
     $('password').value = '';
     $('password').placeholder = s.hasPassword ? '已保存，留空不修改' : '请输入密码';
@@ -246,6 +248,7 @@
       lanUrl: $('lanUrl').value.trim(),
       monitorUrl: $('monitorUrl').value.trim() || $('serverUrl').value.trim(),
       preferLan: $('preferLan').checked,
+      overlapPanels: $('overlapPanels').checked,
       username: $('username').value.trim(),
       password: $('password').value,
       refreshSec: Number($('refreshSec').value) || 10,

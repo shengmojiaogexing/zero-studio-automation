@@ -1,0 +1,16 @@
+.git
+.private
+.ops*
+.screenshots
+**/node_modules
+**/dist
+**/dist2
+**/build
+**/__pycache__
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/uploads
+**/logs
+infra/napcat
+releases
