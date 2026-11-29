@@ -40,6 +40,7 @@ contextBridge.exposeInMainWorld('zs', {
   closePanel: () => ipcRenderer.send('panel:close'),
   onPanelTab: (cb) => ipcRenderer.on('panel:tab', (_e, tab) => cb(tab)),
   onGlow: (cb) => ipcRenderer.on('widget:glow', () => cb()),
+  onDomainStatus: (cb) => ipcRenderer.on('domain:status', (_e, s) => cb(s)),
   notify: (title, body) => ipcRenderer.invoke('notify:show', title, body),
   openSettings: () => ipcRenderer.send('widget:openSettings'),
   toggleLock: () => ipcRenderer.send('widget:lock'),

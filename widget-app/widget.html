@@ -164,6 +164,7 @@
   </div>
 
   <div class="usline" id="usLine">美国 · 等待数据…</div>
+  <div class="usline" id="domainLine">国外域名 · 未监控</div>
 
   <div class="todo" id="todoBar" onclick="toggleTodo()">
     <span class="n" id="todoCount">待办 0</span>
@@ -310,6 +311,13 @@
   $('toggleAsst').addEventListener('click', () => window.zs.openPanel('img'));
   $('btnChat').addEventListener('click', () => window.zs.openPanel('chat'));
   $('btnConsole').addEventListener('click', () => window.zs.openConsole());
+  window.zs.onDomainStatus((st) => {
+    const el = $('domainLine');
+    if (!el) return;
+    if (!st || !st.configured) { el.textContent = '国外域名 · 未监控'; el.style.color = ''; return; }
+    if (st.ok) { el.innerHTML = `国外域名 · <b>正常</b> · ${st.ms}ms`; el.style.color = ''; }
+    else { el.innerHTML = '国外域名 · <b style="color:#ff9c9c">异常</b>'; el.style.color = '#ffb4b4'; }
+  });
   document.querySelectorAll('.sideTabs .tab').forEach((b) => b.addEventListener('click', () => setSideTab(b.dataset.side)));
 
   function pct(el, bar, v) {

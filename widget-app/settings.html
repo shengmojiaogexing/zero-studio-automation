@@ -80,11 +80,16 @@
             <input id="serverUrl" type="text" placeholder="https://studio.zezero.online" />
           </div>
           <div class="field">
-            <label>内网地址（可选）</label>
-            <input id="lanUrl" type="text" placeholder="http://192.168.2.50:8081" />
-            <span class="hint">同一局域网时优先直连，连不上再回退公网；NAS / 内网穿透都适用。</span>
+            <label>国内直连地址（可选）</label>
+            <input id="lanUrl" type="text" placeholder="http://10.126.126.253:8081" />
+            <span class="hint">优先直连国内服务器；连不上自动回退公网地址。</span>
           </div>
-          <div class="switch"><div><div class="t">优先内网</div><div class="d">启动时先探测内网地址（1.2 秒超时）</div></div><input id="preferLan" type="checkbox" /></div>
+          <div class="switch"><div><div class="t">优先国内直连</div><div class="d">启动时先探测国内地址（1.2 秒超时）</div></div><input id="preferLan" type="checkbox" /></div>
+          <div class="field">
+            <label>国外域名（仅监控）</label>
+            <input id="monitorUrl" type="text" placeholder="https://studio.zezero.online" />
+            <span class="hint">每 30 秒检查一次该域名是否可访问，不影响实际请求线路。</span>
+          </div>
           <div class="row2">
             <div class="field"><label>账号</label><input id="username" type="text" placeholder="admin" /></div>
             <div class="field"><label>密码</label><input id="password" type="password" placeholder="请输入密码" autocomplete="off" /></div>
@@ -200,6 +205,7 @@
   function fill(s) {
     $('serverUrl').value = s.serverUrl || '';
     $('lanUrl').value = s.lanUrl || '';
+    $('monitorUrl').value = s.monitorUrl || '';
     $('preferLan').checked = s.preferLan !== false;
     $('username').value = s.username || '';
     $('password').value = '';
@@ -238,6 +244,7 @@
     const payload = {
       serverUrl: $('serverUrl').value.trim(),
       lanUrl: $('lanUrl').value.trim(),
+      monitorUrl: $('monitorUrl').value.trim(),
       preferLan: $('preferLan').checked,
       username: $('username').value.trim(),
       password: $('password').value,

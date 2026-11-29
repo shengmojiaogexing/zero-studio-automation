@@ -28,6 +28,7 @@ const DEFAULTS = {
   username: 'admin',
   passwordEnc: '',
   refreshSec: 10,
+  monitorUrl: '',
   opacity: 0.94,
   alwaysOnTop: true,
   autostart: false,
@@ -256,6 +257,22 @@ async function refresh() {
   }
   broadcast('snapshot', lastSnapshot);
   return lastSnapshot;
+}
+function checkDomainHealth() {
+  const s = loadSettings();
+  const target = String(s.monitorUrl || '').replace(/\/+$/, '');
+  if (!target) { broadcast('domain:status', { configured: false }); return; }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  const started = Date.now();
+  net.fetch(target + '/', { method: 'GET', signal: ctrl.signal, cache: 'no-store' })
+    .then((res) => broadcast('domain:status', { configured: true, ok: res.status < 500, status: res.status, ms: Date.now() - started, url: target }))
+    .catch(() => broadcast('domain:status', { configured: true, ok: false, ms: Date.now() - started, url: target }))
+    .finally(() => clearTimeout(timer));
+}
+function startDomainMonitor() {
+  checkDomainHealth();
+  setInterval(checkDomainHealth, 30000);
 }
 function startPolling() {
   if (pollTimer) clearInterval(pollTimer);
@@ -1085,6 +1102,7 @@ if (!gotLock) {
     try { globalShortcut.register('CommandOrControl+Alt+Q', () => { computerPaused = !computerPaused; try { new Notification({ title: 'ZERO STUDIO', body: computerPaused ? '电脑操控已暂停' : '电脑操控已恢复' }).show(); } catch (_) {} }); } catch (_) {}
     try { createTray(); } catch (e) { console.error('tray failed', e); }
     startPolling();
+    startDomainMonitor();
     startPSDetect();
   startPsBridge();
     startTodoReminders();
