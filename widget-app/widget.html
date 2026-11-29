@@ -311,6 +311,16 @@
   $('toggleAsst').addEventListener('click', () => window.zs.openPanel('img'));
   $('btnChat').addEventListener('click', () => window.zs.openPanel('chat'));
   $('btnConsole').addEventListener('click', () => window.zs.openConsole());
+  let deckWheel = false, deckWheelAt = 0;
+  window.zs.onDeck((s) => { deckWheel = Boolean(s && s.on); });
+  window.addEventListener('wheel', (e) => {
+    if (!deckWheel) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - deckWheelAt < 360) return;
+    deckWheelAt = now;
+    window.zs.flipPanel();
+  }, { passive: false });
   window.zs.onDomainStatus((st) => {
     const el = $('domainLine');
     if (!el) return;

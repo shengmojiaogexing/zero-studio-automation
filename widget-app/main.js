@@ -564,7 +564,7 @@ function deckWindows() {
   return { chat, img };
 }
 function sendDeck(payload) {
-  [panelWin, imgWin].forEach((w) => { if (w && !w.isDestroyed() && !w.webContents.isDestroyed()) w.webContents.send('deck:mode', payload); });
+  [panelWin, imgWin, widgetWin].forEach((w) => { if (w && !w.isDestroyed() && !w.webContents.isDestroyed()) w.webContents.send('deck:mode', payload); });
 }
 function arrangeDeck(force = false) {
   const { chat, img } = deckWindows();
@@ -582,20 +582,27 @@ function arrangeDeck(force = false) {
     return;
   }
   deckOn = true;
-  const front = deckFront === 'img' ? img : chat;
-  const back = deckFront === 'img' ? chat : img;
+  const dw = Math.min(a.width, b.width);
+  const dh = Math.min(a.height, b.height);
   const ax = Math.min(a.x, b.x), ay = Math.min(a.y, b.y);
-  const f = front.getBounds(), k = back.getBounds();
   panelPositioning = true;
-  front.setBounds({ x: ax, y: ay, width: f.width, height: f.height }, true);
-  back.setBounds({ x: ax, y: ay + 14, width: k.width, height: k.height }, true);
-  front.moveTop();
+  chat.setBounds({ x: ax, y: deckFront === 'img' ? ay + 14 : ay, width: dw, height: dh }, true);
+  img.setBounds({ x: ax, y: deckFront === 'img' ? ay : ay + 14, width: dw, height: dh }, true);
+  if (deckFront === 'widget' && widgetWin && !widgetWin.isDestroyed()) widgetWin.moveTop();
+  else (deckFront === 'img' ? img : chat).moveTop();
   sendDeck({ on: true, front: deckFront });
   setTimeout(() => { panelPositioning = false; }, 300);
 }
 function flipDeck() {
   if (!deckOn) return;
-  deckFront = deckFront === 'chat' ? 'img' : 'chat';
+  const order = ['chat', 'img', 'widget'];
+  const i = order.indexOf(deckFront);
+  deckFront = order[(i + 1) % order.length];
+  if (deckFront === 'widget') {
+    if (widgetWin && !widgetWin.isDestroyed()) widgetWin.moveTop();
+    sendDeck({ on: true, front: 'widget' });
+    return;
+  }
   arrangeDeck(true);
 }
 function createPanel() {
